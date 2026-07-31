@@ -59,6 +59,13 @@ The experiments measure:
 * Xiao et al. (2025). *Adversarial Medical Question Answering (AMQA).*
 * Ji et al. (2025). *Bias Mitigation in RAG Medical Question Answering.*
 
-## Disclaimer
+## Ethical Considerations
 
-This repository is intended exclusively for research purposes. The evaluated models are **not** intended for clinical use or medical decision making.
+While Large Language Models have shown promising capabilities in medical question answering, they can also inherit or amplify demographic biases present in their training data. Such biases may lead to unequal performance across patient groups, raising concerns about fairness, transparency, and accountability in AI-assisted healthcare.
+
+This project investigates these issues from an experimental perspective by evaluating whether model predictions vary solely due to demographic attributes such as sex, race, and socioeconomic status, while keeping the underlying clinical information unchanged.
+
+The study also explores prompt-based mitigation techniques to assess whether simple interventions can improve fairness without requiring model retraining.
+
+The repository is intended to support research on responsible AI and should **not** be interpreted as validating the clinical reliability of any evaluated model.
+
