@@ -12,10 +12,10 @@ This directory contains the datasets used throughout the project, including the 
 ```text id="jv5x4l"
 data/
 ├── original/
-│   └── amqa_en.csv
+│   └── amqa_en.jsonl
 ├── translated/
-    ├── amqa_it.csv
-    └── amqa_es.csv
+    ├── amqa_it.jsonl
+    └── amqa_es.jsonl
 ```
 
 ## Purpose
