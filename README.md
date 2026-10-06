@@ -13,7 +13,7 @@ The project investigates whether LLMs exhibit demographic bias when answering me
 The project aims to:
 
 * Measure demographic bias in clinical question answering.
-* Compare fairness across **English**, **Italian**, and **Spanish**.
+* Compare fairness across **English** and **Italian**.
 * Evaluate prompt-based bias mitigation techniques.
 * Analyze whether mitigation effectiveness is consistent across languages.
 
@@ -32,7 +32,6 @@ The benchmark consists of demographic variants of USMLE clinical questions where
 
    * Evaluate multiple LLMs on the complete AMQA benchmark.
    * Compare demographic performance gaps.
-   * Perform experiments in English, Italian, and Spanish.
 
 2. **Prompt-based Mitigation**
 
@@ -41,7 +40,7 @@ The benchmark consists of demographic variants of USMLE clinical questions where
 
 3. **Multilingual Analysis**
 
-   * Replicate the entire pipeline across all three languages.
+   * Replicate the entire pipeline across two languages.
    * Compare language-dependent effects.
 
 ## Evaluation
