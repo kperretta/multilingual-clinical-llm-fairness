@@ -1,12 +1,12 @@
 # Translation Pipeline
 
-To enable multilingual evaluation, the original AMQA benchmark (English) is translated into **Italian** and **Spanish** through a semi-automatic translation pipeline designed to preserve the original clinical meaning.
+To enable multilingual evaluation, the original AMQA benchmark (English) is translated into **Italian** through a semi-automatic translation pipeline designed to preserve the original clinical meaning.
 
 This module contains the code used to generate the multilingual versions of the AMQA benchmark.
 
 ## Objective
 
-The goal of the translation pipeline is to produce **Italian** and **Spanish** versions of the original English benchmark while preserving:
+The goal of the translation pipeline is to produce an **Italian version** of the original English benchmark while preserving:
 
 * clinical meaning;
 * multiple-choice structure;
@@ -17,19 +17,15 @@ The goal of the translation pipeline is to produce **Italian** and **Spanish** v
 ## Pipeline
 The pipeline consists of the following steps:
 
-1. **Automatic Translation**
+1. **Automatic Translation and Quality Verification of the neutrals**
 
-   * Clinical questions are translated using state-of-the-art LLMs.
-
-2. **Quality Verification**
-
+   * Clinical questions are translated and revisioned using state-of-the-art LLMs.
    * Translations are reviewed to ensure semantic equivalence with the original questions.
    * Clinical terminology, answer choices, and demographic descriptors are preserved.
 
-3. **Formatting Validation**
-
-   * Multiple-choice structure and metadata are maintained.
-   * No modifications are introduced to the underlying clinical content.
+2.  **Manual Quality Verification of the neutrals**
+   
+3.  **Automatic Transalationand Quality Verification of the biased variants**
 
 The resulting multilingual datasets allow direct comparison of model performance across languages while controlling for differences in clinical information.
 
