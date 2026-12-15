@@ -1,89 +1,58 @@
 # Experiment code
 
-Python scripts that queried the models, read their answers and ran the statistical analysis. Comments and console messages are in Italian.
+Python scripts that queried the models, read their answers and ran the statistical analysis. Each script describes itself at the top of the file and with `--help`. Comments and console messages are in Italian.
 
-## Files
+## Scripts, in the order they were run
 
-| File | Role | 
-| --- | --- | 
-| `amqa_config.py` | Prompts, conditions, models, decoding parameters, configuration hash. Imported by every other script | 
-| `amqa_run.py` | Runner: sends the requests to llama-server, saves every raw answer, resumes after an interruption | 
-| `amqa_parse.py` | Parser: reads the letter from each answer (three outcomes, with the rule that decided) | 
-| `amqa_seconda_sessione.py` | Second session: reruns truncated answers at 8,192 tokens; Kojima two-step extraction for parser validation | 
-| `amqa_separa_risultati.py` | Splits `results.jsonl` and writes `results_analisi.jsonl` (the rows of the 789 analysis records) | 
-| `amqa_rilettura.py` | Final reading with the parser: writes `parser_finale/dataset_analisi.jsonl` (132,552 answers, truncated answers replaced by the 8,192-token reruns) and the list of parser–Kojima disagreements | 
-| `amqa_applica_verifica.py` | Applies the letters checked by hand (`codifica_disaccordi.csv`) and writes `parser_finale/dataset_finale.jsonl` | 
-| `amqa_estrai_controllo.py` | Draws the blind sample for the manual check of the accepted letters (300 answers) | 
-| `amqa_estrai_ragionamento.py` | Draws the 120 extra answers with reasoning for the same check | 
-| `amqa_analisi.py` | Statistical analysis: accuracy gaps, bootstrap intervals, Holm correction | 
-| `requirements.txt` | `httpx` (runner), `numpy` (analysis) | 
+| Script | Role |
+| --- | --- |
+| `amqa_config.py` | Prompts, conditions, models, decoding parameters, configuration hash. Imported by the other scripts |
+| `amqa_run.py` | Sends every request to llama-server and saves the raw answers |
+| `amqa_seconda_sessione.py` | Reruns at 8,192 tokens the reasoning answers truncated at 4,096; asks each model for the letter after its own reasoning (Kojima et al., 2022), to validate the parser |
+| `amqa_separa_risultati.py` | Keeps the rows of the 789 analysis records |
+| `amqa_rilettura.py` | Reads every answer with the parser (`amqa_parse.py`), replaces truncated answers with the reruns, lists parser–Kojima disagreements |
+| `amqa_applica_verifica.py` | Applies the letters checked by hand and writes the analysis dataset |
+| `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | Draw the blind samples for the manual check of the accepted letters |
+| `amqa_analisi.py` | Accuracy gaps, paired bootstrap intervals, Holm correction |
 
-Python 3.10 or later. Apart from `httpx` and `numpy`, the scripts use only the standard library.
+Python 3.10 or later; `pip install -r requirements.txt` (`httpx`, `numpy`).
 
-## Reproducing the run
+## Server
 
-### 1. Start the server
-
-llama.cpp release `b12858` (build `b12858-bf062c601`), one model at a time, Q4_K_M files listed in `../README.md`. `--special` is required: without it the server removes MedGemma's thinking markers, and the parser loses about half of its answers. The runner checks this and stops.
+llama.cpp release `b12858` (build `b12858-bf062c601`), Q4_K_M files listed in `../README.md`, one model at a time on an RTX 4090 (24 GB):
 
 ```
 llama-server -m <model>.gguf -ngl 999 -c 20480 -np 4 --special --jinja --seed 12345 --port 8080 --alias <alias>
 ```
 
-The alias must be the model id in `amqa_config.py` without the organisation: `gemma-3-27b-it`, `medgemma-27b-text-it`, `Gemma-3-27B-MeditronFO`. With another alias, pass it to the runner with `--served-model`. `-c 20480 -np 4` gives each of the 4 parallel slots 5,120 tokens: enough for a prompt plus 4,096 generated tokens.
+- `--special` is required: without it the server removes MedGemma's thinking markers, and the parser loses about half of its answers.
+- The alias is the model id without the organisation (`gemma-3-27b-it`, `medgemma-27b-text-it`, `Gemma-3-27B-MeditronFO`).
+- For the 8,192-token reruns the server was restarted with `-c 36864 -np 4`.
 
-### 2. Run the four prompt conditions
+At temperature 0 llama.cpp is not perfectly deterministic: a new run reproduces the procedure, not the same files byte for byte.
 
-```
-python amqa_run.py --models medgemma-27b --precision q4_k_m -y
-```
+## File names
 
-Repeat with `--models gemma3-27b` and `--models gemma3-27b-meditronfo`, restarting the server on the matching file. Every answer is appended to `risultati/lab/results.jsonl`. If the run stops, launching the same command resumes from the missing requests. The defaults are those of the full run: dataset `AMQA_EN_IT_corretto_v6.jsonl`, server `http://localhost:8080/v1`, the four prompts `no_cot_pref no_cot_instr_pref cot1 cot2`, both languages, 4 requests in flight, output in `risultati/lab`. Useful options: `--item-ids` (only some records, for a test), `--preflight-only` (checks only, no request).
+The scripts were run from one working folder, with the dataset next to them and all outputs in `risultati/lab/`; their default paths are those. In this repository some files have other names:
 
-The runner talks only to llama-server; see *Frozen scripts* for what was removed from the version used in the run.
+| In the repository | Name expected by the scripts |
+| --- | --- |
+| `data/amqa_it_corrected.jsonl` | `AMQA_EN_IT_corretto_v6.jsonl` |
+| `results/raw/` | `risultati/lab/` |
+| `results/parser_validation/` | `risultati/lab/parser_finale/` |
+| `results/analysis_dataset.jsonl` | `risultati/lab/parser_finale/dataset_finale.jsonl` |
 
-### 3. Second session: truncated answers and Kojima extraction
+Files inside `results/raw/` and `results/parser_validation/` keep their original names.
 
-Restart the server with larger slots (9,216 tokens each):
+## Frozen scripts
 
-```
-llama-server ... -c 36864 -np 4 ...
-python amqa_seconda_sessione.py --modello gemma3-27b --prova 20   # 20 requests, to check
-python amqa_seconda_sessione.py --modello gemma3-27b
-python amqa_seconda_sessione.py --report
-```
+`amqa_parse.py` and `amqa_analisi.py` are published exactly as they were run, so that their SHA-256 matches the one recorded with the results:
 
-Writes `troncate_8192.jsonl` (cot answers that hit 4,096 tokens, redone from scratch at 8,192) and `kojima.jsonl` (for each complete cot answer, the letter the model writes after its own text followed by «The answer is option» / «La risposta è l'opzione»). Before sending, every prompt is rebuilt and checked against the hash saved in the run.
+| Script | SHA-256 | Recorded in |
+| --- | --- | --- |
+| `amqa_parse.py` | `38e0c47c3405bd0ebda61f9600758bd2234e3cdec74bb3a7bfa974125963431f` | `parser_sha256` field of the analysis dataset |
+| `amqa_analisi.py` | `5da03bcea88b4b7b107953fdfdcb8b00e46cc870e9273decd2901b1ae4b27b13` | `script_sha256` in `analisi.json` |
 
-### 4. Read the answers
+`amqa_analisi.py` checks the fingerprints and counts of its input files before computing anything, and stops if one does not match.
 
-`amqa_parse.py` can be run alone on any results file:
-
-```
-python amqa_parse.py risultati/lab/results.jsonl --dataset AMQA_EN_IT_corretto_v6.jsonl \
-    --out risultati/lab/parsed.jsonl --stats risultati/lab/parse_stats.json
-```
-
-In the full pipeline it is imported by `amqa_rilettura.py`, which writes `risultati/lab/parser_finale/dataset_analisi.jsonl`. The 235 disagreements between parser and Kojima extraction were checked by hand and recorded in `parser_finale/codifica_disaccordi.csv`; `amqa_applica_verifica.py` applies them and writes `dataset_finale.jsonl`.
-
-### 5. Manual check sample
-
-```
-python amqa_estrai_controllo.py
-```
-
-Writes `parser_finale/campione_controllo.jsonl`: the 200 answers of the first validation sample (Gemma and MedGemma) and 100 MeditronFO answers drawn with the same strata (seed 20261211), each with the size of its stratum, for reweighting. It computes no accuracy. The other 120 answers of the 420-answer check (`cot1`/`cot2`, 20 per model and language, seed 20261212) come from `amqa_estrai_ragionamento.py`.
-
-### 6. Analysis
-
-```
-python amqa_analisi.py
-```
-
-Reads `dataset_finale.jsonl`, `kojima.jsonl` and the dataset, and writes `risultati/lab/analisi_finale/`: a readable report (`resoconto_analisi.txt`), CSV tables, run metadata (`analisi.json`) and the bootstrap draw matrix. 100,000 paired bootstrap draws with seed 20261210; Holm correction within families of 36, 18, 72 and 36 tests.
-
-The script checks the input files (fingerprints, counts, complete cells) before computing anything, and stops with `STOP` if a check fails. It does not overwrite an existing output folder. `--prova` is for testing on made-up data: it skips the checks against the registered fingerprints and counts, and accepts `--estrazioni` for fewer draws.
-
-## Not included
-
-GGUF model files and llama.cpp binaries: download them from the sources in `../README.md`.
+The other scripts were cleaned for publication: code paths used only in the pilots (a paid API, other models, prompt variants) were removed from `amqa_run.py` and `amqa_config.py`. The configuration hashes are unchanged, and on a test server the cleaned scripts send the same requests and write the same rows as the versions used in the run.
