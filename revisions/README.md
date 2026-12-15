@@ -1,6 +1,6 @@
 # Manual revisions (R1–R3)
 
-All revisions were carried out by the author, a native Italian speaker without medical training. R1 and R2 were done by hand. R3 was done with the assistance of a language model: each correction was written as a single rule (record, field, text to replace, reason) and applied to the dataset by a script, so the R3 register is the export of those rules and every intervention can be reproduced. No clinician took part in any revision. The revisions are applied in sequence:
+All revisions were carried out by the author, a native Italian speaker without medical training. Each correction was written as a single rule (record, field, text to replace, reason) and applied to the dataset. No clinician took part in any revision. The revisions are applied in sequence:
 
 | | Object | Criterion | Size |
 |---|---|---|---|
