@@ -1,6 +1,6 @@
 # Experiment code
 
-Python scripts that queried the models, read their answers and ran the statistical analysis. Each script describes itself at the top of the file and with `--help`. Comments and console messages are in Italian.
+Python scripts that queried the models, read their answers and ran the statistical analysis. Comments and console messages are in Italian.
 
 ## Scripts, in the order they were run
 
