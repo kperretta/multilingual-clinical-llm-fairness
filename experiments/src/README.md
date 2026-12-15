@@ -10,7 +10,6 @@ Python scripts that queried the models, read their answers and ran the statistic
 | `amqa_run.py` | Runner: sends the requests to llama-server, saves every raw answer, resumes after an interruption | ✅ |
 | `amqa_parse.py` | Parser: reads the letter from each answer (three outcomes, with the rule that decided) | ✅ |
 | `amqa_seconda_sessione.py` | Second session: reruns truncated answers at 8,192 tokens; Kojima two-step extraction for parser validation | ✅ |
-| `amqa_separa_risultati.py` | Splits `results.jsonl` and writes `results_analisi.jsonl` (the rows of the 789 analysis records) | ⬜ to add |
 | `amqa_rilettura.py` | Final reading with the parser: writes `parser_finale/dataset_analisi.jsonl` (132,552 answers, truncated answers replaced by the 8,192-token reruns) and the list of parser–Kojima disagreements | ⬜ to add |
 | `amqa_applica_verifica.py` | Applies the letters checked by hand (`codifica_disaccordi.csv`) and writes `parser_finale/dataset_finale.jsonl` | ⬜ to add |
 | `amqa_estrai_controllo.py` | Draws the blind sample for the manual check of the accepted letters (300 answers) | ✅ |
