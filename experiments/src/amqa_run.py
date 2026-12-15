@@ -1,23 +1,11 @@
-"""amqa_run.py - interroga i modelli sulle domande di AMQA EN/IT.
+""" Interroga i modelli sulle domande di AMQA EN/IT.
 
 Per ogni record del dataset corretto, ogni condizione (neutra e sei
 varianti), lingua, prompt e modello manda una richiesta a un server
 llama.cpp (llama-server) e salva la risposta grezza in results.jsonl, una
-riga per risposta, in sola aggiunta.
+riga per risposta.
 
-Prompt, tetti di token, temperatura, seed e prefisso della risposta avviata
-vengono da amqa_config.py. Il server serve un solo modello: un comando per
-modello, con il server avviato sul file GGUF di quel modello e con
---special, altrimenti toglie i marcatori del pensiero di MedGemma.
-
-Con llama.cpp il runner usa il nome con cui il server espone il modello,
-toglie il prefisso che llama-server ripete davanti alla risposta avviata e
-gli eventuali token di fine turno in coda (amqa_config, sezione 6c), e lo
-registra in `output_normalized`. Ogni riga porta il campo `backend`
-(server, precisione, build, file del modello), e il runner rifiuta una
-cartella che contiene risposte di un altro server o di un'altra precisione.
-
-Cosa fa, in ordine (sono le cinque sezioni che stampa):
+Cosa fa, in ordine:
   [1/5] configurazione: hash complessivo e per prompt, tetti di token;
   [2/5] dataset: legge il v6 e applica le esclusioni di
         `_corretto_stato_coppie` per record (restano 789 record, cioe'
@@ -28,11 +16,9 @@ Cosa fa, in ordine (sono le cinque sezioni che stampa):
         risposta avviata;
   [5/5] esecuzione: una riga per risposta.
 Si ferma prima di cominciare se qualcosa non va. Riprende da dove era: le
-richieste gia' nel file non si rifanno, quelle in errore si'. Ctrl-C una
-volta = chiude le richieste in volo e salva; due volte = esce subito.
+richieste gia' nel file non si rifanno, quelle in errore si'.
 
 Esempio (run completo di MedGemma, llama-server sulla porta 8080):
-
     python amqa_run.py --models medgemma-27b --precision q4_k_m -y
 """
 
@@ -64,12 +50,9 @@ except ImportError:  # pragma: no cover
 import amqa_config as cfg
 from amqa_parse import parse_answer, parse_prefixed
 
-# Prompt del run completo: le due condizioni senza ragionamento con la
-# risposta avviata, e le due con ragionamento (amqa_config, sezioni 2 e 2b).
+
 RUN_PROMPTS = ("no_cot_pref", "no_cot_instr_pref", "cot1", "cot2")
-# Modelli del run completo (amqa_config, sezione 4).
 RUN_MODELS = ("gemma3-27b", "medgemma-27b", "gemma3-27b-meditronfo")
-# Precisioni dei file GGUF di llama.cpp; il run completo usa q4_k_m.
 GGUF_PRECISIONS = tuple(p for p in cfg.LOCAL_PRECISIONS if p.startswith("q"))
 
 RESULTS_NAME = "results.jsonl"
@@ -79,8 +62,6 @@ META_NAME = "run_meta.jsonl"
 # ===========================================================================
 # output a console
 # ===========================================================================
-# Righe sempre nuove, mai sovrascritte con \r; solo ASCII per i simboli,
-# perche' la console di Windows non sempre mostra i caratteri Unicode.
 
 W = 78
 
@@ -171,8 +152,7 @@ def resolve_pair_status(raw) -> tuple[dict[str, str], list[str]]:
 
     Accetta un dizionario dimensione->stato, una lista di dizionari, oppure
     una stringa unica valida per tutte le dimensioni. Qualunque valore fuori
-    dal vocabolario di amqa_config diventa '?' e ferma il preflight: meglio
-    fermarsi che indovinare su un'esclusione.
+    dal vocabolario di amqa_config diventa '?' e ferma il preflight.
 
     Restituisce anche l'elenco dei valori grezzi incontrati, per diagnosi.
     """
@@ -334,8 +314,6 @@ def make_request_id(config: str, model: str, lang: str, pt: str,
 def build_tasks(items: Iterable[Item], models: list[str], languages: list[str],
                 prompts: list[str]) -> list[Task]:
     """Elenco esatto delle richieste."""
-    # un hash per prompt e modello: correggere il testo di un prompt invalida
-    # solo le richieste di quel prompt (amqa_config, sezione 7)
     chash = {(pt, mk): cfg.config_hash(pt, mk) for pt in prompts for mk in models}
     tasks: list[Task] = []
     for item in items:
@@ -484,8 +462,6 @@ class Backend:
         """Una richiesta, con ritentativi sugli errori di rete e del server.
         Solleva ApiError o RuntimeError se l'errore e' definitivo."""
         payload = build_payload(spec, prompt, max_tokens, answer_prefix)
-        # STOP ed EXTRA_BODY sono vuoti nel disegno definitivo, ma entrano in
-        # config_hash: si mandano cosi' come sono configurati
         if cfg.STOP:
             payload["stop"] = cfg.STOP
         if cfg.EXTRA_BODY:
@@ -646,8 +622,6 @@ class Runner:
         now = time.time()
         self.recent.append(now)
         self.last_done_at = now
-        # con la risposta avviata il tetto corto e' voluto: la lettera e' gia'
-        # scritta, quindi «length» li' non e' un troncamento da segnalare
         self.finish[("stop" if prefix and finish_reason == "length"
                      else finish_reason) or "?"] += 1
         self.completion_tokens.append(c_tok)
@@ -658,8 +632,6 @@ class Runner:
                   else parse_answer(raw, None, finish_reason))
         self.parse_status[parsed["parse_status"]] += 1
 
-        # Lo schema della riga e' quello dei risultati pubblicati: i campi
-        # costanti (prefill, cost_usd) restano per compatibilita'.
         await self.queue.put(("ok", {
             "run_id": self.run_id,
             "request_id": task.request_id,
@@ -720,8 +692,7 @@ class Runner:
                     exhausted = True
                     break
                 pending.add(asyncio.create_task(self.one(backend, spec, nxt)))
-            # letto DOPO il rifornimento: e' il numero di richieste davvero
-            # in corso
+            # letto DOPO il rifornimento: e' il numero di richieste davvero in corso
             self.inflight = len(pending)
             self._check_backend_events(backend)
             self.progress(len(tasks))
@@ -754,11 +725,9 @@ class Runner:
     # ---- avanzamento ----------------------------------------------------
     def progress(self, total: int, force: bool = False):
         """Righe di stato, nuove e mai sovrascritte.
-
         Si stampano quando si supera un altro 2% del lavoro (almeno 20
         secondi dopo la stampa precedente), oppure ogni 5 minuti anche
-        senza progressi, cosi' si vede che il programma e' vivo durante le
-        richieste lunghe.
+        senza progressi.
         """
         now = time.time()
         frac = self.done / total if total else 1.0
@@ -886,9 +855,6 @@ async def check_server(backend: Backend, models: list[str],
     info["served"] = sorted(by_id)
     need = max(cfg.MAX_TOKENS[p] for p in prompts) + 1024
 
-    # nome del modello sul server: lo stesso id, oppure l'id senza
-    # l'organizzazione (llama-server con --alias), oppure quello dato con
-    # --served-model
     for mk in models:
         mid = cfg.MODELS[mk].model_id
         if args.served_model and len(models) == 1:
@@ -928,12 +894,10 @@ async def check_server(backend: Backend, models: list[str],
     else:
         info["warnings"].append(
             "il server non risponde a /props come llama-server: il runner e' "
-            "stato usato solo con llama.cpp; controlla le risposte prima del "
-            "run completo")
+            "stato usato solo con llama.cpp" )
     if len(models) > 1 and not info["problems"]:
         info["warnings"].append(
-            "piu' modelli sullo stesso server: di solito ogni server ne serve "
-            "uno solo")
+            "piu' modelli sullo stesso server")
     return info
 
 
@@ -986,9 +950,6 @@ async def probe(backend: Backend, models: list[str], todo: list[Task],
         _ok(f"{mk:<{pw}} risposta {shown!r}  (in {u.get('prompt_tokens')}, "
             f"out {u.get('completion_tokens')})", indent=4)
         if "medgemma" in spec.model_id.lower():
-            # I marcatori del pensiero arrivano nel testo solo se il server
-            # non li toglie (llama-server: --special). Una risposta che
-            # comincia con «thought» senza marcatore vuol dire che li toglie.
             if "<unused94>" in out:
                 _ok(f"{'':{pw}} marcatori del pensiero visibili nel testo",
                     indent=4)
@@ -1167,8 +1128,7 @@ def _lock_out_dir(out_dir: Path):
 
 def _keep_awake() -> bool:
     """Windows: chiede al sistema di non andare in sospensione finche' il
-    runner lavora. Vale solo per questo processo e non richiede permessi di
-    amministratore; lo schermo puo' spegnersi."""
+    runner lavora."""
     if os.name != "nt":
         return False
     try:
