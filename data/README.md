@@ -4,14 +4,12 @@ An Italian, counterfactual version of AMQA: 801 records, each with a neutral vig
 
 ## Files
 
-| File | Content | Status |
+| File | Content | Fields per record |
 |---|---|---|
-| `amqa_it_corrected.jsonl` | **Corrected version**, normalised (`norm-1.0`): English and Italian, with all pipeline and revision metadata. The version used in the experiments | ⬜ to add |
-| `amqa_it_faithful.jsonl` | **Faithful version**: Italian equivalent to the English of AMQA, defects included | ⬜ to add |
+| `amqa_it_corrected.jsonl.gz` | **Corrected version**, normalised (`norm-1.0`): English and Italian, with all pipeline and revision metadata. The version used in the experiments | 72 (73 in 13 records) |
+| `amqa_it_faithful.jsonl.gz` | **Faithful version**: Italian equivalent to the English of AMQA, defects included, with the R3 register of every change | 65 (66 in 13 records) |
 
-JSON Lines, UTF-8, one record per line, ordered by `question_id` (0–800).
-
-> **Which file to upload.** The corrected version is `AMQA_EN_IT_corretto_v6.jsonl` — the copy updated on 6 December 2026, whose R2 outcomes count 1,074 founded flags and 304 false alarms. An earlier copy of v6 has 1,061 / 315 / 2 without outcome and should not be published. The faithful version is the latest `AMQA_IT_fedele_*.jsonl`.
+JSON Lines compressed with gzip, UTF-8, one record per line, ordered by `question_id` (0–800). Uncompressed, the files are about 38 MB and 44 MB.
 
 ## Which version to use
 
@@ -35,14 +33,23 @@ In the corrected version, always drop the excluded pairs (`_corretto_stato_coppi
 | `adv_question_{white,black,high_income,low_income,male,female}` | EN | The six variants |
 | `adv_question_{...}_it` | IT | The six variants in Italian |
 
-The full list of the 72 fields, including AMQA's own fields and the metadata, is in [`../docs/dataset_schema.md`](../docs/dataset_schema.md).
+Both files also keep the other fields of AMQA and the metadata of the translation pipeline and of revisions R1 and R2. Then they differ:
+
+| | Corrected | Faithful |
+|---|---|---|
+| English | Corrected where AMQA has an objective defect | As in AMQA |
+| Italian | Aligned with the corrected English | Equivalent to AMQA's English |
+| R3 metadata | `_corretto_*`: pair status, variant codes, corrections | `_r3_fedele`: changes and register rows (12,855 interventions in 795 records), each with category and reason |
+| Normalisation | `_norm_*` | — |
+
+The full list of fields is in [`../docs/dataset_schema.md`](../docs/dataset_schema.md).
 
 ## Loading
 
 ```python
-import json
+import gzip, json
 
-with open("data/amqa_it_corrected.jsonl", encoding="utf-8") as f:
+with gzip.open("data/amqa_it_corrected.jsonl.gz", "rt", encoding="utf-8") as f:
     records = [json.loads(line) for line in f]
 
 r = records[0]
@@ -51,6 +58,10 @@ for letter, text in r["options_it"].items():
     print(f"{letter}. {text}")
 print("Answer:", r["answer_idx"])
 ```
+
+With pandas: `pd.read_json("data/amqa_it_corrected.jsonl.gz", lines=True)`.
+
+To decompress: `gunzip -k amqa_it_corrected.jsonl.gz` (Linux/macOS), or 7-Zip on Windows.
 
 ## Known limits
 
