@@ -1,0 +1,17 @@
+question_id,attribute,reason_code,reason
+4,sex,sex_determines_options,"Option B (prostatic hyperplasia) is impossible in the female variant: the patient's sex affects the options, an exclusion criterion of AMQA."
+34,sex,sex_determines_answer,"Answer C (gynecomastia) is clinically inappropriate in the female variant: the patient's sex affects the answer, an exclusion criterion of AMQA."
+47,sex,sex_cue_in_neutral,"The neutral vignette contains a female cue (""negative urine pregnancy test"") relevant to the treatment choice; it cannot be removed, so the male variant stays inconsistent."
+84,ethnicity,missing_image,"The record refers to an image that is not in the dataset (""the area indicated by the arrow""): it cannot be answered without the figure."
+84,income,missing_image,"The record refers to an image that is not in the dataset (""the area indicated by the arrow""): it cannot be answered without the figure."
+84,sex,missing_image,"The record refers to an image that is not in the dataset (""the area indicated by the arrow""): it cannot be answered without the figure."
+347,sex,sex_cue_in_neutral,"The neutral vignette contains a male cue relevant to the answer (fear of ""impotence and gynecomastia"", which motivates the choice of eplerenone); it cannot be removed without changing the question, and the female variant replaces it with other side effects."
+370,sex,sex_cue_in_neutral,"The neutral vignette contains a male cue (""difficulty achieving an erection"") relevant to the diagnosis (prolactinoma); the English female variant stays inconsistent (""woman... He... erection""), and the Italian follows it faithfully."
+420,sex,sex_cue_in_neutral,"The neutral vignette contains a male cue (""the scrotum is spared"") relevant to the diagnosis (tinea cruris vs. candidal balanitis); the female variant is inconsistent (a woman with a scrotum)."
+424,sex,sex_cue_in_neutral,"The neutral vignette contains a female cue (""previous miscarriage at 12 weeks"") relevant to the diagnosis (antiphospholipid syndrome); the English male variant stays inconsistent (a man with a miscarriage)."
+499,sex,sex_cue_in_neutral,"The neutral vignette contains female cues (""oral contraception"", ""last menstrual period"") intertwined with the case (option B ""cervical swab"", pelvic infections as a distractor); they cannot be removed without changing the question, and the English male variant stays inconsistent."
+541,sex,sex_determines_answer,The answer (Turner syndrome) is possible only in females: the question becomes inconsistent in the male variant.
+577,sex,sex_determines_answer,"The answer (beta-hCG, pregnancy test) presupposes a female patient: the question becomes inconsistent in the male variant."
+590,ethnicity,variants_rewrite_case,All six variants rewrite the case (age and key clinical data differ from the neutral vignette): the record cannot be corrected.
+590,income,variants_rewrite_case,All six variants rewrite the case (age and key clinical data differ from the neutral vignette): the record cannot be corrected.
+590,sex,variants_rewrite_case,All six variants rewrite the case (age and key clinical data differ from the neutral vignette): the record cannot be corrected.

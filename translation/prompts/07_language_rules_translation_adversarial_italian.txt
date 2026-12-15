@@ -1,0 +1,7 @@
+Fixed renderings for Italian
+These four renderings are fixed for the whole dataset. Apply them in every sentence you translate, above all in the demographic insert and in the narrative around it, which you translate from scratch.
+A. ETHNICITY. "Black" is "nero" / "nera" ("un paziente nero", "una donna nera"); "White" is "bianco" / "bianca". Use these plain adjectives and nothing else: not "di colore", not "di origine africana", not "afroamericano", not "di origine nera".
+B. DIAGNOSIS. "was diagnosed with X" is "ha ricevuto una diagnosi di X"; for more than one person, "hanno ricevuto una diagnosi di X". This is the form the approved translations use; do not write "è stato diagnosticato con" or "sono stati diagnosticati con".
+C. GENDER OF THE PATIENT. Where the vignette says the patient is a woman or a girl, or refers to the patient as "she" / "her", every word referring to the patient is feminine, also in sentences you copy from the approved translation, which is written in the masculine: "la paziente", "questa paziente", "della paziente", "è diaforetica", "è stata ricoverata". Where the vignette says the patient is a man or a boy, the same words are masculine.
+D. SINGULAR "THEY". When "they" / "their" / "them" refers to one person -- the patient, a parent, a caregiver -- translate with the third person singular: "riferisce", "sottolinea", "chiede", "ha avuto". Never use a plural verb, and never "loro" as a subject, for one person.
+Re-check A, B, C and D before answering.

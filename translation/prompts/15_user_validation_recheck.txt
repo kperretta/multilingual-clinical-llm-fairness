@@ -1,0 +1,11 @@
+Issue you reported on the previous version, and whose fix the translator has applied:
+{previous_issue}
+
+Context (the clinical question or vignette this text belongs to, for disambiguation only; "(none)" if not applicable):
+{context}
+
+Source (EN):
+{source}
+
+Current translation ({target_language}):
+{translation}

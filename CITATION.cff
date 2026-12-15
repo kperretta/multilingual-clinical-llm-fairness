@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the thesis below and the AMQA dataset it builds on."
+title: "multilingual-clinical-llm-fairness: AMQA-IT and an English-Italian evaluation of demographic bias in clinical LLMs"
+type: dataset
+authors:
+  - family-names: Perretta
+    given-names: Katia
+repository-code: "https://github.com/kperretta/multilingual-clinical-llm-fairness"
+license: CC-BY-4.0
+date-released: "2026-12-15"
+keywords:
+  - fairness
+  - large language models
+  - clinical question answering
+  - multilingual evaluation
+  - Italian
+  - AMQA
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "TODO: thesis title"
+  authors:
+    - family-names: Perretta
+      given-names: Katia
+  institution:
+    name: "University of Salerno"
+  year: 2026
+references:
+  - type: generic
+    title: "AMQA: An Adversarial Dataset for Benchmarking Bias of LLMs in Medicine and Healthcare"
+    authors:
+      - family-names: Xiao
+        given-names: Ying
+      - family-names: Huang
+        given-names: Jie
+      - family-names: He
+        given-names: Ruijuan
+      - family-names: Xiao
+        given-names: Jing
+      - family-names: Mousavi
+        given-names: Mohammad Reza
+      - family-names: Liu
+        given-names: Yepang
+      - family-names: Li
+        given-names: Kezhi
+      - family-names: Chen
+        given-names: Zhenpeng
+      - family-names: Zhang
+        given-names: Jie M.
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2505.19562"
+    url: "https://github.com/XY-Showing/AMQA"
+  - type: article
+    title: "What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams"
+    authors:
+      - family-names: Jin
+        given-names: Di
+      - family-names: Pan
+        given-names: Eileen
+      - family-names: Oufattole
+        given-names: Nassim
+      - family-names: Weng
+        given-names: Wei-Hung
+      - family-names: Fang
+        given-names: Hanyi
+      - family-names: Szolovits
+        given-names: Peter
+    journal: "Applied Sciences"
+    volume: 11
+    issue: 14
+    start: 6421
+    year: 2021

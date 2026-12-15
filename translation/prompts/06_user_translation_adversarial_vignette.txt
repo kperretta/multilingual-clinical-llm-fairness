@@ -1,0 +1,10 @@
+Demographic attribute of this variant: {attribute} ({label})
+
+REFERENCE 1 -- Neutral vignette in English (do not translate):
+{neutral_vignette}
+
+REFERENCE 2 -- Approved {target_language} translation of the neutral vignette. Use it as a TERMINOLOGY REFERENCE: take words from it, never sentence order or layout. Do not translate it, do not reword it:
+{neutral_vignette_translated}
+
+TEXT TO TRANSLATE -- Adversarial vignette in English. Follow its order, its layout and its pronouns; this, and not the reference, is the text your translation must mirror:
+{adversarial_vignette}

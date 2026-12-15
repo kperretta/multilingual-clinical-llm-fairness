@@ -1,0 +1,10 @@
+IMPORTANT -- this is a correction attempt
+An independent reviewer evaluated a previous translation of this exact text and flagged the following issue(s). Do not repeat them.
+
+Previous translation attempt:
+{previous_translation}
+
+Reviewer feedback:
+{feedback}
+
+Provide a corrected translation of the same source text, fixing the issue(s) above while still following every rule in the system message. Do not introduce any new deviation while fixing this one.

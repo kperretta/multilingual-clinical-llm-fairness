@@ -1,0 +1,2 @@
+Text to translate into {target_language}:
+{text}

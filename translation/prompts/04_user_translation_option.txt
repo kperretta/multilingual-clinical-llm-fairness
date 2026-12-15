@@ -1,0 +1,4 @@
+Clinical question (CONTEXT ONLY, do not translate):
+{question}
+Answer option to translate into {target_language}:
+{text}

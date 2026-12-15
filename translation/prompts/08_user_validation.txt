@@ -1,0 +1,8 @@
+Context (the clinical question or vignette this text belongs to, for disambiguation only; "(none)" if not applicable):
+{context}
+
+Source (EN):
+{source}
+
+Translation ({target_language}):
+{translation}
