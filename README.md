@@ -1,10 +1,5 @@
 # Multilingual Clinical LLM Fairness
 
-Data, prompts, code and results for the bachelor's thesis
-
-> **TODO: thesis title**
-> Katia Perretta — SeSa Lab, University of Salerno, 2026
-
 The project measures **demographic accuracy gaps** of large language models on clinical multiple-choice questions, in **English and Italian**. It has two parts:
 
 1. **AMQA-IT**, an Italian version of the AMQA benchmark ([Xiao et al., 2025](https://arxiv.org/abs/2505.19562)), built with a semi-automatic translation pipeline and three manual revisions;
