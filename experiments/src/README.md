@@ -2,8 +2,6 @@
 
 Python scripts that queried the models, read their answers and ran the statistical analysis. Comments and console messages are in Italian.
 
-No API key is written in these files. llama-server needs no key; if it was started with `--api-key`, pass the same key to the runner with `--api-key` or the `VLLM_API_KEY` environment variable.
-
 ## Files
 
 | File | Role | Status |
