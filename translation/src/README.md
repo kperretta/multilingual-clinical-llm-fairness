@@ -4,8 +4,7 @@
 |---|---|---|
 | `traduci_amqa_fase1.py` | Phase 1: translation and validation of neutral vignettes and options, one retranslation with the validator's feedback, recheck | ✅ |
 | `traduci_amqa_fase2.py` | Phase 2: translation of the six variants anchored to the reviewed neutral vignette, validation and flags; no retranslation | ✅ |
-| `prompts_amqa_4_8.py` | Prompt module imported by both scripts. Final content: v5.9 (the file name did not change across versions; the version is in the module docstring) | ⬜ to add |
-| `correggi_calchi.py` | Deterministic replacement of the calque «è stato diagnosticato con» after Phase 2 | ⬜ to add |
+| `prompts_amqa_4_8.py` | Prompt module imported by both scripts. | ⬜ to add |
 | `amqa_normalize.py` | Whitespace and Unicode normalisation (`norm-1.0`) of the corrected version | ⬜ to add |
 | `requirements.txt` | Python dependencies | ✅ |
 
