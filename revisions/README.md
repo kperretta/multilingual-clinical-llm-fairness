@@ -14,7 +14,7 @@ The reviewed neutral vignette produced by R1 is the **anchor** given to the tran
 
 | File | Content | 
 |---|---|
-| `r2_corrections.csv` | R2 correction log | 
+| `r2_corrections.csv` | Register of every change applied during R2 | 
 | `r3_faithful_version_changes.csv` | Register of every change to the Italian of the faithful version (R3, plus the R2 corrections still in the final text), with category, reason and phase | 
 | `corrected_version_changes.csv` | Register of every change of the corrected version, English and Italian, with type and reason | 
 | `pair_status.csv` | Status of the 2,403 counterfactual pairs in the corrected version | 
