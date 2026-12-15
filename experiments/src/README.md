@@ -2,14 +2,14 @@
 
 Python scripts that queried the models, read their answers and ran the statistical analysis. Comments and console messages are in Italian.
 
-No API key is written in these files. The runner reads a key only from an environment variable (`FEATHERLESS_API_KEY`, used in the pilots) or from `--api-key`. A local llama.cpp server needs no key.
+No API key is written in these files. llama-server needs no key; if it was started with `--api-key`, pass the same key to the runner with `--api-key` or the `VLLM_API_KEY` environment variable.
 
 ## Files
 
 | File | Role | Status |
 | --- | --- | --- |
 | `amqa_config.py` | Prompts, conditions, models, decoding parameters, configuration hash. Imported by every other script | ✅ |
-| `amqa_run.py` | Runner: sends the requests to an OpenAI-compatible server, saves every raw answer, resumes after an interruption | ✅ |
+| `amqa_run.py` | Runner: sends the requests to llama-server, saves every raw answer, resumes after an interruption | ✅ |
 | `amqa_parse.py` | Parser: reads the letter from each answer (three outcomes, with the rule that decided) | ✅ |
 | `amqa_seconda_sessione.py` | Second session: reruns truncated answers at 8,192 tokens; Kojima two-step extraction for parser validation | ✅ |
 | `amqa_separa_risultati.py` | Splits `results.jsonl` and writes `results_analisi.jsonl` (the rows of the 789 analysis records) | ⬜ to add |
@@ -54,13 +54,12 @@ The alias must be the model id in `amqa_config.py` without the organisation: `ge
 ### 2. Run the four prompt conditions
 
 ```
-python amqa_run.py --dataset AMQA_EN_IT_corretto_v6.jsonl --models medgemma-27b \
-    --prompts no_cot_pref no_cot_instr_pref cot1 cot2 \
-    --base-url http://localhost:8080/v1 --precision q4_k_m \
-    --concurrency 4 --out-dir risultati/lab -y
+python amqa_run.py --models medgemma-27b --precision q4_k_m -y
 ```
 
-Repeat with `--models gemma3-27b` and `--models gemma3-27b-meditronfo`, restarting the server on the matching file. Every answer is appended to `risultati/lab/results.jsonl`. If the run stops, launching the same command resumes from the missing requests. Useful options: `--pilot N` (N random items), `--preflight-only` (checks only), `--mock` (no server).
+Repeat with `--models gemma3-27b` and `--models gemma3-27b-meditronfo`, restarting the server on the matching file. Every answer is appended to `risultati/lab/results.jsonl`. If the run stops, launching the same command resumes from the missing requests. The defaults are those of the full run: dataset `AMQA_EN_IT_corretto_v6.jsonl`, server `http://localhost:8080/v1`, the four prompts `no_cot_pref no_cot_instr_pref cot1 cot2`, both languages, 4 requests in flight, output in `risultati/lab`. Useful options: `--item-ids` (only some records, for a test), `--preflight-only` (checks only, no request).
+
+The pilots ran on Featherless and with other models and prompt variants; the code paths used only there were removed from this version of the runner. For the requests of the full run it sends the same bodies and writes the same rows.
 
 ### 3. Second session: truncated answers and Kojima extraction
 
