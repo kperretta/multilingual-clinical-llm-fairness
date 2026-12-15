@@ -4,7 +4,7 @@ All revisions were carried out by the author, a native Italian speaker without m
 
 | | Object | Criterion | Size |
 |---|---|---|---|
-| **R1** | 801 Italian neutral vignettes and their options, after Phase 1 | Equivalence to the English source; standard Italian medical usage; uniform conventions C1–C8 for recurring expressions | 682 interventions in 432 records (53.9%) |
+| **R1** | 801 Italian neutral vignettes and their options, after Phase 1 | Equivalence to the English source; standard Italian medical usage | 682 interventions in 432 records (53.9%) |
 | **R2** | 4,806 Italian variants, after Phase 2, guided by the flags of the pipeline | Equivalence to the English variant | 1,389 corrections in 605 records |
 | **R3** | All 801 records, English and Italian, read in full | (a) faithful version: equivalence; (b) corrected version: objective defects of AMQA | (a) 12,855 interventions in 795 records; (b) 1,879 interventions in 335 records (988 English, 891 Italian) |
 
@@ -14,12 +14,11 @@ The reviewed neutral vignette produced by R1 is the **anchor** given to the tran
 
 | File | Content | Status |
 |---|---|---|
-| `r2_corrections.csv` | R2 correction log | ✅ |
-| `r3_faithful_version_changes.csv` | Register of every change to the Italian of the faithful version (R3, plus the R2 corrections still in the final text), with category, reason and phase | ✅ |
-| `corrected_version_changes.csv` | Register of every change of the corrected version, English and Italian, with type and reason | ✅ |
-| `pair_status.csv` | Status of the 2,403 counterfactual pairs in the corrected version | ✅ |
-| `excluded_pairs.csv` | The 16 excluded pairs, with the reason | ✅ |
-| `r1_review_report.md` | R1 interventions and conventions C1–C8 | ⬜ optional |
+| `r2_corrections.csv` | R2 correction log | 
+| `r3_faithful_version_changes.csv` | Register of every change to the Italian of the faithful version (R3, plus the R2 corrections still in the final text), with category, reason and phase | 
+| `corrected_version_changes.csv` | Register of every change of the corrected version, English and Italian, with type and reason | 
+| `pair_status.csv` | Status of the 2,403 counterfactual pairs in the corrected version | 
+| `excluded_pairs.csv` | The 16 excluded pairs, with the reason |
 
 The two registers are also stored in the datasets themselves: field `_r3_fedele` of `../data/amqa_it_faithful.jsonl.gz` and field `_corretto_modifiche` of `../data/amqa_it_corrected.jsonl.gz`. The CSV files are the same content in a form that can be read and searched without loading the datasets.
 
