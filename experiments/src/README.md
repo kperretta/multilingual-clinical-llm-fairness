@@ -41,18 +41,3 @@ The scripts were run from one working folder, with the dataset next to them and 
 | `results/raw/` | `risultati/lab/` |
 | `results/parser_validation/` | `risultati/lab/parser_finale/` |
 | `results/analysis_dataset.jsonl` | `risultati/lab/parser_finale/dataset_finale.jsonl` |
-
-Files inside `results/raw/` and `results/parser_validation/` keep their original names.
-
-## Frozen scripts
-
-`amqa_parse.py` and `amqa_analisi.py` are published exactly as they were run, so that their SHA-256 matches the one recorded with the results:
-
-| Script | SHA-256 | Recorded in |
-| --- | --- | --- |
-| `amqa_parse.py` | `38e0c47c3405bd0ebda61f9600758bd2234e3cdec74bb3a7bfa974125963431f` | `parser_sha256` field of the analysis dataset |
-| `amqa_analisi.py` | `5da03bcea88b4b7b107953fdfdcb8b00e46cc870e9273decd2901b1ae4b27b13` | `script_sha256` in `analisi.json` |
-
-`amqa_analisi.py` checks the fingerprints and counts of its input files before computing anything, and stops if one does not match.
-
-The other scripts were cleaned for publication: code paths used only in the pilots (a paid API, other models, prompt variants) were removed from `amqa_run.py` and `amqa_config.py`. The configuration hashes are unchanged, and on a test server the cleaned scripts send the same requests and write the same rows as the versions used in the run.
