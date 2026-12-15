@@ -17,7 +17,7 @@ The reviewed neutral vignette produced by R1 is the **anchor** given to the tran
 | `r2_corrections.csv` | R2 correction log | ✅ |
 | `pair_status.csv` | Status of the 2,403 counterfactual pairs in the corrected version | ✅ |
 | `excluded_pairs.csv` | The 16 excluded pairs, with the reason | ✅ |
-| `r3_change_register.xlsx` | R3 register of every intervention, faithful and corrected version | ⬜ to add (`Registro_modifiche_completo_v3.xlsx`) |
+| R3 register | Every R3 intervention of the faithful version (12,855), with category and reason, is stored in the dataset itself: field `_r3_fedele` of `../data/amqa_it_faithful.jsonl.gz`. The corrections of the corrected version are in `_corretto_modifiche` of `../data/amqa_it_corrected.jsonl.gz` | ✅ |
 | `r1_review_report.md` | R1 interventions and conventions C1–C8 | ⬜ optional |
 
 ### `r2_corrections.csv`
