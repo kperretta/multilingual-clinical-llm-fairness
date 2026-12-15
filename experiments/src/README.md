@@ -1,8 +1,6 @@
 # Experiment code
 
-> **To add.** Copy here the final scripts. Remove any API key or token first (Featherless, Hugging Face), and revoke any key that was ever written in a script.
-
-Expected files:
+Files:
 
 | File | Content |
 |---|---|
