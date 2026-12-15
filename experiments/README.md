@@ -60,8 +60,6 @@ In the two conditions without R, the model's answer is **started with the prefix
 | Max output tokens | 24 (direct conditions), 4,096 (reasoning conditions) |
 | Truncated responses | Every reasoning response that hit 4,096 tokens was run again with an 8,192-token cap (283 responses), and the new response replaced the old one |
 
-Running llama.cpp with several parallel requests is not fully deterministic: of the first 155 truncated responses rerun, only 9 restarted identically.
-
 ## Reading the responses
 
 A deterministic parser, identical for all models and both languages, assigns each response one of three outcomes: **interpretable** (a letter extracted without ambiguity), **interpretable by match** (the model wrote the text of an option), **not interpretable** (refusal, no choice, conflicting choices, truncated). Main rules:
