@@ -2,6 +2,8 @@
 
 Python scripts that queried the models, read their answers and ran the statistical analysis. Comments and console messages are in Italian.
 
+No API key is written in these files. llama-server needs no key; if it was started with `--api-key`, pass the same key to the runner with `--api-key` or the `LLAMA_API_KEY` environment variable.
+
 ## Files
 
 | File | Role | Status |
@@ -10,6 +12,7 @@ Python scripts that queried the models, read their answers and ran the statistic
 | `amqa_run.py` | Runner: sends the requests to llama-server, saves every raw answer, resumes after an interruption | ✅ |
 | `amqa_parse.py` | Parser: reads the letter from each answer (three outcomes, with the rule that decided) | ✅ |
 | `amqa_seconda_sessione.py` | Second session: reruns truncated answers at 8,192 tokens; Kojima two-step extraction for parser validation | ✅ |
+| `amqa_separa_risultati.py` | Splits `results.jsonl` and writes `results_analisi.jsonl` (the rows of the 789 analysis records) | ⬜ to add |
 | `amqa_rilettura.py` | Final reading with the parser: writes `parser_finale/dataset_analisi.jsonl` (132,552 answers, truncated answers replaced by the 8,192-token reruns) and the list of parser–Kojima disagreements | ⬜ to add |
 | `amqa_applica_verifica.py` | Applies the letters checked by hand (`codifica_disaccordi.csv`) and writes `parser_finale/dataset_finale.jsonl` | ⬜ to add |
 | `amqa_estrai_controllo.py` | Draws the blind sample for the manual check of the accepted letters (300 answers) | ✅ |
@@ -19,9 +22,22 @@ Python scripts that queried the models, read their answers and ran the statistic
 
 Python 3.10 or later. Apart from `httpx` and `numpy`, the scripts use only the standard library.
 
+## Frozen scripts
+
+`amqa_parse.py` and `amqa_analisi.py` are published exactly as they were run, without any edit, so that their SHA-256 matches the fingerprint recorded with the results:
+
+| File | SHA-256 | Recorded in |
+| --- | --- | --- |
+| `amqa_parse.py` | `38e0c47c3405bd0ebda61f9600758bd2234e3cdec74bb3a7bfa974125963431f` | `parser_sha256` field of the analysis dataset |
+| `amqa_analisi.py` | `5da03bcea88b4b7b107953fdfdcb8b00e46cc870e9273decd2901b1ae4b27b13` | `script_sha256` in `analisi.json` and in the report |
+
+Their comments still mention the internal analysis plan and working folders of the author.
+
+The other scripts were cleaned for publication. The pilots ran on Featherless (a paid API) and with other models and prompt variants; the code paths and settings used only there were removed from `amqa_run.py` and `amqa_config.py`. The configuration hashes are unchanged, and on a test server the cleaned runner and second-session script send the same requests and write the same rows as the versions used in the run.
+
 ## Configuration hash
 
-`amqa_config.config_hash(prompt_type, model_key)` is written in every result row and is part of each `request_id`. It covers everything that changes what the model receives: prompt templates, answer prefix, `max_tokens`, temperature, seed, stop sequences, condition-to-field mapping, option format, and the ids of the three models frozen at the start. Models added later carry their own signature (id, request mode, template), so adding a model does not change the existing hashes.
+`amqa_config.config_hash(prompt_type, model_key)` is written in every result row and is part of each `request_id`. It covers everything that changes what the model receives: prompt templates, answer prefix, `max_tokens`, temperature, seed, stop sequences, condition-to-field mapping, option format, and the ids of the three models frozen at the start (Gemma, MedGemma and Aloe-Beta 72B, which was later dropped from the design but whose id stays in the hash). MeditronFO, added later, carries its own signature (model id and request mode), so adding it did not change the existing hashes.
 
 If you edit any of these, the hashes change and the runner no longer recognises saved answers as done. Changing *what* you run (models, languages, prompt types, items) does not change the hash.
 
@@ -56,7 +72,7 @@ python amqa_run.py --models medgemma-27b --precision q4_k_m -y
 
 Repeat with `--models gemma3-27b` and `--models gemma3-27b-meditronfo`, restarting the server on the matching file. Every answer is appended to `risultati/lab/results.jsonl`. If the run stops, launching the same command resumes from the missing requests. The defaults are those of the full run: dataset `AMQA_EN_IT_corretto_v6.jsonl`, server `http://localhost:8080/v1`, the four prompts `no_cot_pref no_cot_instr_pref cot1 cot2`, both languages, 4 requests in flight, output in `risultati/lab`. Useful options: `--item-ids` (only some records, for a test), `--preflight-only` (checks only, no request).
 
-The pilots ran on Featherless and with other models and prompt variants; the code paths used only there were removed from this version of the runner. For the requests of the full run it sends the same bodies and writes the same rows.
+The runner talks only to llama-server; see *Frozen scripts* for what was removed from the version used in the run.
 
 ### 3. Second session: truncated answers and Kojima extraction
 
