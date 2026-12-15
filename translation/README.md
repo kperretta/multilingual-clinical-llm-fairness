@@ -32,9 +32,7 @@ Using a validator from another family limits the risk that the validator shares,
 - the reviewed Italian neutral vignette, to be used as a **glossary, not a template**: its terms are binding, its sentence order and layout are not;
 - the English variant, which alone decides order, layout, pronouns and grammatical gender.
 
-Phase 2 runs in a single pass, without retranslation: retranslation fixed some serious errors but introduced almost as many in the pilots. Flags are stored in the record (`_fase2_problemi_da_revisionare`) and guide manual revision R2. A deterministic post-processing step replaces the calque «è stato diagnosticato con» with «ha ricevuto una diagnosi di».
-
-Phase 1 ran on 12–21 September 2026, Phase 2 on 9–19 October 2026.
+Phase 2 runs in a single pass, without retranslation: retranslation fixed some serious errors but introduced almost as many in the pilots. Flags are stored in the record (`_fase2_problemi_da_revisionare`) and guide manual revision R2.
 
 ## Prompts
 
