@@ -2,8 +2,6 @@
 
 Full text of the prompts sent to the translator (GPT-oss-120b) and to the validator (Gemini 3.5 Flash-Lite). Version **v5.9** (Phase 2; prompt fingerprint `02baa8e4e7bbb24e`, configuration fingerprint `ea8bd9ac63385983`). Phase 1 used v5.8 (fingerprint `3f1cd9012606a4b5`), which differs only in the language rules for the variants (files 07 and 12), not used in Phase 1.
 
-> **Note.** These files reproduce the prompt texts as given in the thesis draft. Line breaks inside paragraphs were not reproduced there, so they are not here either; sections, lists and wording are unchanged. The exact strings used at runtime are in the prompts file of the pipeline (`../src/`).
-
 Every call has a **system message** (`SYSTEM_*`: role and rules) and a **user message** (`USER_*`: the text to translate or check).
 
 ## Which prompt for which task
