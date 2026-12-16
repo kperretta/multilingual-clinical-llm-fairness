@@ -1,5 +1,4 @@
-Analisi AMQA EN/IT - amqa_analisi.py (versione del 11/12/2026)
-Lanciato il 11/12/2026 14:24  -  durata 18 s
+Analisi AMQA EN/IT - amqa_analisi.py 
 Script SHA-256: 5da03bcea88b4b7b107953fdfdcb8b00e46cc870e9273decd2901b1ae4b27b13
   dataset    a7a5eb2203dab6dcb97a53980c10e9104dbac560a56da641f0250b5f3b6bce2f  risultati\lab\parser_finale\dataset_finale.jsonl
   kojima     dda69427c2d09fbd83b9d199e1b90e50ff66ba54522d70a9b9624de004f54047  risultati\lab\kojima.jsonl
