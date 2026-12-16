@@ -4,7 +4,7 @@ All revisions were carried out by the author, a native Italian speaker without m
 
 | | Object | Criterion | Size |
 |---|---|---|---|
-| **R1** | 801 Italian neutral vignettes and their options, after Phase 1 | Equivalence to the English source; standard Italian medical usage | 682 interventions in 432 records (53.9%) |
+| **R1** | 801 Italian neutral vignettes and their options, after Phase 1 | Equivalence to the English source; standard Italian medical usage | 682 findings in 432 records (53.9%), plus 908 form-only changes |
 | **R2** | 4,806 Italian variants, after Phase 2, guided by the flags of the pipeline | Equivalence to the English variant | 1,389 corrections in 605 records |
 | **R3** | All 801 records, English and Italian, read in full | (a) faithful version: equivalence; (b) corrected version: objective defects of AMQA | (a) 12,855 interventions in 795 records; (b) 1,879 interventions in 335 records (988 English, 891 Italian) |
 
