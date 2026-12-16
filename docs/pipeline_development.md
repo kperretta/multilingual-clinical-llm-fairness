@@ -65,6 +65,6 @@ The final pipeline (`../translation/README.md`) is the result of four architectu
 | F2-a | 5 | First version of the Phase 2 script | Drift at retranslation in 2 of 5 records | Attribute and drift checks |
 | F2-b | 15 | Attribute and drift checks | Retranslation fixed 4 serious errors and introduced 3 | Retranslation removed |
 | F2-c | 20 | Single pass, with flags | 35 of 120 variants flagged; four recurring error types in the new text | Basis for rules A–D |
-| F2-d | 36 | Extended run, stopped at record 41 | 25 of 84 flags about errors of the neutral vignette; *Black* rendered «di colore» in 10 of 36 variants | - |
+| F2-d | 36 | Extended run, stopped at record 41 | 25 of 84 flags about errors of the neutral vignette; *Black* rendered «di colore» in 10 of 36 variants | — |
 | F2-e | 10 | Language rules A–D | Three of the four error types eliminated | Adopted and frozen |
 | F2-f | 10 | Rule B extended; rule E on income | Real errors from 15 to 18; sentences copied from the neutral vignette from 3 to 7 | Discarded |
