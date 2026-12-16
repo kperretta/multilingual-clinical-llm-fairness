@@ -2,7 +2,7 @@
 
 Output of the analysis script (`amqa_analisi.py`), run on `../analysis_dataset.jsonl.gz`. These are the numbers reported in the thesis.
 
-Files were renamed in English; their **content is unchanged**, so column names and labels inside them are in Italian (`modello`, `lingua`, `divario`, `ic_inf`, …). Values are proportions (0.239 = 23.9 percentage points), except in `analysis_report.txt`, which is in percentage points.
+Column names and labels inside the files are in Italian (`modello`, `lingua`, `divario`, `ic_inf`, …). Values are proportions (0.239 = 23.9 percentage points), except in `analysis_report.txt`, which is in percentage points.
 
 | File | Original name | Content |
 |---|---|---|
