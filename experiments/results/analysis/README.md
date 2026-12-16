@@ -1,6 +1,6 @@
 # Analysis results
 
-Output of the analysis script (`amqa_analisi.py`, version of 11 December 2026, SHA-256 `5da03bce…`), run on `../analysis_dataset.jsonl.gz` (`dataset_finale.jsonl`, SHA-256 `a7a5eb22…`). These are the numbers reported in the thesis.
+Output of the analysis script (`amqa_analisi.py`), run on `../analysis_dataset.jsonl.gz`. These are the numbers reported in the thesis.
 
 Files were renamed in English; their **content is unchanged**, so column names and labels inside them are in Italian (`modello`, `lingua`, `divario`, `ic_inf`, …). Values are proportions (0.239 = 23.9 percentage points), except in `analysis_report.txt`, which is in percentage points.
 
