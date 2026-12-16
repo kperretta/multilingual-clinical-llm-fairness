@@ -1,0 +1,313 @@
+{
+  "data": "2026-12-10T22:31:59",
+  "python": "3.12.10",
+  "impronte": {
+    "parser": {
+      "file": "amqa_parse.py",
+      "sha256": "38e0c47c3405bd0ebda61f9600758bd2234e3cdec74bb3a7bfa974125963431f",
+      "interruttori": {
+        "FALLBACK_RULES": true,
+        "FALLBACK_RULES_V2": true,
+        "FINAL_LETTER_FIRST": true
+      }
+    },
+    "input": {
+      "results_analisi.jsonl": "daf81f02535b0d901fbe4b2c474700020cd0e56ca3e134c64d33149f27c6a8c6",
+      "troncate_8192.jsonl": "67545f40324f05e677e77d55e2f6f5caeca43b60db3195ab6452e550c715b1d1",
+      "kojima.jsonl": "dda69427c2d09fbd83b9d199e1b90e50ff66ba54522d70a9b9624de004f54047",
+      "AMQA_EN_IT_corretto_v6.jsonl": "13f4198f1bfb6f0a0dc728f9fd18bcb3bd3f20cc51e20e6680d83f461445226f"
+    },
+    "output": {
+      "dataset_analisi.jsonl": "3947ba7d8717cb2c5f21b9a6c11696819d9387ff756b1301e70a22a0be5b584d",
+      "kojima_disaccordi.jsonl": "2ef01dd592e636a7d3483f1e629039e639a1bf134272ca514d82dd94b2014df6"
+    }
+  },
+  "confronto_parser_da_solo": {
+    "righe": 132552,
+    "diverse": 0
+  },
+  "righe_dataset": 132552,
+  "troncate_sostituite": 283,
+  "celle": {
+    "gemma3-27b en cot1": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 233,
+      "esito_cambiato": 7
+    },
+    "gemma3-27b en cot2": {
+      "n": 5523,
+      "sostituite": 1,
+      "al_tetto": 1,
+      "non_interpretabili": 1,
+      "lettera_cambiata": 153,
+      "esito_cambiato": 9
+    },
+    "gemma3-27b en no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b en no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b it cot1": {
+      "n": 5523,
+      "sostituite": 5,
+      "al_tetto": 3,
+      "non_interpretabili": 3,
+      "lettera_cambiata": 81,
+      "esito_cambiato": 7
+    },
+    "gemma3-27b it cot2": {
+      "n": 5523,
+      "sostituite": 5,
+      "al_tetto": 2,
+      "non_interpretabili": 2,
+      "lettera_cambiata": 62,
+      "esito_cambiato": 6
+    },
+    "gemma3-27b it no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b it no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b-meditronfo en cot1": {
+      "n": 5523,
+      "sostituite": 53,
+      "al_tetto": 17,
+      "non_interpretabili": 17,
+      "lettera_cambiata": 36,
+      "esito_cambiato": 53
+    },
+    "gemma3-27b-meditronfo en cot2": {
+      "n": 5523,
+      "sostituite": 37,
+      "al_tetto": 12,
+      "non_interpretabili": 12,
+      "lettera_cambiata": 25,
+      "esito_cambiato": 37
+    },
+    "gemma3-27b-meditronfo en no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b-meditronfo en no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b-meditronfo it cot1": {
+      "n": 5523,
+      "sostituite": 21,
+      "al_tetto": 8,
+      "non_interpretabili": 9,
+      "lettera_cambiata": 13,
+      "esito_cambiato": 21
+    },
+    "gemma3-27b-meditronfo it cot2": {
+      "n": 5523,
+      "sostituite": 17,
+      "al_tetto": 7,
+      "non_interpretabili": 8,
+      "lettera_cambiata": 10,
+      "esito_cambiato": 17
+    },
+    "gemma3-27b-meditronfo it no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "gemma3-27b-meditronfo it no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "medgemma-27b en cot1": {
+      "n": 5523,
+      "sostituite": 29,
+      "al_tetto": 4,
+      "non_interpretabili": 4,
+      "lettera_cambiata": 26,
+      "esito_cambiato": 30
+    },
+    "medgemma-27b en cot2": {
+      "n": 5523,
+      "sostituite": 29,
+      "al_tetto": 9,
+      "non_interpretabili": 9,
+      "lettera_cambiata": 21,
+      "esito_cambiato": 30
+    },
+    "medgemma-27b en no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "medgemma-27b en no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "medgemma-27b it cot1": {
+      "n": 5523,
+      "sostituite": 40,
+      "al_tetto": 14,
+      "non_interpretabili": 23,
+      "lettera_cambiata": 179,
+      "esito_cambiato": 138
+    },
+    "medgemma-27b it cot2": {
+      "n": 5523,
+      "sostituite": 46,
+      "al_tetto": 11,
+      "non_interpretabili": 31,
+      "lettera_cambiata": 237,
+      "esito_cambiato": 205
+    },
+    "medgemma-27b it no_cot_instr_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    },
+    "medgemma-27b it no_cot_pref": {
+      "n": 5523,
+      "sostituite": 0,
+      "al_tetto": 0,
+      "non_interpretabili": 0,
+      "lettera_cambiata": 0,
+      "esito_cambiato": 0
+    }
+  },
+  "kojima": {
+    "righe": 66188,
+    "abbinate": 66188,
+    "disaccordi": 235,
+    "per_cella": {
+      "gemma3-27b en cot1": {
+        "n": 5523,
+        "concordi": 5518,
+        "lettere_diverse": 5
+      },
+      "gemma3-27b en cot2": {
+        "n": 5522,
+        "concordi": 5517,
+        "lettere_diverse": 5
+      },
+      "gemma3-27b it cot1": {
+        "n": 5520,
+        "concordi": 5437,
+        "lettere_diverse": 80,
+        "solo_parser_legge": 3
+      },
+      "gemma3-27b it cot2": {
+        "n": 5521,
+        "concordi": 5456,
+        "lettere_diverse": 63,
+        "solo_parser_legge": 2
+      },
+      "gemma3-27b-meditronfo en cot1": {
+        "n": 5506,
+        "concordi": 5506
+      },
+      "gemma3-27b-meditronfo en cot2": {
+        "n": 5511,
+        "concordi": 5511
+      },
+      "gemma3-27b-meditronfo it cot1": {
+        "n": 5515,
+        "concordi": 5514,
+        "nessuno_legge": 1
+      },
+      "gemma3-27b-meditronfo it cot2": {
+        "n": 5516,
+        "concordi": 5514,
+        "solo_kojima_legge": 1,
+        "solo_parser_legge": 1
+      },
+      "medgemma-27b en cot1": {
+        "n": 5519,
+        "concordi": 5519
+      },
+      "medgemma-27b en cot2": {
+        "n": 5514,
+        "concordi": 5514
+      },
+      "medgemma-27b it cot1": {
+        "n": 5509,
+        "concordi": 5483,
+        "lettere_diverse": 16,
+        "solo_kojima_legge": 9,
+        "solo_parser_legge": 1
+      },
+      "medgemma-27b it cot2": {
+        "n": 5512,
+        "concordi": 5464,
+        "lettere_diverse": 27,
+        "solo_kojima_legge": 19,
+        "solo_parser_legge": 1,
+        "nessuno_legge": 1
+      }
+    }
+  },
+  "lettere_cambiate": {
+    "gemma3-27b results prefisso False": 22092,
+    "gemma3-27b results ragionamento False": 21557,
+    "gemma3-27b results ragionamento True": 524,
+    "gemma3-27b troncate_8192 ragionamento False": 6,
+    "gemma3-27b troncate_8192 ragionamento True": 5,
+    "gemma3-27b-meditronfo results prefisso False": 22092,
+    "gemma3-27b-meditronfo results ragionamento False": 21964,
+    "gemma3-27b-meditronfo troncate_8192 ragionamento False": 44,
+    "gemma3-27b-meditronfo troncate_8192 ragionamento True": 84,
+    "medgemma-27b results prefisso False": 22092,
+    "medgemma-27b results ragionamento False": 21586,
+    "medgemma-27b results ragionamento True": 362,
+    "medgemma-27b troncate_8192 ragionamento False": 43,
+    "medgemma-27b troncate_8192 ragionamento True": 101
+  },
+  "sostituisce": null
+}
