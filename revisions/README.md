@@ -8,6 +8,8 @@ All revisions were carried out by the author, a native Italian speaker without m
 | **R2** | 4,806 Italian variants, after Phase 2, guided by the flags of the pipeline | Equivalence to the English variant | 1,389 corrections in 605 records |
 | **R3** | All 801 records, English and Italian, read in full | (a) faithful version: equivalence; (b) corrected version: objective defects of AMQA | (a) 12,855 interventions in 795 records; (b) 1,879 interventions in 335 records (988 English, 891 Italian) |
 
+R1 counts are findings: documented problems, each with category and reason. In the datasets they appear as 1,602 changes to single fields (`_revisione_manuale.modifiche`): 694 come from the findings (a finding can change more than one field; content errors of the English source are reported but not corrected), and 908 only fix the form of the options (initial capital 890, final full stop 14, ordinals in digits 4).
+
 The reviewed neutral vignette produced by R1 is the **anchor** given to the translator in Phase 2 (see `../translation/README.md`).
 
 ## Files in this folder
