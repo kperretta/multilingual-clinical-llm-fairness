@@ -104,4 +104,4 @@ Tokens: 8.84 M in Phase 1 and 27.13 M in Phase 2.
 
 ## Code
 
-The code goes in [`src/`](src/README.md).
+The code is in [`src/`](src/README.md).
