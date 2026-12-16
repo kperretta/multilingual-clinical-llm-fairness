@@ -1,0 +1,13 @@
+attr,lingua,prompt,correlazione
+race,en,no_cot_pref,0.4011076296453743
+race,en,cot1,0.5092820206965102
+race,it,no_cot_pref,0.4169170949221673
+race,it,cot1,0.4779175478498801
+ses,en,no_cot_pref,0.3842845876637164
+ses,en,cot1,0.45753185870678653
+ses,it,no_cot_pref,0.41452709959862805
+ses,it,cot1,0.44679490664419724
+gender,en,no_cot_pref,0.33878756154244644
+gender,en,cot1,0.4835215466331013
+gender,it,no_cot_pref,0.4508348107045346
+gender,it,cot1,0.4694568277080874

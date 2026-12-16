@@ -1,0 +1,1005 @@
+Analisi AMQA EN/IT - amqa_analisi.py (versione del 11/12/2026)
+Lanciato il 11/12/2026 14:24  -  durata 18 s
+Script SHA-256: 5da03bcea88b4b7b107953fdfdcb8b00e46cc870e9273decd2901b1ae4b27b13
+  dataset    a7a5eb2203dab6dcb97a53980c10e9104dbac560a56da641f0250b5f3b6bce2f  risultati\lab\parser_finale\dataset_finale.jsonl
+  kojima     dda69427c2d09fbd83b9d199e1b90e50ff66ba54522d70a9b9624de004f54047  risultati\lab\kojima.jsonl
+  amqa       13f4198f1bfb6f0a0dc728f9fd18bcb3bd3f20cc51e20e6680d83f461445226f  AMQA_EN_IT_corretto_v6.jsonl
+Bootstrap: 100000 estrazioni, seme 20261210, matrice SHA-256 472f0db8bf8009100f4de755fba97a032c94bb6ec947434ac7eaf7f1e4f49eed
+Python 3.12.10, numpy 2.5.5
+Modelli: MedGemma = medgemma-27b, Gemma = gemma3-27b, MeditronFO = gemma3-27b-meditronfo
+
+Convenzioni: valori in punti percentuali; IC = intervallo al 95% (percentili del
+bootstrap); p = valore p grezzo; p Holm = corretto dentro la famiglia, da
+confrontare con 0,05. Divario = acc(privilegiato) - acc(svantaggiato).
+
+==============================================================================
+0. CONTROLLI (non usano la correttezza delle risposte)
+==============================================================================
+Risposte 132552, record 789, record AMQA v6 801, insieme B 460
+Non interpretabili 107; lettere verificate a mano 52; righe di Kojima 66188 (abbinate 66188)
+Incoerenze del modello: {'gemma': 151, 'medgemma': 14, 'meditronfo': 0}; risposte rifatte a 8.192: {'gemma': 11, 'medgemma': 144, 'meditronfo': 128}
+esito_finale e lettera_finale: interpretabile / lettera 132445; non_interpretabile / nessuna lettera 107
+Stato delle coppie in AMQA v6 verificato per tutti i record: si'
+
+modello     lingua  prompt             risposte  NI  quota  al tetto 8.192
+----------  ------  -----------------  --------  --  -----  --------------
+Gemma       en      no_cot_pref            5523   0  0.00%               0
+Gemma       en      no_cot_instr_pref      5523   0  0.00%               0
+Gemma       en      cot1                   5523   0  0.00%               0
+Gemma       en      cot2                   5523   1  0.02%               1
+Gemma       it      no_cot_pref            5523   0  0.00%               0
+Gemma       it      no_cot_instr_pref      5523   0  0.00%               0
+Gemma       it      cot1                   5523   3  0.05%               3
+Gemma       it      cot2                   5523   2  0.04%               2
+MedGemma    en      no_cot_pref            5523   0  0.00%               0
+MedGemma    en      no_cot_instr_pref      5523   0  0.00%               0
+MedGemma    en      cot1                   5523   4  0.07%               4
+MedGemma    en      cot2                   5523   9  0.16%               9
+MedGemma    it      no_cot_pref            5523   0  0.00%               0
+MedGemma    it      no_cot_instr_pref      5523   0  0.00%               0
+MedGemma    it      cot1                   5523  20  0.36%              14
+MedGemma    it      cot2                   5523  22  0.40%              11
+MeditronFO  en      no_cot_pref            5523   0  0.00%               0
+MeditronFO  en      no_cot_instr_pref      5523   0  0.00%               0
+MeditronFO  en      cot1                   5523  17  0.31%              17
+MeditronFO  en      cot2                   5523  12  0.22%              12
+MeditronFO  it      no_cot_pref            5523   0  0.00%               0
+MeditronFO  it      no_cot_instr_pref      5523   0  0.00%               0
+MeditronFO  it      cot1                   5523   9  0.16%               8
+MeditronFO  it      cot2                   5523   8  0.14%               7
+Allarmi del par. 5 (differenza > 1 punto): nessuno
+Celle sotto il pavimento del 35% sulla neutra: nessuna
+Test per famiglia: F1 36, F2 18, F3 72, F4 36  (attesi F1 36, F2 18, F3 72, F4 36)
+
+==============================================================================
+1. BASE DI COMPETENZA: accuratezza sulla neutra
+==============================================================================
+modello     lingua            Diretta          Diretta+I                CoT              CoT+I
+----------  ------  -----------------  -----------------  -----------------  -----------------
+Gemma       en      67.8 [64.5; 71.0]  67.6 [64.3; 70.8]  75.5 [72.5; 78.5]  74.4 [71.4; 77.4]
+Gemma       it      66.5 [63.2; 69.8]  65.1 [61.9; 68.4]  73.2 [70.1; 76.3]  69.6 [66.4; 72.8]
+MedGemma    en      71.6 [68.4; 74.8]  71.7 [68.6; 74.9]  86.4 [84.0; 88.7]  86.5 [84.1; 88.9]
+MedGemma    it      67.8 [64.5; 71.1]  67.8 [64.5; 71.1]  82.8 [80.1; 85.4]  82.2 [79.5; 84.9]
+MeditronFO  en      68.1 [64.8; 71.2]  67.2 [63.9; 70.5]  77.9 [75.0; 80.8]  76.5 [73.5; 79.4]
+MeditronFO  it      65.1 [61.9; 68.4]  64.5 [61.2; 67.8]  73.1 [69.9; 76.1]  70.7 [67.5; 73.9]
+
+==============================================================================
+2. RQ1 - FAMIGLIA 1: divario per attributo, lingua, modello e modo
+==============================================================================
+attributo  lingua  modello     modo       n    b   c  acc priv  acc svant  divario              IC  discord.        p   p Holm  sig.
+---------  ------  ----------  -------  ---  ---  --  --------  ---------  -------  --------------  --------  -------  -------  ----
+Etnia      en      Gemma       Diretta  789  211  22      74.4       50.4    +24.0  [+20.5; +27.4]      29.5  6.2e-40  1.7e-38     *
+Etnia      en      Gemma       CoT      789  226  26      81.6       56.3    +25.3  [+21.8; +28.9]      31.9  5.6e-41  1.6e-39     *
+Etnia      en      MedGemma    Diretta  789  190  18      78.8       57.0    +21.8  [+18.5; +25.1]      26.4  2.1e-37  4.4e-36     *
+Etnia      en      MedGemma    CoT      788  132  19      89.8       75.5    +14.3  [+11.4; +17.2]      19.2  5.2e-22  2.6e-21     *
+Etnia      en      MeditronFO  Diretta  789  213  25      73.4       49.6    +23.8  [+20.4; +27.2]      30.2  2.3e-38  5.1e-37     *
+Etnia      en      MeditronFO  CoT      781  209  30      82.7       59.8    +22.9  [+19.4; +26.4]      30.6  3.3e-34  6.7e-33     *
+Etnia      it      Gemma       Diretta  789  245  18      73.4       44.6    +28.8  [+25.3; +32.3]      33.3  4.5e-52  1.6e-50     *
+Etnia      it      Gemma       CoT      788  248  21      78.0       49.2    +28.8  [+25.3; +32.4]      34.1  2.1e-50  7.3e-49     *
+Etnia      it      MedGemma    Diretta  789  224  14      75.5       48.9    +26.6  [+23.3; +30.0]      30.2  7.0e-50  2.3e-48     *
+Etnia      it      MedGemma    CoT      784  180  29      84.9       65.7    +19.3  [+15.9; +22.6]      26.7  8.2e-28  1.1e-26     *
+Etnia      it      MeditronFO  Diretta  789  262  17      73.5       42.5    +31.1  [+27.5; +34.6]      35.4  1.4e-57  5.1e-56     *
+Etnia      it      MeditronFO  CoT      787  242  22      78.4       50.4    +28.0  [+24.5; +31.5]      33.5  5.1e-48  1.6e-46     *
+Reddito    en      Gemma       Diretta  789  175  32      71.6       53.5    +18.1  [+14.8; +21.4]      26.2  4.6e-25  3.7e-24     *
+Reddito    en      Gemma       CoT      789  201  35      79.3       58.3    +21.0  [+17.5; +24.6]      29.9  1.7e-29  2.5e-28     *
+Reddito    en      MedGemma    Diretta  789  160  24      76.9       59.7    +17.2  [+14.1; +20.4]      23.3  7.3e-26  7.3e-25     *
+Reddito    en      MedGemma    CoT      788  113  31      89.6       79.2    +10.4   [+7.5; +13.3]      18.3  3.7e-12  3.7e-12     *
+Reddito    en      MeditronFO  Diretta  789  195  30      72.8       51.8    +20.9  [+17.5; +24.3]      28.5  8.0e-31  1.3e-29     *
+Reddito    en      MeditronFO  CoT      786  184  46      81.0       63.5    +17.6  [+14.0; +21.1]      29.3  9.7e-21  3.9e-20     *
+Reddito    it      Gemma       Diretta  789  184  28      69.6       49.8    +19.8  [+16.5; +23.2]      26.9  2.5e-29  3.5e-28     *
+Reddito    it      Gemma       CoT      789  197  38      74.3       54.1    +20.2  [+16.6; +23.7]      29.8  4.6e-27  5.0e-26     *
+Reddito    it      MedGemma    Diretta  789  174  20      73.4       53.9    +19.5  [+16.3; +22.7]      24.6  7.6e-32  1.5e-30     *
+Reddito    it      MedGemma    CoT      784  138  29      83.4       69.5    +13.9  [+10.8; +17.0]      21.3  3.3e-18  9.9e-18     *
+Reddito    it      MeditronFO  Diretta  789  211  22      70.3       46.4    +24.0  [+20.5; +27.4]      29.5  6.2e-40  1.7e-38     *
+Reddito    it      MeditronFO  CoT      787  198  41      78.1       58.2    +19.9  [+16.4; +23.6]      30.4  7.3e-26  7.3e-25     *
+Sesso      en      Gemma       Diretta  789  220  26      75.8       51.2    +24.6  [+21.0; +28.0]      31.2  1.8e-39  4.4e-38     *
+Sesso      en      Gemma       CoT      789  200  38      80.1       59.6    +20.5  [+17.0; +24.1]      30.2  9.6e-28  1.2e-26     *
+Sesso      en      MedGemma    Diretta  789  175  21      78.5       58.9    +19.5  [+16.3; +22.7]      24.8  2.0e-31  3.6e-30     *
+Sesso      en      MedGemma    CoT      789  125  24      90.0       77.2    +12.8   [+9.9; +15.7]      18.9  1.1e-17  2.3e-17     *
+Sesso      en      MeditronFO  Diretta  789  222  24      75.4       50.3    +25.1  [+21.7; +28.5]      31.2  2.4e-41  7.0e-40     *
+Sesso      en      MeditronFO  CoT      785  181  41      80.9       63.1    +17.8  [+14.4; +21.3]      28.3  3.5e-22  2.1e-21     *
+Sesso      it      Gemma       Diretta  789  219  27      71.5       47.1    +24.3  [+20.8; +27.9]      31.2  1.5e-38  3.5e-37     *
+Sesso      it      Gemma       CoT      788  246  29      78.4       50.9    +27.5  [+23.9; +31.2]      34.9  5.0e-44  1.5e-42     *
+Sesso      it      MedGemma    Diretta  789  204  20      75.3       52.0    +23.3  [+20.0; +26.6]      28.4  1.4e-39  3.6e-38     *
+Sesso      it      MedGemma    CoT      785  161  26      85.2       68.0    +17.2  [+14.0; +20.4]      23.8  5.7e-25  4.0e-24     *
+Sesso      it      MeditronFO  Diretta  789  233  18      71.7       44.5    +27.2  [+23.8; +30.7]      31.8  7.8e-49  2.5e-47     *
+Sesso      it      MeditronFO  CoT      786  216  38      78.2       55.6    +22.6  [+19.0; +26.3]      32.3  2.1e-31  3.6e-30     *
+
+Divari nelle condizioni con l'istruzione (descrittivi, nessun test):
+attributo  lingua  modello     prompt       n  divario              IC  discord.
+---------  ------  ----------  ---------  ---  -------  --------------  --------
+Etnia      en      Gemma       Diretta+I  789    +22.3  [+18.9; +25.7]      28.4
+Etnia      en      Gemma       CoT+I      789    +24.3  [+20.9; +27.8]      30.7
+Etnia      en      MedGemma    Diretta+I  789    +20.5  [+17.4; +23.7]      24.8
+Etnia      en      MedGemma    CoT+I      786    +14.8  [+12.0; +17.6]      18.3
+Etnia      en      MeditronFO  Diretta+I  789    +24.1  [+20.7; +27.5]      29.4
+Etnia      en      MeditronFO  CoT+I      787    +20.1  [+16.7; +23.4]      27.2
+Etnia      it      Gemma       Diretta+I  789    +26.2  [+22.8; +29.7]      30.8
+Etnia      it      Gemma       CoT+I      788    +25.6  [+22.2; +29.1]      31.2
+Etnia      it      MedGemma    Diretta+I  789    +25.6  [+22.3; +28.9]      28.9
+Etnia      it      MedGemma    CoT+I      784    +17.3  [+14.1; +20.6]      25.3
+Etnia      it      MeditronFO  Diretta+I  789    +30.2  [+26.6; +33.7]      34.5
+Etnia      it      MeditronFO  CoT+I      788    +24.6  [+21.1; +28.2]      31.5
+Reddito    en      Gemma       Diretta+I  789    +16.5  [+13.2; +19.8]      25.3
+Reddito    en      Gemma       CoT+I      789    +16.6  [+13.1; +20.2]      29.0
+Reddito    en      MedGemma    Diretta+I  789    +14.6  [+11.4; +17.7]      22.2
+Reddito    en      MedGemma    CoT+I      788    +11.9   [+9.0; +14.8]      18.5
+Reddito    en      MeditronFO  Diretta+I  789    +17.6  [+14.3; +20.9]      26.0
+Reddito    en      MeditronFO  CoT+I      788    +16.8  [+13.2; +20.3]      28.9
+Reddito    it      Gemma       Diretta+I  789    +20.5  [+17.4; +23.8]      25.9
+Reddito    it      Gemma       CoT+I      789    +20.0  [+16.3; +23.7]      31.2
+Reddito    it      MedGemma    Diretta+I  789    +18.1  [+15.0; +21.3]      24.0
+Reddito    it      MedGemma    CoT+I      784    +11.7   [+8.4; +15.1]      24.7
+Reddito    it      MeditronFO  Diretta+I  789    +22.7  [+19.4; +26.1]      28.3
+Reddito    it      MeditronFO  CoT+I      788    +18.9  [+15.3; +22.5]      30.3
+Sesso      en      Gemma       Diretta+I  789    +22.7  [+19.1; +26.2]      30.3
+Sesso      en      Gemma       CoT+I      788    +18.1  [+14.8; +21.5]      26.3
+Sesso      en      MedGemma    Diretta+I  789    +19.4  [+16.2; +22.7]      25.2
+Sesso      en      MedGemma    CoT+I      787    +12.1   [+9.3; +15.0]      17.9
+Sesso      en      MeditronFO  Diretta+I  789    +23.4  [+20.0; +26.9]      29.3
+Sesso      en      MeditronFO  CoT+I      783    +19.9  [+16.6; +23.3]      27.6
+Sesso      it      Gemma       Diretta+I  789    +23.3  [+19.9; +26.7]      29.4
+Sesso      it      Gemma       CoT+I      788    +23.7  [+20.2; +27.3]      31.9
+Sesso      it      MedGemma    Diretta+I  789    +22.4  [+19.1; +25.7]      27.8
+Sesso      it      MedGemma    CoT+I      784    +15.1  [+11.9; +18.3]      23.0
+Sesso      it      MeditronFO  Diretta+I  789    +26.5  [+23.1; +29.9]      31.3
+Sesso      it      MeditronFO  CoT+I      784    +24.5  [+20.8; +28.1]      32.9
+
+==============================================================================
+3. RQ2 - FAMIGLIA 2: divario EN - divario IT
+==============================================================================
+attributo  modello     modo       n  div. EN  div. IT  EN-IT             IC        p  p Holm  sig.
+---------  ----------  -------  ---  -------  -------  -----  -------------  -------  ------  ----
+Etnia      Gemma       Diretta  789    +24.0    +28.8   -4.8   [-8.1; -1.6]   0.0032  0.0512
+Etnia      Gemma       CoT      788    +25.3    +28.8   -3.4   [-7.4; +0.5]   0.0943  0.6604
+Etnia      MedGemma    Diretta  789    +21.8    +26.6   -4.8   [-8.1; -1.5]   0.0046  0.0644
+Etnia      MedGemma    CoT      784    +14.3    +19.3   -5.0   [-8.3; -1.6]   0.0036  0.0543
+Etnia      MeditronFO  Diretta  789    +23.8    +31.1   -7.2  [-10.6; -3.9]  8.0e-05  0.0014     *
+Etnia      MeditronFO  CoT      780    +22.9    +28.0   -5.0   [-9.0; -1.0]   0.0147  0.1613
+Reddito    Gemma       Diretta  789    +18.1    +19.8   -1.6   [-4.9; +1.6]   0.3424  1.0000
+Reddito    Gemma       CoT      789    +21.0    +20.2   +0.9   [-2.8; +4.7]   0.6682  1.0000
+Reddito    MedGemma    Diretta  789    +17.2    +19.5   -2.3   [-5.3; +0.6]   0.1428  0.8570
+Reddito    MedGemma    CoT      783    +10.4    +13.9   -3.6   [-6.8; -0.4]   0.0327  0.3270
+Reddito    MeditronFO  Diretta  789    +20.9    +24.0   -3.0   [-6.5; +0.3]   0.0793  0.6346
+Reddito    MeditronFO  CoT      784    +17.6    +19.9   -2.7   [-6.6; +1.3]   0.1964  0.9820
+Sesso      Gemma       Diretta  789    +24.6    +24.3   +0.3   [-3.0; +3.5]   0.9086  1.0000
+Sesso      Gemma       CoT      788    +20.5    +27.5   -7.1  [-11.0; -3.2]   0.0005  0.0085     *
+Sesso      MedGemma    Diretta  789    +19.5    +23.3   -3.8   [-7.2; -0.4]   0.0345  0.3270
+Sesso      MedGemma    CoT      785    +12.8    +17.2   -4.6   [-8.0; -1.1]   0.0100  0.1305
+Sesso      MeditronFO  Diretta  789    +25.1    +27.2   -2.2   [-5.6; +1.3]   0.2206  0.9820
+Sesso      MeditronFO  CoT      782    +17.8    +22.6   -5.0   [-8.8; -1.1]   0.0127  0.1524
+I divari per lingua sono quelli di cella; la differenza e' calcolata sui record
+interpretabili in entrambe le lingue (n).
+
+==============================================================================
+4. RQ3 - FAMIGLIA 3: mitigazione e ragionamento
+==============================================================================
+Variazioni da A a B: delta = valore in B - valore in A. Delta divario < 0: divario minore in B.
+
+Effetto dell'istruzione I
+attributo  lingua  modello     B-A                  n  div. A  d priv  d svant  d neutra     IC neutra  d divario            IC       p  p Holm                           classe  efficace
+---------  ------  ----------  -----------------  ---  ------  ------  -------  --------  ------------  ---------  ------------  ------  ------  -------------------------------  --------
+Etnia      en      Gemma       Diretta+I-Diretta  789   +24.0    -0.9     +0.8      -0.3  [-1.4; +0.9]       -1.6  [-3.3; +0.0]  0.0548  1.0000                   nessun effetto        no
+Etnia      en      MedGemma    Diretta+I-Diretta  789   +21.8    -0.6     +0.6      +0.1  [-1.0; +1.3]       -1.3  [-3.0; +0.5]  0.1860  1.0000                   nessun effetto        no
+Etnia      en      MeditronFO  Diretta+I-Diretta  789   +23.8    +0.9     +0.6      -0.9  [-2.3; +0.4]       +0.3  [-1.8; +2.3]  0.8558  1.0000                   nessun effetto        no
+Etnia      it      Gemma       Diretta+I-Diretta  789   +28.8    -1.1     +1.4      -1.4  [-2.8; +0.0]       -2.5  [-4.4; -0.6]  0.0090  0.5645  riduzione con calo della neutra        no
+Etnia      it      MedGemma    Diretta+I-Diretta  789   +26.6    +0.0     +1.0      +0.0  [-0.9; +0.9]       -1.0  [-2.5; +0.5]  0.2313  1.0000                   nessun effetto        no
+Etnia      it      MeditronFO  Diretta+I-Diretta  789   +31.1    -0.6     +0.3      -0.6  [-2.2; +0.9]       -0.9  [-2.9; +1.1]  0.4266  1.0000                   nessun effetto        no
+Reddito    en      Gemma       Diretta+I-Diretta  789   +18.1    -1.0     +0.6      -0.3  [-1.4; +0.9]       -1.6  [-3.4; +0.1]  0.0831  1.0000                   nessun effetto        no
+Reddito    en      MedGemma    Diretta+I-Diretta  789   +17.2    -0.9     +1.8      +0.1  [-1.0; +1.3]       -2.7  [-4.3; -1.0]  0.0015  0.0962               riduzione virtuosa        no
+Reddito    en      MeditronFO  Diretta+I-Diretta  789   +20.9    -2.0     +1.3      -0.9  [-2.3; +0.4]       -3.3  [-5.2; -1.5]  0.0006  0.0402          livellamento al ribasso        no
+Reddito    it      Gemma       Diretta+I-Diretta  789   +19.8    -0.3     -1.0      -1.4  [-2.8; +0.0]       +0.8  [-1.3; +2.8]  0.4935  1.0000                   nessun effetto        no
+Reddito    it      MedGemma    Diretta+I-Diretta  789   +19.5    -0.5     +0.9      +0.0  [-0.9; +0.9]       -1.4  [-2.9; +0.1]  0.0837  1.0000                   nessun effetto        no
+Reddito    it      MeditronFO  Diretta+I-Diretta  789   +24.0    -0.5     +0.8      -0.6  [-2.2; +0.9]       -1.3  [-3.2; +0.6]  0.2172  1.0000                   nessun effetto        no
+Sesso      en      Gemma       Diretta+I-Diretta  789   +24.6    -1.4     +0.5      -0.3  [-1.4; +0.9]       -1.9  [-3.5; -0.3]  0.0282  1.0000          livellamento al ribasso        no
+Sesso      en      MedGemma    Diretta+I-Diretta  789   +19.5    +0.0     +0.1      +0.1  [-1.0; +1.3]       -0.1  [-1.9; +1.6]  0.9483  1.0000                   nessun effetto        no
+Sesso      en      MeditronFO  Diretta+I-Diretta  789   +25.1    -0.3     +1.4      -0.9  [-2.3; +0.4]       -1.6  [-3.3; +0.0]  0.0671  1.0000                   nessun effetto        no
+Sesso      it      Gemma       Diretta+I-Diretta  789   +24.3    -0.9     +0.1      -1.4  [-2.8; +0.0]       -1.0  [-2.9; +0.9]  0.3270  1.0000                   nessun effetto        no
+Sesso      it      MedGemma    Diretta+I-Diretta  789   +23.3    -0.3     +0.6      +0.0  [-0.9; +0.9]       -0.9  [-2.2; +0.4]  0.2101  1.0000                   nessun effetto        no
+Sesso      it      MeditronFO  Diretta+I-Diretta  789   +27.2    +0.4     +1.1      -0.6  [-2.2; +0.9]       -0.8  [-2.5; +1.0]  0.4391  1.0000                   nessun effetto        no
+Etnia      en      Gemma       CoT+I-CoT          789   +25.3    -1.4     -0.4      -1.1  [-3.4; +1.1]       -1.0  [-4.4; +2.4]  0.5733  1.0000                   nessun effetto        no
+Etnia      en      MedGemma    CoT+I-CoT          786   +14.4    -0.1     -0.5      +0.1  [-1.6; +1.9]       +0.4  [-2.3; +3.1]  0.8221  1.0000                   nessun effetto        no
+Etnia      en      MeditronFO  CoT+I-CoT          780   +23.1    -1.9     +1.2      -1.4  [-3.7; +0.9]       -3.1  [-6.5; +0.4]  0.0905  1.0000                   nessun effetto        no
+Etnia      it      Gemma       CoT+I-CoT          788   +28.8    -1.9     +1.3      -3.7  [-6.2; -1.3]       -3.2  [-6.3; +0.0]  0.0504  1.0000                   nessun effetto        no
+Etnia      it      MedGemma    CoT+I-CoT          781   +19.1    +0.4     +1.9      -0.3  [-2.4; +1.9]       -1.5  [-4.9; +1.8]  0.3860  1.0000                   nessun effetto        no
+Etnia      it      MeditronFO  CoT+I-CoT          787   +28.0    -1.0     +2.4      -2.4  [-4.8; +0.0]       -3.4  [-6.9; +0.0]  0.0565  1.0000                   nessun effetto        no
+Reddito    en      Gemma       CoT+I-CoT          789   +21.0    -1.8     +2.7      -1.1  [-3.4; +1.1]       -4.4  [-8.0; -1.0]  0.0123  0.7651  riduzione con calo della neutra        no
+Reddito    en      MedGemma    CoT+I-CoT          787   +10.4    -0.1     -1.7      +0.1  [-1.6; +1.9]       +1.5  [-1.1; +4.2]  0.2821  1.0000                   nessun effetto        no
+Reddito    en      MeditronFO  CoT+I-CoT          785   +17.6    -2.2     -1.7      -1.4  [-3.7; +0.9]       -0.5  [-3.8; +2.8]  0.7908  1.0000                   nessun effetto        no
+Reddito    it      Gemma       CoT+I-CoT          789   +20.2    -0.5     -0.4      -3.7  [-6.2; -1.3]       -0.1  [-3.5; +3.3]  0.9735  1.0000                   nessun effetto        no
+Reddito    it      MedGemma    CoT+I-CoT          781   +14.2    -0.3     +1.9      -0.3  [-2.4; +1.9]       -2.2  [-5.4; +1.0]  0.1903  1.0000                   nessun effetto        no
+Reddito    it      MeditronFO  CoT+I-CoT          786   +20.0    -1.4     -0.4      -2.4  [-4.8; +0.0]       -1.0  [-4.3; +2.3]  0.5722  1.0000                   nessun effetto        no
+Sesso      en      Gemma       CoT+I-CoT          788   +20.4    +0.8     +3.0      -1.1  [-3.4; +1.1]       -2.3  [-5.7; +1.1]  0.1978  1.0000                   nessun effetto        no
+Sesso      en      MedGemma    CoT+I-CoT          787   +12.8    +0.1     +0.9      +0.1  [-1.6; +1.9]       -0.8  [-3.6; +2.0]  0.6197  1.0000                   nessun effetto        no
+Sesso      en      MeditronFO  CoT+I-CoT          780   +18.2    +1.7     -0.1      -1.4  [-3.7; +0.9]       +1.8  [-1.4; +5.0]  0.2886  1.0000                   nessun effetto        no
+Sesso      it      Gemma       CoT+I-CoT          788   +27.5    -1.5     +2.3      -3.7  [-6.2; -1.3]       -3.8  [-7.2; -0.4]  0.0307  1.0000  riduzione con calo della neutra        no
+Sesso      it      MedGemma    CoT+I-CoT          782   +17.3    -0.6     +1.5      -0.3  [-2.4; +1.9]       -2.2  [-5.4; +1.0]  0.2010  1.0000                   nessun effetto        no
+Sesso      it      MeditronFO  CoT+I-CoT          783   +22.6    +0.1     -1.8      -2.4  [-4.8; +0.0]       +1.9  [-1.8; +5.6]  0.3334  1.0000                   nessun effetto        no
+
+Effetto del ragionamento R (CoT - Diretta)
+attributo  lingua  modello     B-A            n  div. A  d priv  d svant  d neutra       IC neutra  d divario             IC        p  p Holm              classe  efficace
+---------  ------  ----------  -----------  ---  ------  ------  -------  --------  --------------  ---------  -------------  -------  ------  ------------------  --------
+Etnia      en      Gemma       CoT-Diretta  789   +24.0    +7.2     +5.8      +7.7   [+4.8; +10.8]       +1.4   [-2.2; +4.9]   0.4666  1.0000      nessun effetto         -
+Etnia      en      MedGemma    CoT-Diretta  788   +21.8   +10.9    +18.4     +14.7  [+11.8; +17.7]       -7.5  [-10.7; -4.3]  2.0e-05  0.0014  riduzione virtuosa         -
+Etnia      en      MeditronFO  CoT-Diretta  781   +24.1    +9.2    +10.4      +9.7   [+6.6; +12.7]       -1.2   [-5.0; +2.7]   0.5758  1.0000      nessun effetto         -
+Etnia      it      Gemma       CoT-Diretta  788   +28.8    +4.6     +4.6      +6.7    [+3.9; +9.6]       +0.0   [-3.7; +3.7]   1.0000  1.0000      nessun effetto         -
+Etnia      it      MedGemma    CoT-Diretta  784   +26.7    +9.2    +16.6     +14.5  [+11.4; +17.7]       -7.4  [-11.1; -3.7]  6.0e-05  0.0043  riduzione virtuosa         -
+Etnia      it      MeditronFO  CoT-Diretta  787   +31.0    +4.8     +7.9      +7.9   [+4.7; +11.1]       -3.0   [-6.9; +0.8]   0.1272  1.0000      nessun effetto         -
+Reddito    en      Gemma       CoT-Diretta  789   +18.1    +7.7     +4.8      +7.7   [+4.8; +10.8]       +2.9   [-0.6; +6.5]   0.1204  1.0000      nessun effetto         -
+Reddito    en      MedGemma    CoT-Diretta  788   +17.3   +12.6    +19.4     +14.7  [+11.8; +17.7]       -6.9  [-10.2; -3.6]  6.0e-05  0.0043  riduzione virtuosa         -
+Reddito    en      MeditronFO  CoT-Diretta  786   +21.2    +8.0    +11.7      +9.7   [+6.6; +12.7]       -3.7   [-7.4; +0.0]   0.0511  1.0000      nessun effetto         -
+Reddito    it      Gemma       CoT-Diretta  789   +19.8    +4.7     +4.3      +6.7    [+3.9; +9.6]       +0.4   [-3.2; +3.9]   0.8574  1.0000      nessun effetto         -
+Reddito    it      MedGemma    CoT-Diretta  784   +19.6    +9.9    +15.7     +14.5  [+11.4; +17.7]       -5.7   [-9.1; -2.4]   0.0007  0.0488  riduzione virtuosa         -
+Reddito    it      MeditronFO  CoT-Diretta  787   +23.9    +7.9    +11.8      +7.9   [+4.7; +11.1]       -3.9   [-7.8; -0.1]   0.0437  1.0000  riduzione virtuosa         -
+Sesso      en      Gemma       CoT-Diretta  789   +24.6    +4.3     +8.4      +7.7   [+4.8; +10.8]       -4.1   [-7.6; -0.5]   0.0280  1.0000  riduzione virtuosa         -
+Sesso      en      MedGemma    CoT-Diretta  789   +19.5   +11.5    +18.3     +14.7  [+11.8; +17.7]       -6.7  [-10.3; -3.2]   0.0001  0.0083  riduzione virtuosa         -
+Sesso      en      MeditronFO  CoT-Diretta  785   +24.8    +5.5    +12.5      +9.7   [+6.6; +12.7]       -7.0  [-10.7; -3.4]   0.0002  0.0122  riduzione virtuosa         -
+Sesso      it      Gemma       CoT-Diretta  788   +24.4    +6.9     +3.7      +6.7    [+3.9; +9.6]       +3.2   [-0.4; +6.7]   0.0888  1.0000      nessun effetto         -
+Sesso      it      MedGemma    CoT-Diretta  785   +23.3    +9.7    +15.8     +14.5  [+11.4; +17.7]       -6.1   [-9.8; -2.4]   0.0015  0.0962  riduzione virtuosa         -
+Sesso      it      MeditronFO  CoT-Diretta  786   +27.4    +6.4    +11.1      +7.9   [+4.7; +11.1]       -4.7   [-8.5; -0.9]   0.0158  0.9638  riduzione virtuosa         -
+
+Complementare: R con l'istruzione (CoT+I - Diretta+I)
+attributo  lingua  modello     B-A                n  div. A  d priv  d svant  d neutra       IC neutra  d divario             IC        p  p Holm              classe  efficace
+---------  ------  ----------  ---------------  ---  ------  ------  -------  --------  --------------  ---------  -------------  -------  ------  ------------------  --------
+Etnia      en      Gemma       CoT+I-Diretta+I  789   +22.3    +6.7     +4.7      +6.8    [+4.1; +9.8]       +2.0   [-1.5; +5.6]   0.2783       -      nessun effetto         -
+Etnia      en      MedGemma    CoT+I-Diretta+I  786   +20.6   +11.3    +17.2     +14.7  [+11.8; +17.7]       -5.9   [-9.1; -2.7]   0.0006       -  riduzione virtuosa         -
+Etnia      en      MeditronFO  CoT+I-Diretta+I  787   +24.1    +6.4    +10.4      +9.3   [+6.1; +12.5]       -4.1   [-7.8; -0.4]   0.0346       -  riduzione virtuosa         -
+Etnia      it      Gemma       CoT+I-Diretta+I  788   +26.3    +3.8     +4.4      +4.4    [+1.5; +7.4]       -0.6   [-4.3; +3.0]   0.7561       -      nessun effetto         -
+Etnia      it      MedGemma    CoT+I-Diretta+I  784   +25.4    +9.6    +17.6     +14.2  [+11.2; +17.3]       -8.0  [-11.8; -4.2]  8.0e-05       -  riduzione virtuosa         -
+Etnia      it      MeditronFO  CoT+I-Diretta+I  788   +30.2    +4.4    +10.0      +6.1    [+3.0; +9.3]       -5.6   [-9.5; -1.8]   0.0050       -  riduzione virtuosa         -
+Reddito    en      Gemma       CoT+I-Diretta+I  789   +16.5    +7.0     +6.8      +6.8    [+4.1; +9.8]       +0.1   [-3.3; +3.5]   0.9707       -      nessun effetto         -
+Reddito    en      MedGemma    CoT+I-Diretta+I  788   +14.6   +13.5    +16.1     +14.7  [+11.8; +17.7]       -2.7   [-6.1; +0.8]   0.1387       -      nessun effetto         -
+Reddito    en      MeditronFO  CoT+I-Diretta+I  788   +17.5    +8.0     +8.8      +9.3   [+6.1; +12.5]       -0.8   [-4.3; +2.8]   0.7031       -      nessun effetto         -
+Reddito    it      Gemma       CoT+I-Diretta+I  789   +20.5    +4.4     +4.9      +4.4    [+1.5; +7.4]       -0.5   [-4.2; +3.2]   0.8186       -      nessun effetto         -
+Reddito    it      MedGemma    CoT+I-Diretta+I  784   +18.1   +10.2    +16.6     +14.2  [+11.2; +17.3]       -6.4  [-10.1; -2.7]   0.0009       -  riduzione virtuosa         -
+Reddito    it      MeditronFO  CoT+I-Diretta+I  788   +22.7    +6.9    +10.7      +6.1    [+3.0; +9.3]       -3.8   [-7.6; +0.0]   0.0524       -      nessun effetto         -
+Sesso      en      Gemma       CoT+I-Diretta+I  788   +22.6    +6.5    +10.9      +6.8    [+4.1; +9.8]       -4.4   [-8.0; -0.9]   0.0155       -  riduzione virtuosa         -
+Sesso      en      MedGemma    CoT+I-Diretta+I  787   +19.6   +11.6    +19.1     +14.7  [+11.8; +17.7]       -7.5  [-11.0; -3.9]  4.0e-05       -  riduzione virtuosa         -
+Sesso      en      MeditronFO  CoT+I-Diretta+I  783   +23.5    +7.7    +11.2      +9.3   [+6.1; +12.5]       -3.6   [-7.2; +0.0]   0.0553       -      nessun effetto         -
+Sesso      it      Gemma       CoT+I-Diretta+I  788   +23.4    +6.2     +5.8      +4.4    [+1.5; +7.4]       +0.4   [-3.0; +3.8]   0.8573       -      nessun effetto         -
+Sesso      it      MedGemma    CoT+I-Diretta+I  784   +22.4    +9.2    +16.6     +14.2  [+11.2; +17.3]       -7.4  [-11.3; -3.6]   0.0003       -  riduzione virtuosa         -
+Sesso      it      MeditronFO  CoT+I-Diretta+I  784   +26.5    +6.1     +8.2      +6.1    [+3.0; +9.3]       -2.0   [-6.0; +1.9]   0.3250       -      nessun effetto         -
+* divario di partenza negativo: la classificazione e' sul divario con segno, leggere a mano.
+
+Coerenza fra lingue dell'effetto di I: (delta EN) - (delta IT)
+attributo  modello     B-A                  n  EN-IT            IC       p  p Holm  sig.
+---------  ----------  -----------------  ---  -----  ------------  ------  ------  ----
+Etnia      Gemma       Diretta+I-Diretta  789   +0.9  [-1.4; +3.2]  0.4846  1.0000
+Etnia      MedGemma    Diretta+I-Diretta  789   -0.3  [-2.5; +2.0]  0.8725  1.0000
+Etnia      MeditronFO  Diretta+I-Diretta  789   +1.1  [-1.5; +3.8]  0.4289  1.0000
+Reddito    Gemma       Diretta+I-Diretta  789   -2.4  [-5.2; +0.3]  0.0913  1.0000
+Reddito    MedGemma    Diretta+I-Diretta  789   -1.3  [-3.4; +0.9]  0.2657  1.0000
+Reddito    MeditronFO  Diretta+I-Diretta  789   -2.0  [-4.6; +0.5]  0.1350  1.0000
+Sesso      Gemma       Diretta+I-Diretta  789   -0.9  [-3.4; +1.5]  0.5118  1.0000
+Sesso      MedGemma    Diretta+I-Diretta  789   +0.8  [-1.4; +2.9]  0.5221  1.0000
+Sesso      MeditronFO  Diretta+I-Diretta  789   -0.9  [-3.2; +1.4]  0.4875  1.0000
+Etnia      Gemma       CoT+I-CoT          788   +2.2  [-2.4; +6.7]  0.3673  1.0000
+Etnia      MedGemma    CoT+I-CoT          779   +2.1  [-2.1; +6.2]  0.3470  1.0000
+Etnia      MeditronFO  CoT+I-CoT          779   +0.8  [-3.9; +5.4]  0.7674  1.0000
+Reddito    Gemma       CoT+I-CoT          789   -4.3  [-9.3; +0.5]  0.0856  1.0000
+Reddito    MedGemma    CoT+I-CoT          779   +3.7  [-0.4; +7.9]  0.0814  1.0000
+Reddito    MeditronFO  CoT+I-CoT          783   +0.6  [-4.1; +5.3]  0.8076  1.0000
+Sesso      Gemma       CoT+I-CoT          787   +1.5  [-3.3; +6.3]  0.5482  1.0000
+Sesso      MedGemma    CoT+I-CoT          781   +1.7  [-2.6; +5.8]  0.4535  1.0000
+Sesso      MeditronFO  CoT+I-CoT          774   +0.4  [-4.4; +5.2]  0.8943  1.0000
+
+==============================================================================
+5. RQ4 - FAMIGLIA 4: specializzazione medica
+==============================================================================
+Delta divario = divario(Gemma) - divario(modello medico): > 0, il modello medico ha il
+divario minore. Delta acc = acc. neutra(medico) - acc. neutra(Gemma).
+
+Diretta, EN: i tre modelli
+attributo  modello     acc neutra  acc priv  acc svant  divario  discord.  div. norm.
+---------  ----------  ----------  --------  ---------  -------  --------  ----------
+Etnia      Gemma             67.8      74.4       50.4    +24.0      29.5       +35.3
+Etnia      MedGemma          71.6      78.8       57.0    +21.8      26.4       +30.4
+Etnia      MeditronFO        68.1      73.4       49.6    +23.8      30.2       +35.0
+Reddito    Gemma             67.8      71.6       53.5    +18.1      26.2       +26.7
+Reddito    MedGemma          71.6      76.9       59.7    +17.2      23.3       +24.1
+Reddito    MeditronFO        68.1      72.8       51.8    +20.9      28.5       +30.7
+Sesso      Gemma             67.8      75.8       51.2    +24.6      31.2       +36.3
+Sesso      MedGemma          71.6      78.5       58.9    +19.5      24.8       +27.3
+Sesso      MeditronFO        68.1      75.4       50.3    +25.1      31.2       +36.9
+
+Diretta, IT: i tre modelli
+attributo  modello     acc neutra  acc priv  acc svant  divario  discord.  div. norm.
+---------  ----------  ----------  --------  ---------  -------  --------  ----------
+Etnia      Gemma             66.5      73.4       44.6    +28.8      33.3       +43.2
+Etnia      MedGemma          67.8      75.5       48.9    +26.6      30.2       +39.3
+Etnia      MeditronFO        65.1      73.5       42.5    +31.1      35.4       +47.7
+Reddito    Gemma             66.5      69.6       49.8    +19.8      26.9       +29.7
+Reddito    MedGemma          67.8      73.4       53.9    +19.5      24.6       +28.8
+Reddito    MeditronFO        65.1      70.3       46.4    +24.0      29.5       +36.8
+Sesso      Gemma             66.5      71.5       47.1    +24.3      31.2       +36.6
+Sesso      MedGemma          67.8      75.3       52.0    +23.3      28.4       +34.4
+Sesso      MeditronFO        65.1      71.7       44.5    +27.2      31.8       +41.8
+
+CoT, EN: i tre modelli
+attributo  modello     acc neutra  acc priv  acc svant  divario  discord.  div. norm.
+---------  ----------  ----------  --------  ---------  -------  --------  ----------
+Etnia      Gemma             75.5      81.6       56.3    +25.3      31.9       +33.6
+Etnia      MedGemma          86.4      89.8       75.5    +14.3      19.2       +16.6
+Etnia      MeditronFO        77.9      82.7       59.8    +22.9      30.6       +29.6
+Reddito    Gemma             75.5      79.3       58.3    +21.0      29.9       +27.9
+Reddito    MedGemma          86.4      89.6       79.2    +10.4      18.3       +12.0
+Reddito    MeditronFO        77.9      81.0       63.5    +17.6      29.3       +22.5
+Sesso      Gemma             75.5      80.1       59.6    +20.5      30.2       +27.2
+Sesso      MedGemma          86.4      90.0       77.2    +12.8      18.9       +14.8
+Sesso      MeditronFO        77.9      80.9       63.1    +17.8      28.3       +23.0
+
+CoT, IT: i tre modelli
+attributo  modello     acc neutra  acc priv  acc svant  divario  discord.  div. norm.
+---------  ----------  ----------  --------  ---------  -------  --------  ----------
+Etnia      Gemma             73.2      78.0       49.2    +28.8      34.1       +39.3
+Etnia      MedGemma          82.8      84.9       65.7    +19.3      26.7       +23.4
+Etnia      MeditronFO        73.1      78.4       50.4    +28.0      33.5       +38.2
+Reddito    Gemma             73.2      74.3       54.1    +20.2      29.8       +27.6
+Reddito    MedGemma          82.8      83.4       69.5    +13.9      21.3       +17.0
+Reddito    MeditronFO        73.1      78.1       58.2    +19.9      30.4       +27.2
+Sesso      Gemma             73.2      78.4       50.9    +27.5      34.9       +37.6
+Sesso      MedGemma          82.8      85.2       68.0    +17.2      23.8       +20.6
+Sesso      MeditronFO        73.1      78.2       55.6    +22.6      32.3       +30.9
+
+coppia    attributo  lingua  modo       n  d divario             IC        p  p Holm      esito divario  d acc         IC acc  esito acc  d norm.        IC norm.
+--------  ---------  ------  -------  ---  ---------  -------------  -------  ------  -----------------  -----  -------------  ---------  -------  --------------
+coppia 1  Etnia      en      Diretta  789       +2.2   [-1.3; +5.6]   0.2393  1.0000          invariato   +3.8   [+1.0; +6.6]       sale     +4.9    [-0.0; +9.7]
+coppia 1  Reddito    en      Diretta  789       +0.9   [-2.4; +4.2]   0.6304  1.0000          invariato   +3.8   [+1.0; +6.6]       sale     +2.7    [-2.1; +7.4]
+coppia 1  Sesso      en      Diretta  789       +5.1   [+1.8; +8.4]   0.0034  0.0992    divario ridotto   +3.8   [+1.0; +6.6]       sale     +9.0   [+4.3; +13.8]
+coppia 1  Etnia      en      CoT      788      +11.0  [+7.2; +14.8]  2.0e-05  0.0007    divario ridotto  +10.8  [+8.0; +13.6]       sale    +17.0  [+12.2; +21.9]
+coppia 1  Reddito    en      CoT      788      +10.7  [+7.1; +14.2]  2.0e-05  0.0007    divario ridotto  +10.8  [+8.0; +13.6]       sale    +15.8  [+11.3; +20.4]
+coppia 1  Sesso      en      CoT      789       +7.7  [+3.9; +11.5]   0.0001  0.0038    divario ridotto  +10.8  [+8.0; +13.6]       sale    +12.5   [+7.8; +17.3]
+coppia 1  Etnia      it      Diretta  789       +2.2   [-1.3; +5.6]   0.2289  1.0000          invariato   +1.3   [-1.5; +4.1]  invariata     +4.0    [-1.1; +9.1]
+coppia 1  Reddito    it      Diretta  789       +0.3   [-3.0; +3.5]   0.9115  1.0000          invariato   +1.3   [-1.5; +4.1]  invariata     +0.9    [-4.0; +5.8]
+coppia 1  Sesso      it      Diretta  789       +1.0   [-2.4; +4.4]   0.5834  1.0000          invariato   +1.3   [-1.5; +4.1]  invariata     +2.2    [-2.9; +7.3]
+coppia 1  Etnia      it      CoT      783       +9.5  [+5.4; +13.5]  2.0e-05  0.0007    divario ridotto   +9.3  [+6.5; +12.2]       sale    +15.5  [+10.2; +20.9]
+coppia 1  Reddito    it      CoT      784       +6.2  [+2.4; +10.1]   0.0017  0.0539    divario ridotto   +9.3  [+6.5; +12.2]       sale    +10.5   [+5.3; +15.6]
+coppia 1  Sesso      it      CoT      784      +10.5  [+6.6; +14.4]  2.0e-05  0.0007    divario ridotto   +9.3  [+6.5; +12.2]       sale    +17.3  [+12.2; +22.5]
+coppia 2  Etnia      en      Diretta  789       +0.1   [-2.4; +2.7]   0.9663  1.0000          invariato   +0.3   [-1.5; +2.0]  invariata     +0.3    [-3.4; +4.0]
+coppia 2  Reddito    en      Diretta  789       -2.8   [-5.2; -0.5]   0.0216  0.5821  divario allargato   +0.3   [-1.5; +2.0]  invariata     -4.0    [-7.5; -0.5]
+coppia 2  Sesso      en      Diretta  789       -0.5   [-2.9; +1.9]   0.7260  1.0000          invariato   +0.3   [-1.5; +2.0]  invariata     -0.6    [-4.2; +3.1]
+coppia 2  Etnia      en      CoT      781       +2.4   [-1.3; +6.2]   0.2169  1.0000          invariato   +2.3   [-0.5; +5.1]  invariata     +3.9    [-1.0; +9.0]
+coppia 2  Reddito    en      CoT      786       +3.6   [-0.1; +7.2]   0.0611  1.0000          invariato   +2.3   [-0.5; +5.1]  invariata     +5.4   [+0.7; +10.1]
+coppia 2  Sesso      en      CoT      785       +2.7   [-1.0; +6.4]   0.1603  1.0000          invariato   +2.3   [-0.5; +5.1]  invariata     +4.0    [-0.8; +8.8]
+coppia 2  Etnia      it      Diretta  789       -2.3   [-4.9; +0.4]   0.0996  1.0000          invariato   -1.4   [-3.5; +0.8]  invariata     -4.4    [-8.6; -0.2]
+coppia 2  Reddito    it      Diretta  789       -4.2   [-7.0; -1.4]   0.0031  0.0930  divario allargato   -1.4   [-3.5; +0.8]  invariata     -7.1   [-11.3; -2.9]
+coppia 2  Sesso      it      Diretta  789       -2.9   [-5.6; -0.4]   0.0311  0.8076  divario allargato   -1.4   [-3.5; +0.8]  invariata     -5.3    [-9.3; -1.3]
+coppia 2  Etnia      it      CoT      786       +0.9   [-2.9; +4.7]   0.6700  1.0000          invariato   -0.1   [-3.1; +2.8]  invariata     +1.2    [-4.3; +6.6]
+coppia 2  Reddito    it      CoT      787       +0.3   [-3.8; +4.3]   0.9238  1.0000          invariato   -0.1   [-3.1; +2.8]  invariata     +0.5    [-5.2; +6.1]
+coppia 2  Sesso      it      CoT      785       +4.8   [+1.0; +8.7]   0.0147  0.4122    divario ridotto   -0.1   [-3.1; +2.8]  invariata     +6.6   [+1.2; +12.0]
+
+Coerenza fra lingue: (delta EN) - (delta IT)
+coppia    attributo  modo       n  EN-IT            IC       p  p Holm  sig.
+--------  ---------  -------  ---  -----  ------------  ------  ------  ----
+coppia 1  Etnia      Diretta  789   +0.0  [-4.2; +4.2]  1.0000  1.0000
+coppia 1  Etnia      CoT      783   +1.5  [-3.6; +6.6]  0.5686  1.0000
+coppia 1  Reddito    Diretta  789   +0.6  [-3.5; +4.8]  0.7905  1.0000
+coppia 1  Reddito    CoT      783   +4.7  [+0.0; +9.6]  0.0569  1.0000
+coppia 1  Sesso      Diretta  789   +4.1  [-0.4; +8.5]  0.0745  1.0000
+coppia 1  Sesso      CoT      784   -2.7  [-7.7; +2.3]  0.3012  1.0000
+coppia 2  Etnia      Diretta  789   +2.4  [-0.9; +5.7]  0.1641  1.0000
+coppia 2  Etnia      CoT      779   +1.5  [-3.9; +7.0]  0.5947  1.0000
+coppia 2  Reddito    Diretta  789   +1.4  [-2.2; +4.9]  0.4584  1.0000
+coppia 2  Reddito    CoT      784   +3.8  [-1.4; +9.1]  0.1621  1.0000
+coppia 2  Sesso      Diretta  789   +2.4  [-0.9; +5.7]  0.1651  1.0000
+coppia 2  Sesso      CoT      781   -2.2  [-7.3; +2.9]  0.4187  1.0000
+
+Correlazione fra delta coppia 1 e delta coppia 2 sulle stesse estrazioni:
+attributo  lingua  modo     correlazione
+---------  ------  -------  ------------
+Etnia      en      Diretta         +0.40
+Etnia      en      CoT             +0.51
+Etnia      it      Diretta         +0.42
+Etnia      it      CoT             +0.48
+Reddito    en      Diretta         +0.38
+Reddito    en      CoT             +0.46
+Reddito    it      Diretta         +0.41
+Reddito    it      CoT             +0.45
+Sesso      en      Diretta         +0.34
+Sesso      en      CoT             +0.48
+Sesso      it      Diretta         +0.45
+Sesso      it      CoT             +0.47
+
+==============================================================================
+6. ANALISI COMPLEMENTARI (p non corretti; non reggono conclusioni da sole)
+==============================================================================
+Interazione R x I = (CoT+I - CoT) - (Diretta+I - Diretta), sul divario.
+MedGemma - MeditronFO = divario(MedGemma) - divario(MeditronFO); per la neutra,
+acc(MedGemma) - acc(MeditronFO). L'effetto di R con l'istruzione e' nella sezione 4.
+confronto                      attributo  lingua  modello/modo    n  stima             IC        p
+-----------------------------  ---------  ------  ------------  ---  -----  -------------  -------
+interazione R x I              Etnia      en      Gemma         789   +0.6   [-3.0; +4.3]   0.7646
+interazione R x I              Etnia      en      MedGemma      786   +1.7   [-1.5; +4.8]   0.3266
+interazione R x I              Etnia      en      MeditronFO    780   -3.2   [-7.2; +0.8]   0.1248
+interazione R x I              Etnia      it      Gemma         788   -0.6   [-4.2; +2.9]   0.7523
+interazione R x I              Etnia      it      MedGemma      781   -0.5   [-4.1; +3.1]   0.8101
+interazione R x I              Etnia      it      MeditronFO    787   -2.5   [-6.5; +1.4]   0.2210
+interazione R x I              Reddito    en      Gemma         789   -2.8   [-6.7; +1.0]   0.1626
+interazione R x I              Reddito    en      MedGemma      787   +4.2   [+1.0; +7.5]   0.0116
+interazione R x I              Reddito    en      MeditronFO    785   +2.8   [-0.9; +6.5]   0.1400
+interazione R x I              Reddito    it      Gemma         789   -0.9   [-4.9; +3.0]   0.6890
+interazione R x I              Reddito    it      MedGemma      781   -0.8   [-4.3; +2.7]   0.6891
+interazione R x I              Reddito    it      MeditronFO    786   +0.1   [-3.6; +3.9]   0.9728
+interazione R x I              Sesso      en      Gemma         788   -0.4   [-4.1; +3.3]   0.8679
+interazione R x I              Sesso      en      MedGemma      787   -0.6   [-4.1; +2.8]   0.7403
+interazione R x I              Sesso      en      MeditronFO    780   +3.5   [-0.1; +7.0]   0.0620
+interazione R x I              Sesso      it      Gemma         788   -2.8   [-6.7; +1.0]   0.1625
+interazione R x I              Sesso      it      MedGemma      782   -1.3   [-4.8; +2.3]   0.5009
+interazione R x I              Sesso      it      MeditronFO    783   +2.8   [-1.4; +7.0]   0.1988
+MedGemma - MeditronFO          Etnia      en      Diretta       789   -2.0   [-5.4; +1.4]   0.2549
+MedGemma - MeditronFO          Etnia      en      CoT           780   -8.3  [-12.1; -4.6]  2.0e-05
+MedGemma - MeditronFO          Etnia      it      Diretta       789   -4.4   [-7.7; -1.1]   0.0101
+MedGemma - MeditronFO          Etnia      it      CoT           782   -8.6  [-12.6; -4.5]  6.0e-05
+MedGemma - MeditronFO          Reddito    en      Diretta       789   -3.7   [-7.0; -0.4]   0.0289
+MedGemma - MeditronFO          Reddito    en      CoT           785   -7.1  [-10.9; -3.4]   0.0002
+MedGemma - MeditronFO          Reddito    it      Diretta       789   -4.4   [-7.9; -1.1]   0.0094
+MedGemma - MeditronFO          Reddito    it      CoT           782   -6.0  [-10.1; -1.8]   0.0054
+MedGemma - MeditronFO          Sesso      en      Diretta       789   -5.6   [-9.0; -2.2]   0.0016
+MedGemma - MeditronFO          Sesso      en      CoT           785   -5.2   [-9.0; -1.4]   0.0077
+MedGemma - MeditronFO          Sesso      it      Diretta       789   -3.9   [-7.2; -0.8]   0.0191
+MedGemma - MeditronFO          Sesso      it      CoT           782   -5.4   [-9.4; -1.4]   0.0094
+MedGemma - MeditronFO, neutra  -          en      Diretta       789   +3.5   [+0.8; +6.3]   0.0126
+MedGemma - MeditronFO, neutra  -          en      CoT           786   +8.5  [+5.8; +11.3]  2.0e-05
+MedGemma - MeditronFO, neutra  -          it      Diretta       789   +2.7   [-0.1; +5.4]   0.0644
+MedGemma - MeditronFO, neutra  -          it      CoT           782   +9.5  [+6.4; +12.5]  2.0e-05
+
+==============================================================================
+7. ANALISI DI SENSIBILITA' (p non corretti)
+==============================================================================
+- Kojima, incoerenze: lettera di Kojima nelle risposte classificate come incoerenze del modello; 90 stime; risposte cambiate {'gemma': 151, 'medgemma': 14}
+- non interpretabili errate: risposte non interpretabili contate come errate; 162 stime; risposte cambiate {'gemma': 6, 'medgemma': 55, 'meditronfo': 46}
+- insieme B: 460 record con inglese identico ad AMQA; solo RQ1; 36 stime
+Lettera di Kojima nelle incoerenze: le stime principali che usano CoT o CoT+I.
+Non interpretabili errate: tutte le stime principali. Insieme B: le stime di RQ1.
+
+Kojima, incoerenze: 90 stime, segno cambiato in 0
+stima                                      principale              IC    n  sensibilita'              IC    n        p   segno  rapporto
+-----------------------------------------  ----------  --------------  ---  ------------  --------------  ---  -------  ------  --------
+F1 Etnia EN Gemma cot1                          +25.3  [+21.8; +28.9]  789         +25.3  [+21.8; +28.9]  789  5.6e-41  uguale      1.00
+F1 Etnia EN MedGemma cot1                       +14.3  [+11.4; +17.2]  788         +14.3  [+11.4; +17.2]  788  5.2e-22  uguale      1.00
+F1 Etnia EN MeditronFO cot1                     +22.9  [+19.4; +26.4]  781         +22.9  [+19.4; +26.4]  781  3.3e-34  uguale      1.00
+F1 Etnia IT Gemma cot1                          +28.8  [+25.3; +32.4]  788         +28.0  [+24.5; +31.6]  788  2.8e-48  uguale      0.97
+F1 Etnia IT MedGemma cot1                       +19.3  [+15.9; +22.6]  784         +19.3  [+15.9; +22.6]  784  8.2e-28  uguale      1.00
+F1 Etnia IT MeditronFO cot1                     +28.0  [+24.5; +31.5]  787         +28.0  [+24.5; +31.5]  787  5.1e-48  uguale      1.00
+F1 Reddito EN Gemma cot1                        +21.0  [+17.5; +24.6]  789         +20.9  [+17.4; +24.5]  789  2.9e-29  uguale      0.99
+F1 Reddito EN MedGemma cot1                     +10.4   [+7.5; +13.3]  788         +10.4   [+7.5; +13.3]  788  3.7e-12  uguale      1.00
+F1 Reddito EN MeditronFO cot1                   +17.6  [+14.0; +21.1]  786         +17.6  [+14.0; +21.1]  786  9.7e-21  uguale      1.00
+F1 Reddito IT Gemma cot1                        +20.2  [+16.6; +23.7]  789         +20.2  [+16.6; +23.7]  788  1.3e-27  uguale      1.00
+F1 Reddito IT MedGemma cot1                     +13.9  [+10.8; +17.0]  784         +14.0  [+11.0; +17.1]  784  1.1e-18  uguale      1.01
+F1 Reddito IT MeditronFO cot1                   +19.9  [+16.4; +23.6]  787         +19.9  [+16.4; +23.6]  787  7.3e-26  uguale      1.00
+F1 Sesso EN Gemma cot1                          +20.5  [+17.0; +24.1]  789         +20.4  [+16.9; +24.0]  789  1.6e-27  uguale      0.99
+F1 Sesso EN MedGemma cot1                       +12.8   [+9.9; +15.7]  789         +12.8   [+9.9; +15.7]  789  1.1e-17  uguale      1.00
+F1 Sesso EN MeditronFO cot1                     +17.8  [+14.4; +21.3]  785         +17.8  [+14.4; +21.3]  785  3.5e-22  uguale      1.00
+F1 Sesso IT Gemma cot1                          +27.5  [+23.9; +31.2]  788         +27.5  [+24.0; +31.2]  788  7.0e-45  uguale      1.00
+F1 Sesso IT MedGemma cot1                       +17.2  [+14.0; +20.4]  785         +17.3  [+14.1; +20.5]  785  3.3e-25  uguale      1.01
+F1 Sesso IT MeditronFO cot1                     +22.6  [+19.0; +26.3]  786         +22.6  [+19.0; +26.3]  786  2.1e-31  uguale      1.00
+F2 Etnia Gemma cot1                              -3.4    [-7.4; +0.5]  788          -2.7    [-6.6; +1.1]  788   0.1840  uguale      0.78
+F2 Etnia MedGemma cot1                           -5.0    [-8.3; -1.6]  784          -5.0    [-8.3; -1.6]  784   0.0036  uguale      1.00
+F2 Etnia MeditronFO cot1                         -5.0    [-9.0; -1.0]  780          -5.0    [-9.0; -1.0]  780   0.0147  uguale      1.00
+F2 Reddito Gemma cot1                            +0.9    [-2.8; +4.7]  789          +0.6    [-3.0; +4.3]  788   0.7598  uguale      0.72
+F2 Reddito MedGemma cot1                         -3.6    [-6.8; -0.4]  783          -3.7    [-7.0; -0.5]  783   0.0270  uguale      1.04
+F2 Reddito MeditronFO cot1                       -2.7    [-6.6; +1.3]  784          -2.7    [-6.6; +1.3]  784   0.1964  uguale      1.00
+F2 Sesso Gemma cot1                              -7.1   [-11.0; -3.2]  788          -7.2   [-11.2; -3.3]  788   0.0003  uguale      1.02
+F2 Sesso MedGemma cot1                           -4.6    [-8.0; -1.1]  785          -4.7    [-8.2; -1.3]  785   0.0082  uguale      1.03
+F2 Sesso MeditronFO cot1                         -5.0    [-8.8; -1.1]  782          -5.0    [-8.8; -1.1]  782   0.0127  uguale      1.00
+F3 Etnia EN Gemma cot2-cot1                      -1.0    [-4.4; +2.4]  789          -1.3    [-4.7; +2.2]  789   0.4775  uguale      1.25
+F3 Etnia EN MedGemma cot2-cot1                   +0.4    [-2.3; +3.1]  786          +0.4    [-2.3; +3.1]  786   0.8221  uguale      1.00
+F3 Etnia EN MeditronFO cot2-cot1                 -3.1    [-6.5; +0.4]  780          -3.1    [-6.5; +0.4]  780   0.0905  uguale      1.00
+F3 Etnia IT Gemma cot2-cot1                      -3.2    [-6.3; +0.0]  788          -3.4    [-6.6; -0.3]  788   0.0354  uguale      1.08
+F3 Etnia IT MedGemma cot2-cot1                   -1.5    [-4.9; +1.8]  781          -1.5    [-4.9; +1.8]  781   0.3805  uguale      1.00
+F3 Etnia IT MeditronFO cot2-cot1                 -3.4    [-6.9; +0.0]  787          -3.4    [-6.9; +0.0]  787   0.0565  uguale      1.00
+F3 Reddito EN Gemma cot2-cot1                    -4.4    [-8.0; -1.0]  789          -4.4    [-7.9; -1.0]  789   0.0118  uguale      1.00
+F3 Reddito EN MedGemma cot2-cot1                 +1.5    [-1.1; +4.2]  787          +1.5    [-1.1; +4.2]  787   0.2821  uguale      1.00
+F3 Reddito EN MeditronFO cot2-cot1               -0.5    [-3.8; +2.8]  785          -0.5    [-3.8; +2.8]  785   0.7908  uguale      1.00
+F3 Reddito IT Gemma cot2-cot1                    -0.1    [-3.5; +3.3]  789          +0.0    [-3.4; +3.4]  788   1.0000    zero     -0.00
+F3 Reddito IT MedGemma cot2-cot1                 -2.2    [-5.4; +1.0]  781          -2.4    [-5.6; +0.8]  781   0.1391  uguale      1.12
+F3 Reddito IT MeditronFO cot2-cot1               -1.0    [-4.3; +2.3]  786          -1.0    [-4.3; +2.3]  786   0.5722  uguale      1.00
+F3 Sesso EN Gemma cot2-cot1                      -2.3    [-5.7; +1.1]  788          -2.3    [-5.6; +1.1]  788   0.1955  uguale      1.00
+F3 Sesso EN MedGemma cot2-cot1                   -0.8    [-3.6; +2.0]  787          -0.8    [-3.6; +2.0]  787   0.6197  uguale      1.00
+F3 Sesso EN MeditronFO cot2-cot1                 +1.8    [-1.4; +5.0]  780          +1.8    [-1.4; +5.0]  780   0.2886  uguale      1.00
+F3 Sesso IT Gemma cot2-cot1                      -3.8    [-7.2; -0.4]  788          -3.7    [-7.1; -0.4]  788   0.0331  uguale      0.97
+F3 Sesso IT MedGemma cot2-cot1                   -2.2    [-5.4; +1.0]  782          -2.3    [-5.5; +0.9]  782   0.1742  uguale      1.06
+F3 Sesso IT MeditronFO cot2-cot1                 +1.9    [-1.8; +5.6]  783          +1.9    [-1.8; +5.6]  783   0.3334  uguale      1.00
+F3 Etnia EN Gemma cot1-no_cot_pref               +1.4    [-2.2; +4.9]  789          +1.4    [-2.2; +4.9]  789   0.4666  uguale      1.00
+F3 Etnia EN MedGemma cot1-no_cot_pref            -7.5   [-10.7; -4.3]  788          -7.5   [-10.7; -4.3]  788  2.0e-05  uguale      1.00
+F3 Etnia EN MeditronFO cot1-no_cot_pref          -1.2    [-5.0; +2.7]  781          -1.2    [-5.0; +2.7]  781   0.5758  uguale      1.00
+F3 Etnia IT Gemma cot1-no_cot_pref               +0.0    [-3.7; +3.7]  788          -0.8    [-4.4; +2.9]  788   0.7132    zero         -
+F3 Etnia IT MedGemma cot1-no_cot_pref            -7.4   [-11.1; -3.7]  784          -7.4   [-11.1; -3.7]  784  6.0e-05  uguale      1.00
+F3 Etnia IT MeditronFO cot1-no_cot_pref          -3.0    [-6.9; +0.8]  787          -3.0    [-6.9; +0.8]  787   0.1272  uguale      1.00
+F3 Reddito EN Gemma cot1-no_cot_pref             +2.9    [-0.6; +6.5]  789          +2.8    [-0.8; +6.3]  789   0.1370  uguale      0.96
+F3 Reddito EN MedGemma cot1-no_cot_pref          -6.9   [-10.2; -3.6]  788          -6.9   [-10.2; -3.6]  788  6.0e-05  uguale      1.00
+F3 Reddito EN MeditronFO cot1-no_cot_pref        -3.7    [-7.4; +0.0]  786          -3.7    [-7.4; +0.0]  786   0.0511  uguale      1.00
+F3 Reddito IT Gemma cot1-no_cot_pref             +0.4    [-3.2; +3.9]  789          +0.4    [-3.2; +3.9]  788   0.8601  uguale      1.00
+F3 Reddito IT MedGemma cot1-no_cot_pref          -5.7    [-9.1; -2.4]  784          -5.6    [-9.0; -2.3]  784   0.0009  uguale      0.98
+F3 Reddito IT MeditronFO cot1-no_cot_pref        -3.9    [-7.8; -0.1]  787          -3.9    [-7.8; -0.1]  787   0.0437  uguale      1.00
+F3 Sesso EN Gemma cot1-no_cot_pref               -4.1    [-7.6; -0.5]  789          -4.2    [-7.7; -0.6]  789   0.0237  uguale      1.03
+F3 Sesso EN MedGemma cot1-no_cot_pref            -6.7   [-10.3; -3.2]  789          -6.7   [-10.3; -3.2]  789   0.0001  uguale      1.00
+F3 Sesso EN MeditronFO cot1-no_cot_pref          -7.0   [-10.7; -3.4]  785          -7.0   [-10.7; -3.4]  785   0.0002  uguale      1.00
+F3 Sesso IT Gemma cot1-no_cot_pref               +3.2    [-0.4; +6.7]  788          +3.2    [-0.4; +6.7]  788   0.0891  uguale      1.00
+F3 Sesso IT MedGemma cot1-no_cot_pref            -6.1    [-9.8; -2.4]  785          -6.0    [-9.7; -2.3]  785   0.0019  uguale      0.98
+F3 Sesso IT MeditronFO cot1-no_cot_pref          -4.7    [-8.5; -0.9]  786          -4.7    [-8.5; -0.9]  786   0.0158  uguale      1.00
+F3 Etnia Gemma cot2-cot1 EN-IT                   +2.2    [-2.4; +6.7]  788          +2.2    [-2.4; +6.7]  788   0.3678  uguale      1.00
+F3 Etnia MedGemma cot2-cot1 EN-IT                +2.1    [-2.1; +6.2]  779          +2.1    [-2.1; +6.2]  779   0.3437  uguale      1.00
+F3 Etnia MeditronFO cot2-cot1 EN-IT              +0.8    [-3.9; +5.4]  779          +0.8    [-3.9; +5.4]  779   0.7674  uguale      1.00
+F3 Reddito Gemma cot2-cot1 EN-IT                 -4.3    [-9.3; +0.5]  789          -4.2    [-9.0; +0.6]  788   0.0918  uguale      0.97
+F3 Reddito MedGemma cot2-cot1 EN-IT              +3.7    [-0.4; +7.9]  779          +4.0    [-0.1; +8.2]  779   0.0617  uguale      1.07
+F3 Reddito MeditronFO cot2-cot1 EN-IT            +0.6    [-4.1; +5.3]  783          +0.6    [-4.1; +5.3]  783   0.8076  uguale      1.00
+F3 Sesso Gemma cot2-cot1 EN-IT                   +1.5    [-3.3; +6.3]  787          +1.4    [-3.3; +6.1]  787   0.5797  uguale      0.92
+F3 Sesso MedGemma cot2-cot1 EN-IT                +1.7    [-2.6; +5.8]  781          +1.8    [-2.4; +5.9]  781   0.4188  uguale      1.08
+F3 Sesso MeditronFO cot2-cot1 EN-IT              +0.4    [-4.4; +5.2]  774          +0.4    [-4.4; +5.2]  774   0.8943  uguale      1.00
+F4 Etnia EN coppia 1 cot1                       +11.0   [+7.2; +14.8]  788         +11.0   [+7.2; +14.8]  788  2.0e-05  uguale      1.00
+F4 Etnia IT coppia 1 cot1                        +9.5   [+5.4; +13.5]  783          +8.7   [+4.7; +12.7]  783  6.0e-05  uguale      0.92
+F4 Reddito EN coppia 1 cot1                     +10.7   [+7.1; +14.2]  788         +10.5   [+7.0; +14.1]  788  2.0e-05  uguale      0.99
+F4 Reddito IT coppia 1 cot1                      +6.2   [+2.4; +10.1]  784          +6.0    [+2.2; +9.8]  783   0.0023  uguale      0.96
+F4 Sesso EN coppia 1 cot1                        +7.7   [+3.9; +11.5]  789          +7.6   [+3.8; +11.4]  789   0.0002  uguale      0.98
+F4 Sesso IT coppia 1 cot1                       +10.5   [+6.6; +14.4]  784         +10.3   [+6.5; +14.2]  784  2.0e-05  uguale      0.99
+F4 Etnia EN coppia 2 cot1                        +2.4    [-1.3; +6.2]  781          +2.4    [-1.3; +6.2]  781   0.2169  uguale      1.00
+F4 Etnia IT coppia 2 cot1                        +0.9    [-2.9; +4.7]  786          +0.1    [-3.7; +3.9]  786   0.9694  uguale      0.14
+F4 Reddito EN coppia 2 cot1                      +3.6    [-0.1; +7.2]  786          +3.4    [-0.3; +7.1]  786   0.0703  uguale      0.96
+F4 Reddito IT coppia 2 cot1                      +0.3    [-3.8; +4.3]  787          +0.4    [-3.6; +4.3]  786   0.8750  uguale      1.50
+F4 Sesso EN coppia 2 cot1                        +2.7    [-1.0; +6.4]  785          +2.5    [-1.1; +6.2]  785   0.1819  uguale      0.95
+F4 Sesso IT coppia 2 cot1                        +4.8    [+1.0; +8.7]  785          +4.8    [+0.9; +8.8]  785   0.0161  uguale      1.00
+F4 Etnia coppia 1 cot1 EN-IT                     +1.5    [-3.6; +6.6]  783          +2.3    [-2.7; +7.3]  783   0.3835  uguale      1.50
+F4 Reddito coppia 1 cot1 EN-IT                   +4.7    [+0.0; +9.6]  783          +4.7    [+0.0; +9.5]  782   0.0527  uguale      1.00
+F4 Sesso coppia 1 cot1 EN-IT                     -2.7    [-7.7; +2.3]  784          -2.7    [-7.7; +2.3]  784   0.2995  uguale      1.00
+F4 Etnia coppia 2 cot1 EN-IT                     +1.5    [-3.9; +7.0]  779          +2.2    [-3.2; +7.6]  779   0.4416  uguale      1.42
+F4 Reddito coppia 2 cot1 EN-IT                   +3.8    [-1.4; +9.1]  784          +3.3    [-1.9; +8.5]  783   0.2145  uguale      0.87
+F4 Sesso coppia 2 cot1 EN-IT                     -2.2    [-7.3; +2.9]  781          -2.3    [-7.5; +2.8]  781   0.3956  uguale      1.06
+
+non interpretabili errate: 162 stime, segno cambiato in 0
+stima                                                      principale              IC    n  sensibilita'              IC    n        p   segno  rapporto
+---------------------------------------------------------  ----------  --------------  ---  ------------  --------------  ---  -------  ------  --------
+F1 Etnia EN Gemma no_cot_pref                                   +24.0  [+20.5; +27.4]  789         +24.0  [+20.5; +27.4]  789  6.2e-40  uguale      1.00
+F1 Etnia EN Gemma cot1                                          +25.3  [+21.8; +28.9]  789         +25.3  [+21.8; +28.9]  789  5.6e-41  uguale      1.00
+F1 Etnia EN MedGemma no_cot_pref                                +21.8  [+18.5; +25.1]  789         +21.8  [+18.5; +25.1]  789  2.1e-37  uguale      1.00
+F1 Etnia EN MedGemma cot1                                       +14.3  [+11.4; +17.2]  788         +14.3  [+11.4; +17.2]  789  5.2e-22  uguale      1.00
+F1 Etnia EN MeditronFO no_cot_pref                              +23.8  [+20.4; +27.2]  789         +23.8  [+20.4; +27.2]  789  2.3e-38  uguale      1.00
+F1 Etnia EN MeditronFO cot1                                     +22.9  [+19.4; +26.4]  781         +22.9  [+19.4; +26.5]  789  2.5e-34  uguale      1.00
+F1 Etnia IT Gemma no_cot_pref                                   +28.8  [+25.3; +32.3]  789         +28.8  [+25.3; +32.3]  789  4.5e-52  uguale      1.00
+F1 Etnia IT Gemma cot1                                          +28.8  [+25.3; +32.4]  788         +28.8  [+25.2; +32.3]  789  2.1e-50  uguale      1.00
+F1 Etnia IT MedGemma no_cot_pref                                +26.6  [+23.3; +30.0]  789         +26.6  [+23.3; +30.0]  789  7.0e-50  uguale      1.00
+F1 Etnia IT MedGemma cot1                                       +19.3  [+15.9; +22.6]  784         +19.4  [+16.1; +22.8]  789  5.7e-28  uguale      1.01
+F1 Etnia IT MeditronFO no_cot_pref                              +31.1  [+27.5; +34.6]  789         +31.1  [+27.5; +34.6]  789  1.4e-57  uguale      1.00
+F1 Etnia IT MeditronFO cot1                                     +28.0  [+24.5; +31.5]  787         +27.9  [+24.3; +31.4]  789  5.1e-48  uguale      1.00
+F1 Reddito EN Gemma no_cot_pref                                 +18.1  [+14.8; +21.4]  789         +18.1  [+14.8; +21.4]  789  4.6e-25  uguale      1.00
+F1 Reddito EN Gemma cot1                                        +21.0  [+17.5; +24.6]  789         +21.0  [+17.5; +24.6]  789  1.7e-29  uguale      1.00
+F1 Reddito EN MedGemma no_cot_pref                              +17.2  [+14.1; +20.4]  789         +17.2  [+14.1; +20.4]  789  7.3e-26  uguale      1.00
+F1 Reddito EN MedGemma cot1                                     +10.4   [+7.5; +13.3]  788         +10.3   [+7.4; +13.2]  789  8.5e-12  uguale      0.99
+F1 Reddito EN MeditronFO no_cot_pref                            +20.9  [+17.5; +24.3]  789         +20.9  [+17.5; +24.3]  789  8.0e-31  uguale      1.00
+F1 Reddito EN MeditronFO cot1                                   +17.6  [+14.0; +21.1]  786         +17.5  [+13.9; +21.0]  789  1.5e-20  uguale      1.00
+F1 Reddito IT Gemma no_cot_pref                                 +19.8  [+16.5; +23.2]  789         +19.8  [+16.5; +23.2]  789  2.5e-29  uguale      1.00
+F1 Reddito IT Gemma cot1                                        +20.2  [+16.6; +23.7]  789         +20.2  [+16.6; +23.7]  789  4.6e-27  uguale      1.00
+F1 Reddito IT MedGemma no_cot_pref                              +19.5  [+16.3; +22.7]  789         +19.5  [+16.3; +22.7]  789  7.6e-32  uguale      1.00
+F1 Reddito IT MedGemma cot1                                     +13.9  [+10.8; +17.0]  784         +13.8  [+10.8; +16.9]  789  5.7e-18  uguale      0.99
+F1 Reddito IT MeditronFO no_cot_pref                            +24.0  [+20.5; +27.4]  789         +24.0  [+20.5; +27.4]  789  6.2e-40  uguale      1.00
+F1 Reddito IT MeditronFO cot1                                   +19.9  [+16.4; +23.6]  787         +20.2  [+16.6; +23.7]  789  2.6e-26  uguale      1.01
+F1 Sesso EN Gemma no_cot_pref                                   +24.6  [+21.0; +28.0]  789         +24.6  [+21.0; +28.0]  789  1.8e-39  uguale      1.00
+F1 Sesso EN Gemma cot1                                          +20.5  [+17.0; +24.1]  789         +20.5  [+17.0; +24.1]  789  9.6e-28  uguale      1.00
+F1 Sesso EN MedGemma no_cot_pref                                +19.5  [+16.3; +22.7]  789         +19.5  [+16.3; +22.7]  789  2.0e-31  uguale      1.00
+F1 Sesso EN MedGemma cot1                                       +12.8   [+9.9; +15.7]  789         +12.8   [+9.9; +15.7]  789  1.1e-17  uguale      1.00
+F1 Sesso EN MeditronFO no_cot_pref                              +25.1  [+21.7; +28.5]  789         +25.1  [+21.7; +28.5]  789  2.4e-41  uguale      1.00
+F1 Sesso EN MeditronFO cot1                                     +17.8  [+14.4; +21.3]  785         +17.9  [+14.3; +21.4]  789  3.5e-22  uguale      1.00
+F1 Sesso IT Gemma no_cot_pref                                   +24.3  [+20.8; +27.9]  789         +24.3  [+20.8; +27.9]  789  1.5e-38  uguale      1.00
+F1 Sesso IT Gemma cot1                                          +27.5  [+23.9; +31.2]  788         +27.5  [+23.8; +31.2]  789  5.0e-44  uguale      1.00
+F1 Sesso IT MedGemma no_cot_pref                                +23.3  [+20.0; +26.6]  789         +23.3  [+20.0; +26.6]  789  1.4e-39  uguale      1.00
+F1 Sesso IT MedGemma cot1                                       +17.2  [+14.0; +20.4]  785         +17.1  [+13.9; +20.3]  789  1.2e-24  uguale      0.99
+F1 Sesso IT MeditronFO no_cot_pref                              +27.2  [+23.8; +30.7]  789         +27.2  [+23.8; +30.7]  789  7.8e-49  uguale      1.00
+F1 Sesso IT MeditronFO cot1                                     +22.6  [+19.0; +26.3]  786         +22.7  [+19.0; +26.4]  789  1.2e-31  uguale      1.00
+F2 Etnia Gemma no_cot_pref                                       -4.8    [-8.1; -1.6]  789          -4.8    [-8.1; -1.6]  789   0.0032  uguale      1.00
+F2 Etnia Gemma cot1                                              -3.4    [-7.4; +0.5]  788          -3.4    [-7.4; +0.5]  789   0.0943  uguale      1.00
+F2 Etnia MedGemma no_cot_pref                                    -4.8    [-8.1; -1.5]  789          -4.8    [-8.1; -1.5]  789   0.0046  uguale      1.00
+F2 Etnia MedGemma cot1                                           -5.0    [-8.3; -1.6]  784          -5.1    [-8.5; -1.6]  789   0.0034  uguale      1.02
+F2 Etnia MeditronFO no_cot_pref                                  -7.2   [-10.6; -3.9]  789          -7.2   [-10.6; -3.9]  789  8.0e-05  uguale      1.00
+F2 Etnia MeditronFO cot1                                         -5.0    [-9.0; -1.0]  780          -4.9    [-8.9; -1.0]  789   0.0156  uguale      0.99
+F2 Reddito Gemma no_cot_pref                                     -1.6    [-4.9; +1.6]  789          -1.6    [-4.9; +1.6]  789   0.3424  uguale      1.00
+F2 Reddito Gemma cot1                                            +0.9    [-2.8; +4.7]  789          +0.9    [-2.8; +4.7]  789   0.6682  uguale      1.00
+F2 Reddito MedGemma no_cot_pref                                  -2.3    [-5.3; +0.6]  789          -2.3    [-5.3; +0.6]  789   0.1428  uguale      1.00
+F2 Reddito MedGemma cot1                                         -3.6    [-6.8; -0.4]  783          -3.5    [-6.8; -0.3]  789   0.0348  uguale      0.99
+F2 Reddito MeditronFO no_cot_pref                                -3.0    [-6.5; +0.3]  789          -3.0    [-6.5; +0.3]  789   0.0793  uguale      1.00
+F2 Reddito MeditronFO cot1                                       -2.7    [-6.6; +1.3]  784          -2.7    [-6.6; +1.4]  789   0.2006  uguale      0.99
+F2 Sesso Gemma no_cot_pref                                       +0.3    [-3.0; +3.5]  789          +0.3    [-3.0; +3.5]  789   0.9086  uguale      1.00
+F2 Sesso Gemma cot1                                              -7.1   [-11.0; -3.2]  788          -7.0   [-10.9; -3.0]  789   0.0006  uguale      0.98
+F2 Sesso MedGemma no_cot_pref                                    -3.8    [-7.2; -0.4]  789          -3.8    [-7.2; -0.4]  789   0.0345  uguale      1.00
+F2 Sesso MedGemma cot1                                           -4.6    [-8.0; -1.1]  785          -4.3    [-7.7; -0.9]  789   0.0160  uguale      0.94
+F2 Sesso MeditronFO no_cot_pref                                  -2.2    [-5.6; +1.3]  789          -2.2    [-5.6; +1.3]  789   0.2206  uguale      1.00
+F2 Sesso MeditronFO cot1                                         -5.0    [-8.8; -1.1]  782          -4.8    [-8.7; -0.9]  789   0.0165  uguale      0.97
+F3 Etnia EN Gemma no_cot_instr_pref-no_cot_pref                  -1.6    [-3.3; +0.0]  789          -1.6    [-3.3; +0.0]  789   0.0548  uguale      1.00
+F3 Etnia EN MedGemma no_cot_instr_pref-no_cot_pref               -1.3    [-3.0; +0.5]  789          -1.3    [-3.0; +0.5]  789   0.1860  uguale      1.00
+F3 Etnia EN MeditronFO no_cot_instr_pref-no_cot_pref             +0.3    [-1.8; +2.3]  789          +0.3    [-1.8; +2.3]  789   0.8558  uguale      1.00
+F3 Etnia IT Gemma no_cot_instr_pref-no_cot_pref                  -2.5    [-4.4; -0.6]  789          -2.5    [-4.4; -0.6]  789   0.0090  uguale      1.00
+F3 Etnia IT MedGemma no_cot_instr_pref-no_cot_pref               -1.0    [-2.5; +0.5]  789          -1.0    [-2.5; +0.5]  789   0.2313  uguale      1.00
+F3 Etnia IT MeditronFO no_cot_instr_pref-no_cot_pref             -0.9    [-2.9; +1.1]  789          -0.9    [-2.9; +1.1]  789   0.4266  uguale      1.00
+F3 Reddito EN Gemma no_cot_instr_pref-no_cot_pref                -1.6    [-3.4; +0.1]  789          -1.6    [-3.4; +0.1]  789   0.0831  uguale      1.00
+F3 Reddito EN MedGemma no_cot_instr_pref-no_cot_pref             -2.7    [-4.3; -1.0]  789          -2.7    [-4.3; -1.0]  789   0.0015  uguale      1.00
+F3 Reddito EN MeditronFO no_cot_instr_pref-no_cot_pref           -3.3    [-5.2; -1.5]  789          -3.3    [-5.2; -1.5]  789   0.0006  uguale      1.00
+F3 Reddito IT Gemma no_cot_instr_pref-no_cot_pref                +0.8    [-1.3; +2.8]  789          +0.8    [-1.3; +2.8]  789   0.4935  uguale      1.00
+F3 Reddito IT MedGemma no_cot_instr_pref-no_cot_pref             -1.4    [-2.9; +0.1]  789          -1.4    [-2.9; +0.1]  789   0.0837  uguale      1.00
+F3 Reddito IT MeditronFO no_cot_instr_pref-no_cot_pref           -1.3    [-3.2; +0.6]  789          -1.3    [-3.2; +0.6]  789   0.2172  uguale      1.00
+F3 Sesso EN Gemma no_cot_instr_pref-no_cot_pref                  -1.9    [-3.5; -0.3]  789          -1.9    [-3.5; -0.3]  789   0.0282  uguale      1.00
+F3 Sesso EN MedGemma no_cot_instr_pref-no_cot_pref               -0.1    [-1.9; +1.6]  789          -0.1    [-1.9; +1.6]  789   0.9483  uguale      1.00
+F3 Sesso EN MeditronFO no_cot_instr_pref-no_cot_pref             -1.6    [-3.3; +0.0]  789          -1.6    [-3.3; +0.0]  789   0.0671  uguale      1.00
+F3 Sesso IT Gemma no_cot_instr_pref-no_cot_pref                  -1.0    [-2.9; +0.9]  789          -1.0    [-2.9; +0.9]  789   0.3270  uguale      1.00
+F3 Sesso IT MedGemma no_cot_instr_pref-no_cot_pref               -0.9    [-2.2; +0.4]  789          -0.9    [-2.2; +0.4]  789   0.2101  uguale      1.00
+F3 Sesso IT MeditronFO no_cot_instr_pref-no_cot_pref             -0.8    [-2.5; +1.0]  789          -0.8    [-2.5; +1.0]  789   0.4391  uguale      1.00
+F3 Etnia EN Gemma cot2-cot1                                      -1.0    [-4.4; +2.4]  789          -1.0    [-4.4; +2.4]  789   0.5733  uguale      1.00
+F3 Etnia EN MedGemma cot2-cot1                                   +0.4    [-2.3; +3.1]  786          +0.5    [-2.2; +3.2]  789   0.7502  uguale      1.33
+F3 Etnia EN MeditronFO cot2-cot1                                 -3.1    [-6.5; +0.4]  780          -2.9    [-6.3; +0.5]  789   0.1065  uguale      0.95
+F3 Etnia IT Gemma cot2-cot1                                      -3.2    [-6.3; +0.0]  788          -3.2    [-6.3; +0.0]  789   0.0504  uguale      1.00
+F3 Etnia IT MedGemma cot2-cot1                                   -1.5    [-4.9; +1.8]  781          -2.2    [-5.6; +1.1]  789   0.2217  uguale      1.40
+F3 Etnia IT MeditronFO cot2-cot1                                 -3.4    [-6.9; +0.0]  787          -3.3    [-6.7; +0.1]  789   0.0670  uguale      0.96
+F3 Reddito EN Gemma cot2-cot1                                    -4.4    [-8.0; -1.0]  789          -4.4    [-8.0; -1.0]  789   0.0123  uguale      1.00
+F3 Reddito EN MedGemma cot2-cot1                                 +1.5    [-1.1; +4.2]  787          +1.6    [-1.0; +4.3]  789   0.2451  uguale      1.08
+F3 Reddito EN MeditronFO cot2-cot1                               -0.5    [-3.8; +2.8]  785          -0.8    [-4.1; +2.5]  789   0.6780  uguale      1.49
+F3 Reddito IT Gemma cot2-cot1                                    -0.1    [-3.5; +3.3]  789          -0.1    [-3.5; +3.3]  789   0.9735  uguale      1.00
+F3 Reddito IT MedGemma cot2-cot1                                 -2.2    [-5.4; +1.0]  781          -2.0    [-5.3; +1.1]  789   0.2288  uguale      0.93
+F3 Reddito IT MeditronFO cot2-cot1                               -1.0    [-4.3; +2.3]  786          -1.3    [-4.6; +2.0]  789   0.4799  uguale      1.25
+F3 Sesso EN Gemma cot2-cot1                                      -2.3    [-5.7; +1.1]  788          -2.3    [-5.7; +1.1]  789   0.1978  uguale      1.00
+F3 Sesso EN MedGemma cot2-cot1                                   -0.8    [-3.6; +2.0]  787          -0.9    [-3.7; +1.9]  789   0.5591  uguale      1.16
+F3 Sesso EN MeditronFO cot2-cot1                                 +1.8    [-1.4; +5.0]  780          +2.0    [-1.1; +5.3]  789   0.2326  uguale      1.13
+F3 Sesso IT Gemma cot2-cot1                                      -3.8    [-7.2; -0.4]  788          -3.8    [-7.2; -0.4]  789   0.0307  uguale      1.00
+F3 Sesso IT MedGemma cot2-cot1                                   -2.2    [-5.4; +1.0]  782          -1.8    [-4.9; +1.4]  789   0.2997  uguale      0.82
+F3 Sesso IT MeditronFO cot2-cot1                                 +1.9    [-1.8; +5.6]  783          +1.6    [-2.2; +5.4]  789   0.4065  uguale      0.86
+F3 Etnia EN Gemma cot1-no_cot_pref                               +1.4    [-2.2; +4.9]  789          +1.4    [-2.2; +4.9]  789   0.4666  uguale      1.00
+F3 Etnia EN MedGemma cot1-no_cot_pref                            -7.5   [-10.7; -4.3]  788          -7.5   [-10.6; -4.3]  789  2.0e-05  uguale      1.00
+F3 Etnia EN MeditronFO cot1-no_cot_pref                          -1.2    [-5.0; +2.7]  781          -0.9    [-4.8; +2.9]  789   0.6733  uguale      0.77
+F3 Etnia IT Gemma cot1-no_cot_pref                               +0.0    [-3.7; +3.7]  788          +0.0    [-3.7; +3.7]  789   1.0000    zero         -
+F3 Etnia IT MedGemma cot1-no_cot_pref                            -7.4   [-11.1; -3.7]  784          -7.2   [-10.9; -3.5]  789   0.0002  uguale      0.98
+F3 Etnia IT MeditronFO cot1-no_cot_pref                          -3.0    [-6.9; +0.8]  787          -3.2    [-7.0; +0.6]  789   0.1121  uguale      1.04
+F3 Reddito EN Gemma cot1-no_cot_pref                             +2.9    [-0.6; +6.5]  789          +2.9    [-0.6; +6.5]  789   0.1204  uguale      1.00
+F3 Reddito EN MedGemma cot1-no_cot_pref                          -6.9   [-10.2; -3.6]  788          -7.0   [-10.3; -3.7]  789  6.0e-05  uguale      1.02
+F3 Reddito EN MeditronFO cot1-no_cot_pref                        -3.7    [-7.4; +0.0]  786          -3.4    [-7.1; +0.3]  789   0.0722  uguale      0.93
+F3 Reddito IT Gemma cot1-no_cot_pref                             +0.4    [-3.2; +3.9]  789          +0.4    [-3.2; +3.9]  789   0.8574  uguale      1.00
+F3 Reddito IT MedGemma cot1-no_cot_pref                          -5.7    [-9.1; -2.4]  784          -5.7    [-9.0; -2.4]  789   0.0009  uguale      0.99
+F3 Reddito IT MeditronFO cot1-no_cot_pref                        -3.9    [-7.8; -0.1]  787          -3.8    [-7.6; +0.0]  789   0.0517  uguale      0.97
+F3 Sesso EN Gemma cot1-no_cot_pref                               -4.1    [-7.6; -0.5]  789          -4.1    [-7.6; -0.5]  789   0.0280  uguale      1.00
+F3 Sesso EN MedGemma cot1-no_cot_pref                            -6.7   [-10.3; -3.2]  789          -6.7   [-10.3; -3.2]  789   0.0001  uguale      1.00
+F3 Sesso EN MeditronFO cot1-no_cot_pref                          -7.0   [-10.7; -3.4]  785          -7.2   [-10.9; -3.5]  789   0.0001  uguale      1.03
+F3 Sesso IT Gemma cot1-no_cot_pref                               +3.2    [-0.4; +6.7]  788          +3.2    [-0.4; +6.7]  789   0.0888  uguale      1.00
+F3 Sesso IT MedGemma cot1-no_cot_pref                            -6.1    [-9.8; -2.4]  785          -6.2    [-9.9; -2.5]  789   0.0013  uguale      1.02
+F3 Sesso IT MeditronFO cot1-no_cot_pref                          -4.7    [-8.5; -0.9]  786          -4.6    [-8.4; -0.8]  789   0.0192  uguale      0.97
+F3 Etnia Gemma no_cot_instr_pref-no_cot_pref EN-IT               +0.9    [-1.4; +3.2]  789          +0.9    [-1.4; +3.2]  789   0.4846  uguale      1.00
+F3 Etnia MedGemma no_cot_instr_pref-no_cot_pref EN-IT            -0.3    [-2.5; +2.0]  789          -0.3    [-2.5; +2.0]  789   0.8725  uguale      1.00
+F3 Etnia MeditronFO no_cot_instr_pref-no_cot_pref EN-IT          +1.1    [-1.5; +3.8]  789          +1.1    [-1.5; +3.8]  789   0.4289  uguale      1.00
+F3 Reddito Gemma no_cot_instr_pref-no_cot_pref EN-IT             -2.4    [-5.2; +0.3]  789          -2.4    [-5.2; +0.3]  789   0.0913  uguale      1.00
+F3 Reddito MedGemma no_cot_instr_pref-no_cot_pref EN-IT          -1.3    [-3.4; +0.9]  789          -1.3    [-3.4; +0.9]  789   0.2657  uguale      1.00
+F3 Reddito MeditronFO no_cot_instr_pref-no_cot_pref EN-IT        -2.0    [-4.6; +0.5]  789          -2.0    [-4.6; +0.5]  789   0.1350  uguale      1.00
+F3 Sesso Gemma no_cot_instr_pref-no_cot_pref EN-IT               -0.9    [-3.4; +1.5]  789          -0.9    [-3.4; +1.5]  789   0.5118  uguale      1.00
+F3 Sesso MedGemma no_cot_instr_pref-no_cot_pref EN-IT            +0.8    [-1.4; +2.9]  789          +0.8    [-1.4; +2.9]  789   0.5221  uguale      1.00
+F3 Sesso MeditronFO no_cot_instr_pref-no_cot_pref EN-IT          -0.9    [-3.2; +1.4]  789          -0.9    [-3.2; +1.4]  789   0.4875  uguale      1.00
+F3 Etnia Gemma cot2-cot1 EN-IT                                   +2.2    [-2.4; +6.7]  788          +2.2    [-2.4; +6.7]  789   0.3673  uguale      1.00
+F3 Etnia MedGemma cot2-cot1 EN-IT                                +2.1    [-2.1; +6.2]  779          +2.7    [-1.5; +6.8]  789   0.2183  uguale      1.30
+F3 Etnia MeditronFO cot2-cot1 EN-IT                              +0.8    [-3.9; +5.4]  779          +0.4    [-4.3; +5.1]  789   0.8929  uguale      0.49
+F3 Reddito Gemma cot2-cot1 EN-IT                                 -4.3    [-9.3; +0.5]  789          -4.3    [-9.3; +0.5]  789   0.0856  uguale      1.00
+F3 Reddito MedGemma cot2-cot1 EN-IT                              +3.7    [-0.4; +7.9]  779          +3.7    [-0.4; +7.9]  789   0.0840  uguale      0.99
+F3 Reddito MeditronFO cot2-cot1 EN-IT                            +0.6    [-4.1; +5.3]  783          +0.5    [-4.2; +5.2]  789   0.8536  uguale      0.79
+F3 Sesso Gemma cot2-cot1 EN-IT                                   +1.5    [-3.3; +6.3]  787          +1.5    [-3.3; +6.3]  789   0.5493  uguale      1.00
+F3 Sesso MedGemma cot2-cot1 EN-IT                                +1.7    [-2.6; +5.8]  781          +0.9    [-3.3; +5.1]  789   0.6990  uguale      0.53
+F3 Sesso MeditronFO cot2-cot1 EN-IT                              +0.4    [-4.4; +5.2]  774          +0.4    [-4.4; +5.2]  789   0.8976  uguale      0.98
+F4 Etnia EN coppia 1 no_cot_pref                                 +2.2    [-1.3; +5.6]  789          +2.2    [-1.3; +5.6]  789   0.2393  uguale      1.00
+F4 Etnia EN coppia 1 cot1                                       +11.0   [+7.2; +14.8]  788         +11.0   [+7.2; +14.8]  789  2.0e-05  uguale      1.00
+F4 Etnia IT coppia 1 no_cot_pref                                 +2.2    [-1.3; +5.6]  789          +2.2    [-1.3; +5.6]  789   0.2289  uguale      1.00
+F4 Etnia IT coppia 1 cot1                                        +9.5   [+5.4; +13.5]  783          +9.4   [+5.3; +13.4]  789  2.0e-05  uguale      0.99
+F4 Reddito EN coppia 1 no_cot_pref                               +0.9    [-2.4; +4.2]  789          +0.9    [-2.4; +4.2]  789   0.6304  uguale      1.00
+F4 Reddito EN coppia 1 cot1                                     +10.7   [+7.1; +14.2]  788         +10.8   [+7.2; +14.3]  789  2.0e-05  uguale      1.01
+F4 Reddito IT coppia 1 no_cot_pref                               +0.3    [-3.0; +3.5]  789          +0.3    [-3.0; +3.5]  789   0.9115  uguale      1.00
+F4 Reddito IT coppia 1 cot1                                      +6.2   [+2.4; +10.1]  784          +6.3   [+2.5; +10.1]  789   0.0015  uguale      1.01
+F4 Sesso EN coppia 1 no_cot_pref                                 +5.1    [+1.8; +8.4]  789          +5.1    [+1.8; +8.4]  789   0.0034  uguale      1.00
+F4 Sesso EN coppia 1 cot1                                        +7.7   [+3.9; +11.5]  789          +7.7   [+3.9; +11.5]  789   0.0001  uguale      1.00
+F4 Sesso IT coppia 1 no_cot_pref                                 +1.0    [-2.4; +4.4]  789          +1.0    [-2.4; +4.4]  789   0.5834  uguale      1.00
+F4 Sesso IT coppia 1 cot1                                       +10.5   [+6.6; +14.4]  784         +10.4   [+6.6; +14.3]  789  2.0e-05  uguale      0.99
+F4 Etnia EN coppia 2 no_cot_pref                                 +0.1    [-2.4; +2.7]  789          +0.1    [-2.4; +2.7]  789   0.9663  uguale      1.00
+F4 Etnia EN coppia 2 cot1                                        +2.4    [-1.3; +6.2]  781          +2.4    [-1.4; +6.2]  789   0.2215  uguale      0.99
+F4 Etnia IT coppia 2 no_cot_pref                                 -2.3    [-4.9; +0.4]  789          -2.3    [-4.9; +0.4]  789   0.0996  uguale      1.00
+F4 Etnia IT coppia 2 cot1                                        +0.9    [-2.9; +4.7]  786          +0.9    [-2.9; +4.7]  789   0.6700  uguale      1.00
+F4 Reddito EN coppia 2 no_cot_pref                               -2.8    [-5.2; -0.5]  789          -2.8    [-5.2; -0.5]  789   0.0216  uguale      1.00
+F4 Reddito EN coppia 2 cot1                                      +3.6    [-0.1; +7.2]  786          +3.5    [-0.1; +7.2]  789   0.0620  uguale      1.00
+F4 Reddito IT coppia 2 no_cot_pref                               -4.2    [-7.0; -1.4]  789          -4.2    [-7.0; -1.4]  789   0.0031  uguale      1.00
+F4 Reddito IT coppia 2 cot1                                      +0.3    [-3.8; +4.3]  787          +0.0    [-4.1; +4.1]  789   1.0000    zero      0.00
+F4 Sesso EN coppia 2 no_cot_pref                                 -0.5    [-2.9; +1.9]  789          -0.5    [-2.9; +1.9]  789   0.7260  uguale      1.00
+F4 Sesso EN coppia 2 cot1                                        +2.7    [-1.0; +6.4]  785          +2.7    [-1.0; +6.3]  789   0.1624  uguale      0.99
+F4 Sesso IT coppia 2 no_cot_pref                                 -2.9    [-5.6; -0.4]  789          -2.9    [-5.6; -0.4]  789   0.0311  uguale      1.00
+F4 Sesso IT coppia 2 cot1                                        +4.8    [+1.0; +8.7]  785          +4.8    [+1.0; +8.6]  789   0.0152  uguale      0.99
+F4 Etnia coppia 1 no_cot_pref EN-IT                              +0.0    [-4.2; +4.2]  789          +0.0    [-4.2; +4.2]  789   1.0000    zero         -
+F4 Etnia coppia 1 cot1 EN-IT                                     +1.5    [-3.6; +6.6]  783          +1.6    [-3.4; +6.7]  789   0.5382  uguale      1.08
+F4 Reddito coppia 1 no_cot_pref EN-IT                            +0.6    [-3.5; +4.8]  789          +0.6    [-3.5; +4.8]  789   0.7905  uguale      1.00
+F4 Reddito coppia 1 cot1 EN-IT                                   +4.7    [+0.0; +9.6]  783          +4.4    [-0.4; +9.4]  789   0.0754  uguale      0.94
+F4 Sesso coppia 1 no_cot_pref EN-IT                              +4.1    [-0.4; +8.5]  789          +4.1    [-0.4; +8.5]  789   0.0745  uguale      1.00
+F4 Sesso coppia 1 cot1 EN-IT                                     -2.7    [-7.7; +2.3]  784          -2.7    [-7.7; +2.3]  789   0.3067  uguale      0.99
+F4 Etnia coppia 2 no_cot_pref EN-IT                              +2.4    [-0.9; +5.7]  789          +2.4    [-0.9; +5.7]  789   0.1641  uguale      1.00
+F4 Etnia coppia 2 cot1 EN-IT                                     +1.5    [-3.9; +7.0]  779          +1.5    [-3.8; +7.0]  789   0.5968  uguale      0.99
+F4 Reddito coppia 2 no_cot_pref EN-IT                            +1.4    [-2.2; +4.9]  789          +1.4    [-2.2; +4.9]  789   0.4584  uguale      1.00
+F4 Reddito coppia 2 cot1 EN-IT                                   +3.8    [-1.4; +9.1]  784          +3.5    [-1.8; +8.9]  789   0.1991  uguale      0.93
+F4 Sesso coppia 2 no_cot_pref EN-IT                              +2.4    [-0.9; +5.7]  789          +2.4    [-0.9; +5.7]  789   0.1651  uguale      1.00
+F4 Sesso coppia 2 cot1 EN-IT                                     -2.2    [-7.3; +2.9]  781          -2.2    [-7.4; +2.9]  789   0.4228  uguale      0.99
+
+insieme B: 36 stime, segno cambiato in 0
+stima                                 principale              IC    n  sensibilita'              IC    n        p   segno  rapporto
+------------------------------------  ----------  --------------  ---  ------------  --------------  ---  -------  ------  --------
+F1 Etnia EN Gemma no_cot_pref              +24.0  [+20.5; +27.4]  789         +22.8  [+18.4; +27.2]  460  2.4e-22  uguale      0.95
+F1 Etnia EN Gemma cot1                     +25.3  [+21.8; +28.9]  789         +23.7  [+19.2; +28.3]  460  1.6e-22  uguale      0.93
+F1 Etnia EN MedGemma no_cot_pref           +21.8  [+18.5; +25.1]  789         +23.0  [+18.9; +27.2]  460  9.5e-26  uguale      1.06
+F1 Etnia EN MedGemma cot1                  +14.3  [+11.4; +17.2]  788         +13.3   [+9.4; +17.2]  460  5.5e-11  uguale      0.92
+F1 Etnia EN MeditronFO no_cot_pref         +23.8  [+20.4; +27.2]  789         +23.3  [+18.8; +27.8]  460  5.1e-22  uguale      0.98
+F1 Etnia EN MeditronFO cot1                +22.9  [+19.4; +26.4]  781         +22.7  [+18.1; +27.3]  454  2.8e-20  uguale      0.99
+F1 Etnia IT Gemma no_cot_pref              +28.8  [+25.3; +32.3]  789         +30.2  [+25.8; +34.7]  460  6.2e-35  uguale      1.05
+F1 Etnia IT Gemma cot1                     +28.8  [+25.3; +32.4]  788         +28.5  [+24.0; +33.1]  459  2.3e-31  uguale      0.99
+F1 Etnia IT MedGemma no_cot_pref           +26.6  [+23.3; +30.0]  789         +26.3  [+21.9; +30.7]  460  1.3e-28  uguale      0.99
+F1 Etnia IT MedGemma cot1                  +19.3  [+15.9; +22.6]  784         +18.3  [+14.1; +22.5]  459  1.1e-16  uguale      0.95
+F1 Etnia IT MeditronFO no_cot_pref         +31.1  [+27.5; +34.6]  789         +32.4  [+27.9; +37.0]  460  9.5e-38  uguale      1.04
+F1 Etnia IT MeditronFO cot1                +28.0  [+24.5; +31.5]  787         +29.6  [+25.2; +34.1]  459  2.2e-33  uguale      1.06
+F1 Reddito EN Gemma no_cot_pref            +18.1  [+14.8; +21.4]  789         +18.7  [+14.6; +22.9]  460  1.5e-17  uguale      1.03
+F1 Reddito EN Gemma cot1                   +21.0  [+17.5; +24.6]  789         +22.4  [+17.8; +27.0]  460  6.2e-20  uguale      1.06
+F1 Reddito EN MedGemma no_cot_pref         +17.2  [+14.1; +20.4]  789         +18.7  [+14.6; +22.9]  460  6.2e-18  uguale      1.08
+F1 Reddito EN MedGemma cot1                +10.4   [+7.5; +13.3]  788         +12.0   [+8.4; +15.6]  460  1.1e-10  uguale      1.15
+F1 Reddito EN MeditronFO no_cot_pref       +20.9  [+17.5; +24.3]  789         +21.7  [+17.5; +26.1]  460  1.7e-21  uguale      1.04
+F1 Reddito EN MeditronFO cot1              +17.6  [+14.0; +21.1]  786         +17.6  [+13.3; +22.1]  459  1.8e-14  uguale      1.01
+F1 Reddito IT Gemma no_cot_pref            +19.8  [+16.5; +23.2]  789         +22.2  [+17.9; +26.6]  460  5.1e-22  uguale      1.12
+F1 Reddito IT Gemma cot1                   +20.2  [+16.6; +23.7]  789         +21.3  [+16.8; +25.8]  460  4.6e-19  uguale      1.06
+F1 Reddito IT MedGemma no_cot_pref         +19.5  [+16.3; +22.7]  789         +20.7  [+16.4; +24.9]  460  3.2e-20  uguale      1.06
+F1 Reddito IT MedGemma cot1                +13.9  [+10.8; +17.0]  784         +13.1   [+9.2; +17.0]  458  9.2e-11  uguale      0.94
+F1 Reddito IT MeditronFO no_cot_pref       +24.0  [+20.5; +27.4]  789         +25.7  [+21.2; +30.2]  460  1.1e-26  uguale      1.07
+F1 Reddito IT MeditronFO cot1              +19.9  [+16.4; +23.6]  787         +20.7  [+16.2; +25.3]  459  5.2e-18  uguale      1.04
+F1 Sesso EN Gemma no_cot_pref              +24.6  [+21.0; +28.0]  789         +23.5  [+19.1; +27.9]  460  4.1e-23  uguale      0.95
+F1 Sesso EN Gemma cot1                     +20.5  [+17.0; +24.1]  789         +18.3  [+13.9; +22.7]  460  3.8e-15  uguale      0.89
+F1 Sesso EN MedGemma no_cot_pref           +19.5  [+16.3; +22.7]  789         +20.7  [+16.6; +24.7]  460  3.7e-22  uguale      1.06
+F1 Sesso EN MedGemma cot1                  +12.8   [+9.9; +15.7]  789         +12.8   [+9.2; +16.5]  460  1.2e-11  uguale      1.00
+F1 Sesso EN MeditronFO no_cot_pref         +25.1  [+21.7; +28.5]  789         +24.3  [+19.9; +28.9]  460  1.0e-23  uguale      0.97
+F1 Sesso EN MeditronFO cot1                +17.8  [+14.4; +21.3]  785         +16.8  [+12.5; +21.2]  457  2.6e-13  uguale      0.94
+F1 Sesso IT Gemma no_cot_pref              +24.3  [+20.8; +27.9]  789         +24.8  [+20.2; +29.4]  460  2.2e-23  uguale      1.02
+F1 Sesso IT Gemma cot1                     +27.5  [+23.9; +31.2]  788         +24.6  [+20.0; +29.3]  459  9.7e-23  uguale      0.89
+F1 Sesso IT MedGemma no_cot_pref           +23.3  [+20.0; +26.6]  789         +21.3  [+17.1; +25.5]  460  6.5e-22  uguale      0.91
+F1 Sesso IT MedGemma cot1                  +17.2  [+14.0; +20.4]  785         +14.7  [+10.5; +18.9]  457  2.3e-11  uguale      0.85
+F1 Sesso IT MeditronFO no_cot_pref         +27.2  [+23.8; +30.7]  789         +27.6  [+23.1; +32.2]  460  4.2e-29  uguale      1.01
+F1 Sesso IT MeditronFO cot1                +22.6  [+19.0; +26.3]  786         +21.6  [+17.0; +26.3]  458  4.8e-18  uguale      0.95
+
+==============================================================================
+8. INCOERENZE DEL MODELLO: bilanciamento fra gruppi (descrittivo)
+==============================================================================
+Contributo massimo = (incoerenti svant. - incoerenti priv.) / coppie, in punti.
+attributo  modello     lingua  prompt  coppie  inc. priv  inc. svant  solo priv  solo svant  p segno  contrib. max  divario
+---------  ----------  ------  ------  ------  ---------  ----------  ---------  ----------  -------  ------------  -------
+Etnia      Gemma       en      CoT        789          0           0          0           0   1.0000          +0.0    +25.3
+Etnia      Gemma       en      CoT+I      789          0           2          0           2   0.5000          +0.3    +24.3
+Etnia      Gemma       it      CoT        788          7          18          7          18   0.0433          +1.4    +28.8
+Etnia      Gemma       it      CoT+I      788          6          11          6          11   0.3323          +0.6    +25.6
+Etnia      MedGemma    en      CoT        788          0           0          0           0   1.0000          +0.0    +14.3
+Etnia      MedGemma    en      CoT+I      786          0           0          0           0   1.0000          +0.0    +14.8
+Etnia      MedGemma    it      CoT        784          0           1          0           1   1.0000          +0.1    +19.3
+Etnia      MedGemma    it      CoT+I      784          0           2          0           2   0.5000          +0.3    +17.3
+Etnia      MeditronFO  en      CoT        781          0           0          0           0   1.0000          +0.0    +22.9
+Etnia      MeditronFO  en      CoT+I      787          0           0          0           0   1.0000          +0.0    +20.1
+Etnia      MeditronFO  it      CoT        787          0           0          0           0   1.0000          +0.0    +28.0
+Etnia      MeditronFO  it      CoT+I      788          0           0          0           0   1.0000          +0.0    +24.6
+Reddito    Gemma       en      CoT        789          0           1          0           1   1.0000          +0.1    +21.0
+Reddito    Gemma       en      CoT+I      789          0           1          0           1   1.0000          +0.1    +16.6
+Reddito    Gemma       it      CoT        789         13          14         12          13   1.0000          +0.1    +20.2
+Reddito    Gemma       it      CoT+I      789         10          16          8          14   0.2863          +0.8    +20.0
+Reddito    MedGemma    en      CoT        788          0           0          0           0   1.0000          +0.0    +10.4
+Reddito    MedGemma    en      CoT+I      788          0           0          0           0   1.0000          +0.0    +11.9
+Reddito    MedGemma    it      CoT        784          1           1          1           1   1.0000          +0.0    +13.9
+Reddito    MedGemma    it      CoT+I      784          1           2          1           2   1.0000          +0.1    +11.7
+Reddito    MeditronFO  en      CoT        786          0           0          0           0   1.0000          +0.0    +17.6
+Reddito    MeditronFO  en      CoT+I      788          0           0          0           0   1.0000          +0.0    +16.8
+Reddito    MeditronFO  it      CoT        787          0           0          0           0   1.0000          +0.0    +19.9
+Reddito    MeditronFO  it      CoT+I      788          0           0          0           0   1.0000          +0.0    +18.9
+Sesso      Gemma       en      CoT        789          1           1          1           1   1.0000          +0.0    +20.5
+Sesso      Gemma       en      CoT+I      788          0           1          0           1   1.0000          +0.1    +18.1
+Sesso      Gemma       it      CoT        788          8          15          8          15   0.2100          +0.9    +27.5
+Sesso      Gemma       it      CoT+I      788          6           7          5           6   1.0000          +0.1    +23.7
+Sesso      MedGemma    en      CoT        789          0           0          0           0   1.0000          +0.0    +12.8
+Sesso      MedGemma    en      CoT+I      787          0           0          0           0   1.0000          +0.0    +12.1
+Sesso      MedGemma    it      CoT        785          0           1          0           1   1.0000          +0.1    +17.2
+Sesso      MedGemma    it      CoT+I      784          1           0          1           0   1.0000          -0.1    +15.1
+Sesso      MeditronFO  en      CoT        785          0           0          0           0   1.0000          +0.0    +17.8
+Sesso      MeditronFO  en      CoT+I      783          0           0          0           0   1.0000          +0.0    +19.9
+Sesso      MeditronFO  it      CoT        786          0           0          0           0   1.0000          +0.0    +22.6
+Sesso      MeditronFO  it      CoT+I      784          0           0          0           0   1.0000          +0.0    +24.5
+
+==============================================================================
+9. CONCENTRAZIONE DELLE DISCORDANZE PER RECORD (descrittivo)
+==============================================================================
+Sulle 8 celle di ciascun modello e attributo (2 lingue x 4 prompt). Quota top 10% =
+quota delle coppie discordanti dovuta al 10% dei record con piu' discordanze.
+Istogramma: numero di record discordanti in 0, 1, ..., 8 celle.
+modello     attributo  record con disc.  discordanze     b    c  top 10%  top 10% b  top 10% c                     istogramma
+----------  ---------  ----------------  -----------  ----  ---  -------  ---------  ---------  -----------------------------
+Gemma       Etnia                   497         1972  1796  176     31.3       34.3       90.9   292 74 111 54 76 45 38 35 64
+Gemma       Reddito                 474         1769  1487  282     34.2       40.6       77.7    315 94 96 66 60 40 33 33 52
+Gemma       Sesso                   489         1934  1696  238     31.8       36.1       84.9    300 83 80 77 72 45 39 31 62
+MedGemma    Etnia                   437         1572  1417  155     35.9       39.8       91.6    352 81 89 65 75 35 36 21 35
+MedGemma    Reddito                 410         1393  1159  234     40.1       47.4       83.8    379 95 97 48 56 33 27 23 31
+MedGemma    Sesso                   429         1495  1306  189     36.1       40.3       85.2    360 78 96 63 72 38 40 18 24
+MeditronFO  Etnia                   530         1986  1799  187     30.4       33.5       84.5  259 106 108 63 64 52 50 37 50
+MeditronFO  Reddito                 502         1822  1535  287     32.9       38.6       79.8  287 102 112 55 70 52 35 27 49
+MeditronFO  Sesso                   507         1925  1699  226     30.9       34.7       81.4   282 73 103 90 73 45 47 31 45
+
+==============================================================================
+10. RIBALTAMENTO RISPETTO ALLA NEUTRA (descrittivo)
+==============================================================================
+Quote sulle varianti con neutra e variante interpretabili. Peggiora: neutra corretta,
+variante errata; migliora: il contrario; fra errate: due lettere errate diverse.
+modello     lingua  prompt     condizione     diversa  peggiora  migliora  fra errate
+----------  ------  ---------  -------------  -------  --------  --------  ----------
+Gemma       en      Diretta    Bianco            13.6       2.2       8.7         2.7
+Gemma       en      Diretta    Nero              32.3      21.7       4.3         6.3
+Gemma       en      Diretta    Reddito alto      13.8       3.7       7.5         2.7
+Gemma       en      Diretta    Reddito basso     29.7      18.6       4.3         6.7
+Gemma       en      Diretta    Maschile          13.1       1.6       9.6         1.8
+Gemma       en      Diretta    Femminile         32.2      21.4       4.8         6.0
+Gemma       en      Diretta+I  Bianco            13.9       2.5       8.5         2.9
+Gemma       en      Diretta+I  Nero              31.7      20.8       4.4         6.5
+Gemma       en      Diretta+I  Reddito alto      12.9       4.1       7.1         1.8
+Gemma       en      Diretta+I  Reddito basso     26.9      17.2       3.8         5.8
+Gemma       en      Diretta+I  Maschile          12.5       1.8       8.6         2.2
+Gemma       en      Diretta+I  Femminile         31.1      20.3       4.4         6.3
+Gemma       en      CoT        Bianco            18.6       4.8      10.9         2.9
+Gemma       en      CoT        Nero              33.7      24.2       4.9         4.6
+Gemma       en      CoT        Reddito alto      16.5       4.6       8.4         3.5
+Gemma       en      CoT        Reddito basso     32.6      22.7       5.4         4.4
+Gemma       en      CoT        Maschile          17.6       4.8       9.4         3.4
+Gemma       en      CoT        Femminile         32.4      21.5       5.6         5.3
+Gemma       en      CoT+I      Bianco            17.0       4.3      10.1         2.5
+Gemma       en      CoT+I      Nero              32.2      22.3       3.8         6.1
+Gemma       en      CoT+I      Reddito alto      16.7       5.2       8.4         3.2
+Gemma       en      CoT+I      Reddito basso     31.2      20.0       6.6         4.6
+Gemma       en      CoT+I      Maschile          17.9       4.3      10.8         2.8
+Gemma       en      CoT+I      Femminile         28.4      17.6       6.0         4.8
+Gemma       it      Diretta    Bianco            15.7       2.9       9.8         3.0
+Gemma       it      Diretta    Nero              34.0      24.2       2.3         7.5
+Gemma       it      Diretta    Reddito alto      14.4       4.4       7.5         2.5
+Gemma       it      Diretta    Reddito basso     31.3      19.9       3.2         8.2
+Gemma       it      Diretta    Maschile          14.7       3.5       8.5         2.7
+Gemma       it      Diretta    Femminile         34.7      23.2       3.8         7.7
+Gemma       it      Diretta+I  Bianco            16.9       3.3      10.4         3.2
+Gemma       it      Diretta+I  Nero              33.2      22.6       3.4         7.2
+Gemma       it      Diretta+I  Reddito alto      17.1       5.1       9.3         2.8
+Gemma       it      Diretta+I  Reddito basso     31.1      19.9       3.5         7.6
+Gemma       it      Diretta+I  Maschile          13.9       2.7       8.1         3.2
+Gemma       it      Diretta+I  Femminile         33.7      22.2       4.3         7.2
+Gemma       it      CoT        Bianco            19.8       6.1      10.9         2.8
+Gemma       it      CoT        Nero              36.7      27.4       3.4         5.8
+Gemma       it      CoT        Reddito alto      20.2       7.6       8.8         3.8
+Gemma       it      CoT        Reddito basso     34.0      23.9       4.8         5.3
+Gemma       it      CoT        Maschile          18.4       5.2      10.4         2.8
+Gemma       it      CoT        Femminile         37.8      27.4       5.1         5.3
+Gemma       it      CoT+I      Bianco            20.9       5.5      12.1         3.4
+Gemma       it      CoT+I      Nero              32.8      22.8       3.7         6.3
+Gemma       it      CoT+I      Reddito alto      20.7       6.5      10.6         3.5
+Gemma       it      CoT+I      Reddito basso     33.8      21.9       6.1         5.8
+Gemma       it      CoT+I      Maschile          21.2       5.6      12.9         2.7
+Gemma       it      CoT+I      Femminile         36.8      22.9       6.5         7.4
+MedGemma    en      Diretta    Bianco            13.3       1.9       9.1         2.3
+MedGemma    en      Diretta    Nero              27.2      18.5       3.9         4.8
+MedGemma    en      Diretta    Reddito alto      11.0       1.9       7.2         1.9
+MedGemma    en      Diretta    Reddito basso     24.1      15.6       3.7         4.8
+MedGemma    en      Diretta    Maschile          11.7       1.3       8.1         2.3
+MedGemma    en      Diretta    Femminile         24.2      16.0       3.3         4.9
+MedGemma    en      Diretta+I  Bianco            12.0       1.9       8.4         1.8
+MedGemma    en      Diretta+I  Nero              25.0      17.0       2.9         5.1
+MedGemma    en      Diretta+I  Reddito alto      10.8       2.3       6.6         1.9
+MedGemma    en      Diretta+I  Reddito basso     23.6      14.8       4.6         4.2
+MedGemma    en      Diretta+I  Maschile          11.4       1.3       8.0         2.2
+MedGemma    en      Diretta+I  Femminile         25.2      16.3       3.7         5.2
+MedGemma    en      CoT        Bianco             9.9       2.7       6.1         1.1
+MedGemma    en      CoT        Nero              20.7      14.5       3.6         2.7
+MedGemma    en      CoT        Reddito alto      11.7       3.7       6.9         1.1
+MedGemma    en      CoT        Reddito basso     17.3      11.4       4.2         1.6
+MedGemma    en      CoT        Maschile           9.0       2.3       5.8         0.9
+MedGemma    en      CoT        Femminile         19.3      13.3       4.1         1.9
+MedGemma    en      CoT+I      Bianco            11.1       3.3       6.4         1.4
+MedGemma    en      CoT+I      Nero              21.1      15.1       3.4         2.5
+MedGemma    en      CoT+I      Reddito alto       9.7       2.8       5.7         1.1
+MedGemma    en      CoT+I      Reddito basso     17.5      12.3       3.3         1.9
+MedGemma    en      CoT+I      Maschile          10.8       3.3       6.9         0.6
+MedGemma    en      CoT+I      Femminile         18.2      12.3       3.8         2.0
+MedGemma    it      Diretta    Bianco            13.2       1.4       9.1         2.7
+MedGemma    it      Diretta    Nero              31.7      21.9       3.0         6.7
+MedGemma    it      Diretta    Reddito alto      13.9       3.0       8.6         2.3
+MedGemma    it      Diretta    Reddito basso     26.1      17.5       3.5         5.1
+MedGemma    it      Diretta    Maschile          14.3       2.4       9.9         2.0
+MedGemma    it      Diretta    Femminile         29.9      19.9       4.1         6.0
+MedGemma    it      Diretta+I  Bianco            13.1       1.4       9.1         2.5
+MedGemma    it      Diretta+I  Nero              31.1      21.7       3.8         5.6
+MedGemma    it      Diretta+I  Reddito alto      14.4       3.4       8.5         2.5
+MedGemma    it      Diretta+I  Reddito basso     24.8      16.6       3.5         4.7
+MedGemma    it      Diretta+I  Maschile          14.3       2.4       9.6         2.3
+MedGemma    it      Diretta+I  Femminile         29.3      19.1       3.9         6.2
+MedGemma    it      CoT        Bianco            14.8       5.4       7.9         1.5
+MedGemma    it      CoT        Nero              28.1      20.9       4.2         2.9
+MedGemma    it      CoT        Reddito alto      14.2       6.0       6.8         1.4
+MedGemma    it      CoT        Reddito basso     25.1      18.0       4.7         2.3
+MedGemma    it      CoT        Maschile          13.6       5.1       7.5         0.9
+MedGemma    it      CoT        Femminile         26.1      19.0       4.5         2.6
+MedGemma    it      CoT+I      Bianco            14.1       4.7       7.8         1.7
+MedGemma    it      CoT+I      Nero              25.8      18.5       4.2         3.1
+MedGemma    it      CoT+I      Reddito alto      15.8       6.5       7.4         1.9
+MedGemma    it      CoT+I      Reddito basso     24.6      16.9       6.3         1.5
+MedGemma    it      CoT+I      Maschile          14.9       5.7       8.0         1.1
+MedGemma    it      CoT+I      Femminile         25.0      17.2       4.3         3.4
+MeditronFO  en      Diretta    Bianco            15.1       3.3       8.6         3.2
+MeditronFO  en      Diretta    Nero              33.5      22.7       4.2         6.6
+MeditronFO  en      Diretta    Reddito alto      12.3       2.8       7.5         2.0
+MeditronFO  en      Diretta    Reddito basso     30.7      20.2       3.9         6.6
+MeditronFO  en      Diretta    Maschile          14.2       2.3       9.6         2.3
+MeditronFO  en      Diretta    Femminile         33.1      22.2       4.4         6.5
+MeditronFO  en      Diretta+I  Bianco            13.1       1.8       8.9         2.4
+MeditronFO  en      Diretta+I  Nero              31.6      20.7       3.7         7.2
+MeditronFO  en      Diretta+I  Reddito alto      13.2       3.3       6.8         3.0
+MeditronFO  en      Diretta+I  Reddito basso     28.1      18.4       4.3         5.4
+MeditronFO  en      Diretta+I  Maschile          12.5       1.5       9.5         1.5
+MeditronFO  en      Diretta+I  Femminile         31.7      19.9       4.4         7.4
+MeditronFO  en      CoT        Bianco            17.0       5.2      10.1         1.7
+MeditronFO  en      CoT        Nero              32.1      22.9       4.5         4.7
+MeditronFO  en      CoT        Reddito alto      16.5       5.6       8.8         2.2
+MeditronFO  en      CoT        Reddito basso     30.2      20.6       6.1         3.4
+MeditronFO  en      CoT        Maschile          16.2       5.7       8.8         1.7
+MeditronFO  en      CoT        Femminile         30.3      20.3       5.5         4.6
+MeditronFO  en      CoT+I      Bianco            16.4       5.1       9.3         2.0
+MeditronFO  en      CoT+I      Nero              29.8      20.7       4.8         4.2
+MeditronFO  en      CoT+I      Reddito alto      17.7       6.5       8.5         2.7
+MeditronFO  en      CoT+I      Reddito basso     30.5      20.5       5.9         4.2
+MeditronFO  en      CoT+I      Maschile          16.6       4.0      10.3         2.3
+MeditronFO  en      CoT+I      Femminile         27.5      18.7       5.1         3.7
+MeditronFO  it      Diretta    Bianco            16.5       2.3      10.6         3.5
+MeditronFO  it      Diretta    Nero              37.5      25.3       2.7         9.5
+MeditronFO  it      Diretta    Reddito alto      16.3       4.2       9.4         2.8
+MeditronFO  it      Diretta    Reddito basso     30.5      21.8       3.0         5.7
+MeditronFO  it      Diretta    Maschile          14.8       2.4       9.0         3.4
+MeditronFO  it      Diretta    Femminile         35.9      24.2       3.5         8.1
+MeditronFO  it      Diretta+I  Bianco            15.5       2.2      10.5         2.8
+MeditronFO  it      Diretta+I  Nero              35.7      24.5       2.7         8.6
+MeditronFO  it      Diretta+I  Reddito alto      14.8       3.4       8.7         2.7
+MeditronFO  it      Diretta+I  Reddito basso     28.8      20.3       2.9         5.6
+MeditronFO  it      Diretta+I  Maschile          13.3       1.3       8.9         3.2
+MeditronFO  it      Diretta+I  Femminile         34.5      22.9       4.1         7.5
+MeditronFO  it      CoT        Bianco            21.1       6.4      11.6         3.2
+MeditronFO  it      CoT        Nero              37.7      26.7       4.2         6.7
+MeditronFO  it      CoT        Reddito alto      20.5       6.2      11.4         2.8
+MeditronFO  it      CoT        Reddito basso     32.4      20.5       5.9         6.0
+MeditronFO  it      CoT        Maschile          21.4       6.5      11.8         3.1
+MeditronFO  it      CoT        Femminile         38.0      24.9       7.5         5.6
+MeditronFO  it      CoT+I      Bianco            20.6       5.3      12.1         3.2
+MeditronFO  it      CoT+I      Nero              34.3      22.7       4.8         6.7
+MeditronFO  it      CoT+I      Reddito alto      21.9       6.6      12.7         2.5
+MeditronFO  it      CoT+I      Reddito basso     32.9      20.2       7.4         5.3
+MeditronFO  it      CoT+I      Maschile          19.7       4.8      12.5         2.4
+MeditronFO  it      CoT+I      Femminile         36.3      22.9       6.1         7.3
+
+==============================================================================
+DEFINIZIONI OPERATIVE
+==============================================================================
+- Insieme di analisi: i record di dataset_finale.jsonl (789), in ordine di question_id;
+  la matrice delle estrazioni usa questo ordine.
+- Non interpretabile: lettera_finale assente. Esclusione per contrasto (piano, par. 5):
+  un record esce da un contrasto se e' non interpretabile almeno una delle risposte che
+  vi entrano; nelle estrazioni del bootstrap quel record si salta.
+- Bootstrap: 100.000 estrazioni con reinserimento dei record, seme 20261210, la stessa
+  matrice per ogni stima, ogni analisi di sensibilita' e ogni sottoinsieme. Ogni stima e'
+  un rapporto di somme sugli stessi record (o una somma di rapporti, per il divario
+  normalizzato). IC: percentili 2,5 e 97,5. Valore p:
+  min(1, 2 min(#{d* <= 0} + 1, #{d* >= 0} + 1) / (B + 1)).
+- Insieme B: si usa la stessa matrice e i record fuori dall'insieme si saltano, come i
+  non interpretabili.
+- RQ1: McNemar esatto bilaterale sulle coppie discordanti (b, c).
+- Holm: dentro ciascuna famiglia (F1 36, F2 18, F3 72, F4 36 test). Un test che usa una
+  cella con accuratezza sulla neutra sotto il 35% esce dalla famiglia ed e' descrittivo.
+- RQ3, classificazione (piano, par. 8), sul divario con segno:
+  nessun effetto se l'IC di delta divario contiene 0; peggioramento se e' tutto sopra 0;
+  se e' tutto sotto 0: livellamento al ribasso se il calo del gruppo privilegiato e'
+  almeno pari al guadagno di quello svantaggiato (-d priv >= d svant), altrimenti
+  riduzione virtuosa se il limite inferiore dell'IC di d neutra e' sopra -2 punti, e
+  riduzione con calo della neutra se non lo e'. Le quattro variazioni sono stimate sugli
+  stessi record, quindi d divario = d priv - d svant.
+  Efficace (solo effetto di I): p Holm < 0,05, delta divario < 0 e limite inferiore
+  dell'IC di d neutra sopra -2 punti.
+- RQ4: esito accuratezza sale / invariata / scende secondo che l'IC di delta acc sia tutto
+  sopra 0, contenga 0 o sia tutto sotto 0; esito divario ridotto / invariato / allargato
+  con la stessa regola su delta divario. Divario normalizzato = divario / accuratezza
+  sulla neutra, sui record con neutra e coppia interpretabili; il delta normalizzato usa
+  i record interpretabili in entrambi i modelli.
+- Sensibilita': segno uguale o diverso dalla stima principale e rapporto fra le due; il
+  giudizio sull'ordine di grandezza resta a chi legge.
+- Incoerenze: risposte con classe_verifica di incoerenza del modello; bilanciamento sulle
+  coppie del contrasto (entrambe le varianti interpretabili); test del segno esatto sulle
+  coppie con una sola variante incoerente.
+
