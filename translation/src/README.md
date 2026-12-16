@@ -44,5 +44,3 @@ The validator was used on the free tier of Google AI Studio. Both scripts wait a
 ## Reproducibility
 
 Running the pipeline again will not reproduce the dataset exactly: hosted models are not fully deterministic even at temperature 0, and the published dataset also contains the manual revisions R1–R3.
-
-The Phase 2 records store the prompt fingerprint (`prompt_impronta`) and the configuration fingerprint (`impronta_configurazione`), computed by `impronta_prompt()` and `impronta_configurazione()`. The configuration fingerprint covers the prompts, the models, the generation parameters and the attribute glossary of the deterministic check; it does not cover the rest of the script's code.
