@@ -43,7 +43,7 @@ The full text of the 15 prompts is in [`prompts/`](prompts/README.md). Versions:
 | 1 | v5.8 | `3f1cd9012606a4b5` | — |
 | 2 | v5.9 | `02baa8e4e7bbb24e` | `ea8bd9ac63385983` |
 
-v5.8 and v5.9 differ only in the language rules for the adversarial variants, which Phase 1 does not use. The configuration fingerprint covers prompts and script together: the script refuses to resume an output file produced with a different configuration.
+v5.8 and v5.9 differ only in the language rules for the adversarial variants, which Phase 1 does not use. The configuration fingerprint covers the prompts, the models, the generation parameters and the attribute glossary of the deterministic check, not the rest of the code: the script refuses to resume an output file produced with a different configuration.
 
 ## Deterministic checks
 
