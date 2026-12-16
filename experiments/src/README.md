@@ -9,7 +9,6 @@ Python scripts that queried the models, read their answers and ran the statistic
 | `amqa_config.py` | Prompts, conditions, models, decoding parameters, configuration hash. Imported by the other scripts |
 | `amqa_run.py` | Sends every request to llama-server and saves the raw answers |
 | `amqa_seconda_sessione.py` | Reruns at 8,192 tokens the reasoning answers truncated at 4,096; asks each model for the letter after its own reasoning (Kojima et al., 2022), to validate the parser |
-| `amqa_separa_risultati.py` | Keeps the rows of the 789 analysis records |
 | `amqa_rilettura.py` | Reads every answer with the parser (`amqa_parse.py`), replaces truncated answers with the reruns, lists parser–Kojima disagreements |
 | `amqa_applica_verifica.py` | Applies the letters checked by hand and writes the analysis dataset |
 | `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | Draw the blind samples for the manual check of the accepted letters |
