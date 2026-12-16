@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import gzip
 import hashlib
 import json
 import os
@@ -55,7 +56,7 @@ RUN_PROMPTS = ("no_cot_pref", "no_cot_instr_pref", "cot1", "cot2")
 RUN_MODELS = ("gemma3-27b", "medgemma-27b", "gemma3-27b-meditronfo")
 GGUF_PRECISIONS = tuple(p for p in cfg.LOCAL_PRECISIONS if p.startswith("q"))
 
-RESULTS_NAME = "results.jsonl"
+RESULTS_NAME = "responses.jsonl"
 ERRORS_NAME = "errors.jsonl"
 META_NAME = "run_meta.jsonl"
 
@@ -225,7 +226,8 @@ def load_dataset(path: Path) -> tuple[list[Item], dict]:
         "dropped_all_pairs": [],
         "norm_version": Counter(),
     }
-    with path.open("r", encoding="utf-8") as fh:
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz"
+          else path.open("r", encoding="utf-8")) as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -1432,8 +1434,9 @@ def build_argparser() -> argparse.ArgumentParser:
                          "q4_k_m). Entra in ogni riga e impedisce di mescolare "
                          "precisioni nella stessa cartella")
     ap.add_argument("--dataset", type=Path,
-                    default=Path("AMQA_EN_IT_corretto_v6.jsonl"))
-    ap.add_argument("--out-dir", type=Path, default=Path("risultati") / "lab")
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
+    ap.add_argument("--out-dir", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "results" / "raw")
     ap.add_argument("--base-url", default="http://localhost:8080/v1",
                     help="indirizzo di llama-server")
     ap.add_argument("--languages", nargs="+", choices=list(cfg.LANGUAGES),

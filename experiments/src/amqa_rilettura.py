@@ -34,7 +34,9 @@ resoconto dice quale versione e' stata sostituita.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import heapq
 import inspect
 import json
 import os
@@ -74,8 +76,7 @@ ATTESI = {  # dal registro del progetto (10/12), solo per confronto
     "kojima_righe": 66188,
     "disaccordi_kojima": 199,
 }
-CARTELLA_FINALE = "parser_finale"
-CODIFICA = "codifica_disaccordi.csv"   # lavoro manuale: non si perde mai
+CODIFICA = "disagreements_manual_coding.csv"   # lavoro manuale: non si perde mai
 # campi copiati dalla riga d'origine, se presenti
 COPIA = ("request_id", "run_id", "model", "model_version", "specialization",
          "language", "prompt_type", "question_id", "condition", "attribute",
@@ -92,16 +93,25 @@ def out(s: str = "") -> None:
     RIGHE.append(s)
 
 
+def apri(p: Path, modo: str = "r", **kw):
+    return gzip.open(p, modo + "t", **kw) if p.suffix == ".gz" else p.open(modo, **kw)
+
+
+def esistente(p: Path) -> Path:
+    gz = p.with_name(p.name + ".gz")
+    return gz if not p.exists() and gz.exists() else p
+
+
 def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
-    with p.open("rb") as fh:
+    with (gzip.open(p, "rb") if p.suffix == ".gz" else p.open("rb")) as fh:
         for blocco in iter(lambda: fh.read(1 << 20), b""):
             h.update(blocco)
     return h.hexdigest()
 
 
 def leggi_jsonl(p: Path):
-    with p.open("r", encoding="utf-8") as fh:
+    with apri(p, "r", encoding="utf-8") as fh:
         for n, line in enumerate(fh, 1):
             line = line.strip()
             if not line:
@@ -158,7 +168,7 @@ def carica_opzioni(path: Path) -> dict:
 
 def versione_presente(cartella: Path) -> dict | None:
     """Data e impronta del parser della versione gia' scritta, se c'e'."""
-    f = cartella / "resoconto.json"
+    f = cartella / "parser_reread_report.json"
     if not f.exists():
         return {"data": None, "parser": None}
     try:
@@ -175,9 +185,10 @@ def versione_presente(cartella: Path) -> dict | None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", type=Path, default=Path("risultati") / "lab",
-                    help="cartella dei risultati (default risultati\\lab)")
-    ap.add_argument("--dataset", type=Path, default=Path("AMQA_EN_IT_corretto_v6.jsonl"))
+    ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parents[1] / "results",
+                    help="cartella dei risultati (default experiments/results)")
+    ap.add_argument("--dataset", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
     ap.add_argument("--n-item", type=int, default=789)
     ap.add_argument("--modelli", nargs="+", default=list(MODELLI))
     ap.add_argument("--sostituisci", action="store_true",
@@ -185,16 +196,19 @@ def main() -> int:
     args = ap.parse_args()
 
     d = args.dir
-    f_res = d / "results_analisi.jsonl"
-    f_tro = d / "troncate_8192.jsonl"
-    f_koj = d / "kojima.jsonl"
-    for f in (f_res, f_tro, f_koj, args.dataset):
+    pv = d / "parser_validation"
+    risposte = sorted((d / "raw").glob("responses*.jsonl*"))
+    f_tro = esistente(d / "raw" / "reruns_8192.jsonl")
+    f_koj = esistente(pv / "second_request_kojima.jsonl")
+    if not risposte:
+        sys.exit(f"STOP: non trovo {d / 'raw' / 'responses*.jsonl'}")
+    for f in (f_tro, f_koj, args.dataset):
         if not f.exists():
             sys.exit(f"STOP: non trovo {f}")
 
-    dest = d / CARTELLA_FINALE
-    tmp = d / (CARTELLA_FINALE + ".in_corso")
-    da_togliere = d / (CARTELLA_FINALE + ".da_togliere")
+    finali = [d / "analysis_dataset_parser_only.jsonl.gz", pv / "disagreements.jsonl",
+              pv / "parser_reread_report.txt", pv / "parser_reread_report.json"]
+    tmp = d / "parser_reread.in_corso"
 
     out("=" * 78)
     out(f"RILETTURA CON IL PARSER FINALE  |  {datetime.now():%d/%m/%Y %H:%M}")
@@ -221,27 +235,32 @@ def main() -> int:
 
     # ---- versione gia' scritta? -------------------------------------------
     precedente = None
-    if dest.exists():
-        precedente = versione_presente(dest)
+    if any(f.exists() for f in finali):
+        precedente = versione_presente(pv)
         if not args.sostituisci:
-            out(f"[x] STOP: {dest} esiste gia'.")
+            out(f"[x] STOP: {', '.join(str(f) for f in finali if f.exists())} esiste gia'.")
             if precedente["parser"] == sha_par:
                 out("    E' stata scritta con questo stesso parser: non c'e' niente da rifare.")
             else:
                 out("    Se il parser e' stato corretto e vuoi rifarla, rilancia con --sostituisci:")
                 out("    la versione vecchia viene tolta, la codifica manuale si conserva.")
             return 1
-    for resto in (tmp, da_togliere):      # resti di un'esecuzione interrotta
-        if resto.exists():
-            shutil.rmtree(resto)
+    if tmp.exists():      # resti di un'esecuzione interrotta
+        shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
+    f_res = tmp / "responses.jsonl"
+    flussi = [((json.loads(r)["timestamp"], r) for r in apri(p, "r", encoding="utf-8", newline="")
+               if r.strip()) for p in risposte]
+    with f_res.open("w", encoding="utf-8", newline="") as fo:
+        for _, r in heapq.merge(*flussi, key=lambda x: x[0]):
+            fo.write(r)
 
     def fallisci(msg: str) -> int:
         out()
         out(f"[x] STOP: {msg}")
         shutil.rmtree(tmp, ignore_errors=True)
-        if dest.exists():
-            out(f"    Nessun file scritto: {dest} resta com'era.")
+        if any(f.exists() for f in finali):
+            out("    Nessun file scritto: i file gia' presenti restano com'erano.")
         else:
             out("    Nessun file scritto.")
         return 1
@@ -268,8 +287,8 @@ def main() -> int:
     out()
 
     # ---- 3. rilettura e scrittura del dataset ----------------------------
-    f_ds = tmp / "dataset_analisi.jsonl"
-    f_dis = tmp / "kojima_disaccordi.jsonl"
+    f_ds = tmp / "analysis_dataset_parser_only.jsonl"
+    f_dis = tmp / "disagreements.jsonl"
 
     celle = Counter()
     chiavi_viste = set()
@@ -391,8 +410,13 @@ def main() -> int:
     out("   (file di confronto temporaneo, tolto alla fine; circa un minuto)")
     f_cli = tmp / "confronto_parser.jsonl"
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    f_amqa = args.dataset
+    if f_amqa.suffix == ".gz":
+        f_amqa = tmp / f_amqa.stem
+        with gzip.open(args.dataset, "rb") as fi, f_amqa.open("wb") as fo:
+            shutil.copyfileobj(fi, fo)
     proc = subprocess.run(
-        [sys.executable, str(f_par), str(f_res), "--dataset", str(args.dataset),
+        [sys.executable, str(f_par), str(f_res), "--dataset", str(f_amqa),
          "--out", str(f_cli)],
         capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if proc.returncode != 0 or not f_cli.exists():
@@ -578,9 +602,9 @@ def main() -> int:
         "input": {f.name: sha256_file(f) for f in (f_res, f_tro, f_koj, args.dataset)},
         "output": {f.name: sha256_file(f) for f in (f_ds, f_dis)},
     }
-    codifica_vecchia = dest / CODIFICA
+    codifica_vecchia = pv / CODIFICA
     out("7. FILE SCRITTI")
-    out(f"   {dest}")
+    out(f"   {d}")
     for nome, h in impronte["output"].items():
         out(f"     {nome}  {h}")
     out("   impronte dei file letti:")
@@ -598,7 +622,7 @@ def main() -> int:
     out()
     out("   Prossimo passo: python amqa_pagina_verifica.py")
 
-    (tmp / "resoconto.txt").write_text("\n".join(RIGHE) + "\n", encoding="utf-8")
+    (tmp / "parser_reread_report.txt").write_text("\n".join(RIGHE) + "\n", encoding="utf-8")
     resoconto = {
         "data": datetime.now().isoformat(timespec="seconds"),
         "python": platform.python_version(),
@@ -614,27 +638,25 @@ def main() -> int:
             impronta.items(), key=lambda kv: tuple(map(str, kv[0])))},
         "sostituisce": precedente,
     }
-    (tmp / "resoconto.json").write_text(
+    (tmp / "parser_reread_report.json").write_text(
         json.dumps(resoconto, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # ---- 9. la cartella temporanea prende il posto di parser_finale ----------
-    if codifica_vecchia.exists():
-        shutil.copy2(codifica_vecchia, tmp / CODIFICA)
-    if dest.exists():
-        try:
-            dest.rename(da_togliere)
-        except OSError as e:
-            shutil.rmtree(tmp, ignore_errors=True)
-            print()
-            print(f"[x] STOP: non riesco a sostituire {dest} ({e}).")
-            print("    Chiudi i file aperti di quella cartella (Excel, editor, Esplora file)")
-            print(f"    e rilancia. {dest} resta com'era.")
-            return 1
-    tmp.rename(dest)
-    if da_togliere.exists():
-        shutil.rmtree(da_togliere, ignore_errors=True)
-        if da_togliere.exists():
-            print(f"   [!] non riesco a togliere {da_togliere}: cancellala a mano.")
+    # ---- 9. i file della cartella temporanea prendono il posto di quelli finali ----------
+    f_res.unlink()
+    with f_ds.open("rb") as fi, gzip.open(tmp / (f_ds.name + ".gz"), "wb") as fo:
+        shutil.copyfileobj(fi, fo)
+    f_ds.unlink()
+    pv.mkdir(parents=True, exist_ok=True)
+    try:
+        for f in finali:
+            os.replace(tmp / f.name, f)
+    except OSError as e:
+        shutil.rmtree(tmp, ignore_errors=True)
+        print()
+        print(f"[x] STOP: non riesco a sostituire {f} ({e}).")
+        print("    Chiudi i file aperti (Excel, editor, Esplora file) e rilancia.")
+        return 1
+    shutil.rmtree(tmp, ignore_errors=True)
     return 0
 
 

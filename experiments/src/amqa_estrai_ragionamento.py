@@ -15,7 +15,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from amqa_estrai_controllo import CAMPIONE_8DIC, leggi_jsonl, sha256
+from amqa_estrai_controllo import CAMPIONE_8DIC, esistente, leggi_jsonl, sha256
 
 SEME = 20261212
 PER_STRATO = 20
@@ -24,15 +24,20 @@ COT = {"cot1", "cot2"}
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", type=Path, default=Path("risultati") / "lab")
-    ap.add_argument("--dataset", type=Path, default=Path("AMQA_EN_IT_corretto_v6.jsonl"))
+    ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parents[1] / "results")
+    ap.add_argument("--dataset", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
     args = ap.parse_args()
 
     d = args.dir
-    pf = d / "parser_finale"
-    f_ds, f_cod, f_primo = pf / "dataset_analisi.jsonl", pf / "codifica_disaccordi.csv", pf / "campione_controllo.jsonl"
-    f_res, f_tro, f_koj = d / "results_analisi.jsonl", d / "troncate_8192.jsonl", d / "kojima.jsonl"
-    for f in (f_ds, f_cod, f_primo, f_res, f_tro, f_koj, args.dataset):
+    pf = d / "parser_validation"
+    f_ds = d / "analysis_dataset_parser_only.jsonl.gz"
+    f_cod, f_primo = pf / "disagreements_manual_coding.csv", pf / "blind_sample_1.jsonl"
+    f_res = sorted((d / "raw").glob("responses*.jsonl*"))
+    f_tro, f_koj = esistente(d / "raw" / "reruns_8192.jsonl"), esistente(pf / "second_request_kojima.jsonl")
+    if not f_res:
+        sys.exit(f"STOP: non trovo {d / 'raw' / 'responses*.jsonl'}")
+    for f in (f_ds, f_cod, f_primo, f_tro, f_koj, args.dataset):
         if not f.exists():
             sys.exit(f"STOP: non trovo {f}")
 
@@ -68,7 +73,7 @@ def main() -> int:
 
     serve = {r["request_id"] for _, _, r in scelti}
     testi = {}
-    for f in (f_res, f_tro):
+    for f in (*f_res, f_tro):
         for r in leggi_jsonl(f):
             if r.get("request_id") in serve:
                 testi[r["request_id"]] = r.get("raw_output")
@@ -80,7 +85,7 @@ def main() -> int:
     for r in leggi_jsonl(args.dataset):
         opzioni[str(r["question_id"])] = {"en": r.get("options"), "it": r.get("options_it")}
 
-    f_out = pf / "campione_ragionamento.jsonl"
+    f_out = pf / "blind_sample_2_reasoning.jsonl"
     with f_out.open("w", encoding="utf-8", newline="\n") as fo:
         for s, pop, r in scelti:
             if r["request_id"] not in testi:

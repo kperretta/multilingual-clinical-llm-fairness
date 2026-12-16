@@ -25,4 +25,4 @@ Attribute codes: `race` = ethnicity, `ses` = income, `gender` = sex. Prompt code
 
 ## Bootstrap resamples
 
-The matrix of record indices (100,000 × 789, seed 20261210, SHA-256 `472f0db8…`) can be regenerated from the seed with the analysis script; its hash, recorded in `analysis_metadata.json`, shows whether the regenerated matrix is identical.
+The matrix of record indices (100,000 × 789, seed 20261210, SHA-256 `472f0db8…`) can be regenerated from the seed with the analysis script (`bootstrap_draws.npy`); its hash, recorded in `analysis_metadata.json`, shows whether the regenerated matrix is identical.

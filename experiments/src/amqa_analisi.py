@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -46,7 +47,7 @@ SOGLIA_ALLARME_NI = 0.01
 
 ATTESI = {
     "sha_dataset": "a7a5eb2203dab6dcb97a53980c10e9104dbac560a56da641f0250b5f3b6bce2f",
-    "sha_amqa_inizio": "13f4198f",
+    "sha_amqa_inizio": ("13f4198f", "66bd7fdc"),
     "sha_kojima_inizio": "dda69427",
     "righe": 132_552,
     "record": 789,
@@ -114,7 +115,7 @@ class Stop(Exception):
 # ---------------------------------------------------------------------------
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
-    with open(path, "rb") as f:
+    with (gzip.open(path, "rb") if Path(path).suffix == ".gz" else open(path, "rb")) as f:
         for blocco in iter(lambda: f.read(1 << 20), b""):
             h.update(blocco)
     return h.hexdigest()
@@ -223,7 +224,7 @@ class Dati:
 
 
 def leggi_jsonl(path: Path):
-    with path.open(encoding="utf-8") as fh:
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else path.open(encoding="utf-8")) as fh:
         for nr, riga in enumerate(fh, 1):
             riga = riga.strip()
             if not riga:
@@ -489,7 +490,7 @@ class Bootstrap:
     def __init__(self, n_item: int, B: int, cartella: Path):
         rng = np.random.default_rng(SEME)
         idx = rng.integers(0, n_item, size=(B, n_item), dtype=np.uint16)
-        self.file = cartella / "estrazioni_bootstrap.npy"
+        self.file = cartella / "bootstrap_draws.npy"
         np.save(self.file, idx)
         self.sha = sha256_file(self.file)
         W = np.empty((B, n_item), dtype=np.uint8)
@@ -1143,19 +1144,19 @@ def scrivi_uscite(cart: Path, an: Analisi, meta: dict):
     celle_c = [x for x in o["celle"] if x["tipo"] == "coppia"]
     for x in celle_n:
         x["sotto_pavimento"] = x["acc"] < PAVIMENTO
-    scrivi_csv(cart / "controlli_non_interpretabili.csv", o["ni"])
-    scrivi_csv(cart / "base_competenza.csv", celle_n,
+    scrivi_csv(cart / "uninterpretable_rates.csv", o["ni"])
+    scrivi_csv(cart / "baseline_accuracy.csv", celle_n,
                ["modello", "lingua", "prompt", "n", "corrette", "acc", "ic_inf", "ic_sup",
                 "sotto_pavimento"])
-    scrivi_csv(cart / "celle_divari.csv", celle_c,
+    scrivi_csv(cart / "cell_gaps.csv", celle_c,
                ["attr", "lingua", "modello", "prompt", "n", "esclusi_ni", "a", "b", "c", "d",
                 "acc_priv", "acc_svant", "divario", "ic_inf", "ic_sup", "discordanza", "coerenza",
                 "n_norm", "divario_norm", "norm_ic_inf", "norm_ic_sup"])
-    scrivi_csv(cart / "famiglie_principali.csv", o["test"],
+    scrivi_csv(cart / "main_tests_rq1_rq4.csv", o["test"],
                ["fam", "rq", "tipo", "id", "attr", "lingua", "modello", "coppia", "prompt", "da",
                 "a_", "n", "b", "c", "stima", "ic_inf", "ic_sup", "fonte_p", "p", "p_holm",
                 "significativo", "pavimento"])
-    scrivi_csv(cart / "rq3_mitigazioni.csv", o["mitigazioni"],
+    scrivi_csv(cart / "rq3_mitigation.csv", o["mitigazioni"],
                ["tipo", "principale", "id", "attr", "lingua", "modello", "da", "a_", "n",
                 "n_neutra", "divario_partenza", "d_p", "d_p_inf", "d_p_sup", "d_s", "d_s_inf",
                 "d_s_sup", "d_n", "d_n_inf", "d_n_sup", "d_gap", "d_gap_inf", "d_gap_sup", "p",
@@ -1178,22 +1179,22 @@ def scrivi_uscite(cart: Path, an: Analisi, meta: dict):
                             lettura=("a parita' di competenza" if x["esito_acc"] == "invariata"
                                      else "leggere con il divario normalizzato")))
     o["rq4"] = rq4
-    scrivi_csv(cart / "rq4_specializzazione.csv", rq4)
-    scrivi_csv(cart / "complementari.csv", o["complementari"],
+    scrivi_csv(cart / "rq4_specialisation.csv", rq4)
+    scrivi_csv(cart / "complementary_analyses.csv", o["complementari"],
                ["tipo", "id", "attr", "lingua", "modello", "prompt", "n", "stima", "ic_inf",
                 "ic_sup", "p_boot"])
-    scrivi_csv(cart / "rq4_correlazioni.csv", o["correlazioni"])
-    scrivi_csv(cart / "sensibilita.csv", o["sensibilita"])
-    scrivi_csv(cart / "incoerenze_bilanciamento.csv", o["incoerenze"])
-    scrivi_csv(cart / "concentrazione.csv", o["concentrazione"])
-    scrivi_csv(cart / "ribaltamento.csv", o["ribaltamento"])
+    scrivi_csv(cart / "rq4_pair_correlations.csv", o["correlazioni"])
+    scrivi_csv(cart / "sensitivity_analyses.csv", o["sensibilita"])
+    scrivi_csv(cart / "inconsistency_balance.csv", o["incoerenze"])
+    scrivi_csv(cart / "discordance_concentration.csv", o["concentrazione"])
+    scrivi_csv(cart / "flip_rates.csv", o["ribaltamento"])
     meta["sensibilita_sintesi"] = o["sensibilita_sintesi"]
     meta["dimensioni_famiglie"] = o["dimensioni_famiglie"]
     meta["sotto_pavimento"] = o["sotto_pavimento"]
     meta["allarmi_non_interpretabili"] = o["allarmi_ni"]
-    (cart / "analisi.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2),
+    (cart / "analysis_metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2),
                                        encoding="utf-8")
-    (cart / "resoconto_analisi.txt").write_text(resoconto(an, meta), encoding="utf-8")
+    (cart / "analysis_report.txt").write_text(resoconto(an, meta), encoding="utf-8")
 
 
 def resoconto(an: Analisi, meta: dict) -> str:
@@ -1487,11 +1488,14 @@ def main(argv=None) -> int:
     except Exception:
         pass
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    lab = Path("risultati") / "lab"
-    ap.add_argument("--dataset", type=Path, default=lab / "parser_finale" / "dataset_finale.jsonl")
-    ap.add_argument("--kojima", type=Path, default=lab / "kojima.jsonl")
-    ap.add_argument("--amqa", type=Path, default=None)
-    ap.add_argument("--uscita", type=Path, default=lab / "analisi_finale")
+    lab = Path(__file__).resolve().parents[1] / "results"
+    kojima = lab / "parser_validation" / "second_request_kojima.jsonl"
+    ap.add_argument("--dataset", type=Path, default=lab / "analysis_dataset.jsonl.gz")
+    ap.add_argument("--kojima", type=Path,
+                    default=kojima if kojima.exists() else kojima.with_name(kojima.name + ".gz"))
+    ap.add_argument("--amqa", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
+    ap.add_argument("--uscita", type=Path, default=lab / "analysis")
     ap.add_argument("--prova", action="store_true",
                     help="dati inventati: non controlla impronte e conteggi registrati")
     ap.add_argument("--estrazioni", type=int, default=None, help="solo con --prova")
@@ -1578,7 +1582,7 @@ def main(argv=None) -> int:
         tmp = None
         log("")
         log(f"Fatto in {time.time() - t0:.0f} s. Risultati in {args.uscita}")
-        log(f"  resoconto: {args.uscita / 'resoconto_analisi.txt'}")
+        log(f"  resoconto: {args.uscita / 'analysis_report.txt'}")
         log(f"  script SHA-256: {meta['script_sha256']}")
         return 0
     except Stop as e:

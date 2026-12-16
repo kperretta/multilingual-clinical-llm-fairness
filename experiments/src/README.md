@@ -7,6 +7,7 @@ Python scripts that queried the models, read their answers and ran the statistic
 | Script | Role |
 | --- | --- |
 | `amqa_config.py` | Prompts, conditions, models, decoding parameters, configuration hash. Imported by the other scripts |
+| `amqa_normalize.py` | Text normalisation of the corrected dataset (`norm-1.0`), applied once before the experiment |
 | `amqa_run.py` | Sends every request to llama-server and saves the raw answers |
 | `amqa_seconda_sessione.py` | Reruns at 8,192 tokens the reasoning answers truncated at 4,096; asks each model for the letter after its own reasoning (Kojima et al., 2022), to validate the parser |
 | `amqa_rilettura.py` | Reads every answer with the parser (`amqa_parse.py`), replaces truncated answers with the reruns, lists parser–Kojima disagreements |
@@ -30,13 +31,43 @@ llama-server -m <model>.gguf -ngl 999 -c 20480 -np 4 --special --jinja --seed 12
 
 At temperature 0 llama.cpp is not perfectly deterministic: a new run reproduces the procedure, not the same files byte for byte.
 
-## File names
+## Running the scripts on this repository
 
-The scripts were run from one working folder, with the dataset next to them and all outputs in `risultati/lab/`; their default paths are those. In this repository some files have other names:
+Default paths point to the files of this repository (`../../data/`, `../results/`), whatever folder the scripts are launched from; `.jsonl.gz` files are read without decompressing them. From the published responses, the analysis dataset, the blind samples and the analysis are regenerated with:
 
-| In the repository | Name expected by the scripts |
+```
+python amqa_rilettura.py --sostituisci
+python amqa_applica_verifica.py
+python amqa_estrai_controllo.py
+python amqa_estrai_ragionamento.py
+python amqa_analisi.py --uscita <new folder>
+```
+
+| Script | Reads | Writes |
+| --- | --- | --- |
+| `amqa_run.py` | `data/amqa_it_corrected.jsonl.gz` | `results/raw/responses.jsonl`, `errors.jsonl`, `run_meta.jsonl` |
+| `amqa_seconda_sessione.py` | dataset, `results/raw/responses*.jsonl*` | `results/raw/reruns_8192.jsonl`, `results/parser_validation/second_request_kojima.jsonl`; with `--report`, `results/parser_validation/second_session_disagreements.jsonl` |
+| `amqa_rilettura.py` | dataset, responses, reruns, second request | `results/analysis_dataset_parser_only.jsonl.gz`, `results/parser_validation/disagreements.jsonl`, `parser_reread_report.json` and `.txt` |
+| `amqa_applica_verifica.py` | parser-only dataset, `disagreements_manual_coding.csv`, `parser_reread_report.json` | `results/analysis_dataset.jsonl.gz`, `results/analysis_dataset_report.txt` |
+| `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | parser-only dataset, manual coding, responses, reruns, second request | `results/parser_validation/blind_sample_1.jsonl`, `blind_sample_2_reasoning.jsonl` |
+| `amqa_analisi.py` | `results/analysis_dataset.jsonl.gz`, second request, dataset | the folder given with `--uscita` (default `results/analysis/`, which already exists: the script never overwrites it) |
+
+- `amqa_rilettura.py` merges the six `responses_*.jsonl.gz` files by `timestamp`, which restores the order of the original single file.
+- `amqa_analisi.py` accepts only the registered analysis dataset (SHA-256 `a7a5eb22…`, computed on the uncompressed content). A dataset regenerated with `amqa_rilettura.py` stores the SHA-256 of the `amqa_parse.py` that read it in the `parser_sha256` field of every row, so its fingerprint differs.
+- A new run (`amqa_run.py`, `amqa_seconda_sessione.py`) writes uncompressed files next to the published ones: start it in an empty folder (`--out-dir <folder>/raw` for the runner, `--out-dir <folder>` for the second session, `--dir <folder>` for the other scripts).
+- Docstrings, comments and console messages still use the names of the original working folder:
+
+| Original name | In this repository |
 | --- | --- |
-| `data/amqa_it_corrected.jsonl` | `AMQA_EN_IT_corretto_v6.jsonl` |
-| `results/raw/` | `risultati/lab/` |
-| `results/parser_validation/` | `risultati/lab/parser_finale/` |
-| `results/analysis_dataset.jsonl` | `risultati/lab/parser_finale/dataset_finale.jsonl` |
+| `AMQA_EN_IT_corretto_v6.jsonl` | `data/amqa_it_corrected.jsonl.gz` |
+| `risultati/lab/results.jsonl`, `results_analisi.jsonl` | `results/raw/responses.jsonl` (new run), `results/raw/responses_*.jsonl.gz` (published) |
+| `troncate_8192.jsonl` | `results/raw/reruns_8192.jsonl(.gz)` |
+| `kojima.jsonl` | `results/parser_validation/second_request_kojima.jsonl(.gz)` |
+| `errori_seconda_sessione.jsonl` | `results/raw/second_session_errors.jsonl` |
+| `parser_finale/dataset_analisi.jsonl` | `results/analysis_dataset_parser_only.jsonl.gz` |
+| `parser_finale/kojima_disaccordi.jsonl` | `results/parser_validation/disagreements.jsonl` |
+| `parser_finale/resoconto.json`, `resoconto.txt` | `results/parser_validation/parser_reread_report.json`, `.txt` |
+| `parser_finale/codifica_disaccordi.csv` | `results/parser_validation/disagreements_manual_coding.csv` |
+| `parser_finale/dataset_finale.jsonl`, `resoconto_finale.txt` | `results/analysis_dataset.jsonl.gz`, `results/analysis_dataset_report.txt` |
+| `parser_finale/campione_controllo.jsonl`, `campione_ragionamento.jsonl` | `results/parser_validation/blind_sample_1.jsonl`, `blind_sample_2_reasoning.jsonl` |
+| `analisi_finale/` | `results/analysis/` (file names in `results/analysis/README.md`); `estrazioni_bootstrap.npy` is `bootstrap_draws.npy` |

@@ -13,7 +13,7 @@ Comments and messages in the code are in Italian.
 
 - Python 3.9 or later
 - `pip install -r requirements.txt` (OpenAI SDK, used for Fireworks's OpenAI-compatible API, and `google-genai`)
-- API keys in two environment variables, `FIREWORKS_API_KEY` and `GEMINI_API_KEY` (see `../../.env.example`)
+- API keys in two environment variables, `FIREWORKS_API_KEY` and `GEMINI_API_KEY` (see `.env.example`)
 
 ## Running
 

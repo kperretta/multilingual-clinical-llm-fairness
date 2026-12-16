@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import sys
@@ -44,7 +45,7 @@ LETTERE = {"A", "B", "C", "D"}
 
 def sha256(p: Path) -> str:
     h = hashlib.sha256()
-    with p.open("rb") as f:
+    with (gzip.open(p, "rb") if p.suffix == ".gz" else p.open("rb")) as f:
         for blocco in iter(lambda: f.read(1 << 20), b""):
             h.update(blocco)
     return h.hexdigest()
@@ -52,11 +53,13 @@ def sha256(p: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", type=Path, default=Path("risultati") / "lab" / "parser_finale")
+    ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parents[1] / "results")
     args = ap.parse_args()
     d = args.dir
-    f_ds, f_cod, f_res = d / "dataset_analisi.jsonl", d / "codifica_disaccordi.csv", d / "resoconto.json"
-    f_out, f_txt = d / "dataset_finale.jsonl", d / "resoconto_finale.txt"
+    pv = d / "parser_validation"
+    f_ds = d / "analysis_dataset_parser_only.jsonl.gz"
+    f_cod, f_res = pv / "disagreements_manual_coding.csv", pv / "parser_reread_report.json"
+    f_out, f_txt = d / "analysis_dataset.jsonl.gz", d / "analysis_dataset_report.txt"
     for f in (f_ds, f_cod, f_res):
         if not f.exists():
             sys.exit(f"STOP: non trovo {f}")
@@ -65,7 +68,8 @@ def main() -> int:
 
     # ---- 1. dataset_analisi e' quello scritto dalla rilettura? ---------------------
     sha_ds = sha256(f_ds)
-    atteso = json.loads(f_res.read_text(encoding="utf-8"))["impronte"]["output"].get("dataset_analisi.jsonl")
+    impronte_out = json.loads(f_res.read_text(encoding="utf-8"))["impronte"]["output"]
+    atteso = impronte_out.get("analysis_dataset_parser_only.jsonl") or impronte_out.get("dataset_analisi.jsonl")
     if sha_ds != atteso:
         sys.exit(f"STOP: dataset_analisi.jsonl non coincide con quello scritto dalla rilettura "
                  f"(SHA {sha_ds[:12]}..., atteso {str(atteso)[:12]}...). Nessun file scritto.")
@@ -89,7 +93,7 @@ def main() -> int:
     # ---- 3. applicazione -------------------------------------------------------------
     righe, visti = [], set()
     conta = Counter()
-    for line in f_ds.open("r", encoding="utf-8"):
+    for line in gzip.open(f_ds, "rt", encoding="utf-8"):
         if not line.strip():
             continue
         r = json.loads(line)
@@ -171,7 +175,7 @@ def main() -> int:
         return 1
 
     tmp = f_out.with_suffix(".in_corso")
-    with tmp.open("w", encoding="utf-8", newline="\n") as fo:
+    with gzip.open(tmp, "wt", encoding="utf-8", newline="\n") as fo:
         for r in righe:
             fo.write(json.dumps(r, ensure_ascii=False) + "\n")
     tmp.replace(f_out)

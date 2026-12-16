@@ -1,32 +1,27 @@
 # Results
 
-> **To add.** Files of the final run.
+Files of the final run. SHA-256 values are computed on the uncompressed content.
 
 ## Raw responses (`raw/`)
 
 | File | Rows | Content |
 |---|---|---|
-| `responses.jsonl.gz` | 132,552 | Responses of Gemma, MedGemma and MeditronFO, from `results.jsonl` **without** the rows of the feasibility pilots (Aloe-Beta 280, EuroLLM 1,120) |
-| `reruns_8192.jsonl` | 283 | Truncated responses run again with an 8,192-token cap; each row has `original_request_id` |
+| `responses_<model>_<language>.jsonl.gz` | 22,092 each, 132,552 in all | Responses of Gemma (`gemma3-27b`), MedGemma (`medgemma-27b`) and MeditronFO (`gemma3-27b-meditronfo`), in English and Italian, without the rows of the feasibility pilots |
+| `reruns_8192.jsonl.gz` | 283 | Reasoning responses truncated at 4,096 tokens, run again with an 8,192-token cap; each row has `original_request_id` |
 
-Raw responses are kept in full: without them no parsing decision can be checked.
+The six response files are one file split by model and language; sorting their rows by `timestamp` gives back the original order (SHA-256 `daf81f02…`). Raw responses are kept in full: without them no parsing decision can be checked.
 
 ## Parser validation (`parser_validation/`)
 
-| File | Content |
-|---|---|
-| `second_request.jsonl` | Letters obtained by sending each completed reasoning response back to the model with the prefix (`kojima.jsonl`) |
-| `disagreements.jsonl` | Disagreements between parser and second request, with the letter read by hand and the class (parser error, model inconsistency, no choice) |
-| `blind_sample.jsonl` | The 420 responses of the blind control sample, with the letter read and the final letter |
+See `parser_validation/README.md`: second-request letters (Kojima et al., 2022), the 235 disagreements with their manual coding, the report of the final re-reading, and the 420 responses of the blind control.
 
-## Analysis dataset
+## Analysis datasets
 
-`analysis_dataset.jsonl` (`dataset_finale.jsonl`): one row per response, with reruns in place of truncated responses and the 52 manual letters applied. All analyses start from this file.
+| File | Rows | SHA-256 | Content |
+|---|---|---|---|
+| `analysis_dataset_parser_only.jsonl.gz` | 132,552 | `3947ba7d…` | One row per response, with reruns in place of truncated responses and the letter of the parser |
+| `analysis_dataset.jsonl.gz` | 132,552 | `a7a5eb22…` | The same rows with the 52 letters corrected by hand (`lettera_finale`, `fonte_lettera`). All analyses start from this file |
 
-## Tables (`tables/`)
+## Analysis (`analysis/`)
 
-CSV files of the tables in the thesis: TODO.
-
-## File size
-
-GitHub refuses files over 100 MB and warns above 50 MB. Compress large JSONL files with gzip; if a file is still too large, use Git LFS or deposit the results on Zenodo and link the DOI here.
+Tables and report of the statistical analysis; see `analysis/README.md`.

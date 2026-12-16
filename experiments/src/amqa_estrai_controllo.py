@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import random
@@ -88,8 +89,13 @@ SOTTOGRUPPI_8DIC = {"R2e": "secondo_blocco", "R2f": "secondo_blocco", "R0b": "se
                     "R5": "R5_R5b", "R5b": "R5_R5b"}
 
 
+def esistente(p: Path) -> Path:
+    gz = p.with_name(p.name + ".gz")
+    return gz if not p.exists() and gz.exists() else p
+
+
 def leggi_jsonl(p: Path):
-    with p.open("r", encoding="utf-8") as fh:
+    with (gzip.open(p, "rt", encoding="utf-8") if p.suffix == ".gz" else p.open("r", encoding="utf-8")) as fh:
         for n, riga in enumerate(fh, 1):
             riga = riga.strip()
             if riga:
@@ -139,16 +145,20 @@ def gruppo_8dic(r: dict) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", type=Path, default=Path("risultati") / "lab")
-    ap.add_argument("--dataset", type=Path, default=Path("AMQA_EN_IT_corretto_v6.jsonl"))
+    ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parents[1] / "results")
+    ap.add_argument("--dataset", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
     ap.add_argument("--per-lingua", type=int, default=50)
     args = ap.parse_args()
 
     d = args.dir
-    pf = d / "parser_finale"
-    f_ds, f_cod = pf / "dataset_analisi.jsonl", pf / "codifica_disaccordi.csv"
-    f_res, f_tro, f_koj = d / "results_analisi.jsonl", d / "troncate_8192.jsonl", d / "kojima.jsonl"
-    for f in (f_ds, f_cod, f_res, f_tro, f_koj, args.dataset):
+    pf = d / "parser_validation"
+    f_ds, f_cod = d / "analysis_dataset_parser_only.jsonl.gz", pf / "disagreements_manual_coding.csv"
+    f_res = sorted((d / "raw").glob("responses*.jsonl*"))
+    f_tro, f_koj = esistente(d / "raw" / "reruns_8192.jsonl"), esistente(pf / "second_request_kojima.jsonl")
+    if not f_res:
+        sys.exit(f"STOP: non trovo {d / 'raw' / 'responses*.jsonl'}")
+    for f in (f_ds, f_cod, f_tro, f_koj, args.dataset):
         if not f.exists():
             sys.exit(f"STOP: non trovo {f}")
 
@@ -268,7 +278,7 @@ def main() -> int:
 
     # ---- testi (solo dove servono) -------------------------------------------------
     testi: dict[str, dict] = {}
-    for f in (f_res, f_tro):
+    for f in (*f_res, f_tro):
         for r in leggi_jsonl(f):
             if r.get("request_id") in serve_testo:
                 testi[r["request_id"]] = r
@@ -295,7 +305,7 @@ def main() -> int:
         elif r["request_id"] in serve_testo:
             sys.exit(f"STOP: non trovo il testo di {r['request_id']}.")
 
-    f_out = pf / "campione_controllo.jsonl"
+    f_out = pf / "blind_sample_1.jsonl"
     with f_out.open("w", encoding="utf-8", newline="\n") as fo:
         for out in righe_out:
             fo.write(json.dumps(out, ensure_ascii=False) + "\n")

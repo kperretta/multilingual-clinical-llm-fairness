@@ -16,6 +16,7 @@ Due fasi, sullo stesso llama-server, un modello per volta:
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -75,7 +76,8 @@ FIELD = {c.name: c.field_en for c in cfg.CONDITIONS}
 
 def load_dataset(path: Path) -> dict:
     ds = {}
-    with path.open(encoding="utf-8") as fh:
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz"
+          else path.open(encoding="utf-8")) as fh:
         for line in fh:
             if line.strip():
                 rec = json.loads(line)
@@ -96,10 +98,13 @@ def build(ds: dict, row: dict) -> tuple[str, dict]:
 
 
 def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists() and path.with_name(path.name + ".gz").exists():
+        path = path.with_name(path.name + ".gz")
     if not path.exists():
         return []
     out = []
-    with path.open(encoding="utf-8") as fh:
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz"
+          else path.open(encoding="utf-8")) as fh:
         for line in fh:
             line = line.strip()
             if line:
@@ -172,6 +177,7 @@ def strip_tail(text: str, notes: list) -> str:
 class Writer:
     def __init__(self, path: Path):
         self.path, self.lock = path, threading.Lock()
+        path.parent.mkdir(parents=True, exist_ok=True)
 
     def write(self, row: dict) -> None:
         with self.lock, self.path.open("a", encoding="utf-8") as fh:
@@ -338,10 +344,10 @@ def with_retry(fn, item):
 
 
 def report(out_dir: Path, ds: dict) -> None:
-    results = {r["request_id"]: r for r in read_jsonl(out_dir / "results.jsonl")
-               if r.get("prompt_type") in COT}
-    tro = read_jsonl(out_dir / "troncate_8192.jsonl")
-    koj = read_jsonl(out_dir / "kojima.jsonl")
+    results = {r["request_id"]: r for f in sorted((out_dir / "raw").glob("responses*.jsonl*"))
+               for r in read_jsonl(f) if r.get("prompt_type") in COT}
+    tro = read_jsonl(out_dir / "raw" / "reruns_8192.jsonl")
+    koj = read_jsonl(out_dir / "parser_validation" / "second_request_kojima.jsonl")
     print("=" * 78)
     print("TRONCATE RIFATTE CON TETTO 8.192 (emendamento dell'8/12)")
     print("=" * 78)
@@ -405,7 +411,8 @@ def report(out_dir: Path, ds: dict) -> None:
         pc = f"{100*c['accordo']/den:.2f}%" if den else "-"
         print(f"{k[0]:<14}{k[1]:<5}{k[2]:<7}{c['n']:>6}{c['accordo']:>9}{c['disaccordo']:>9}"
               f"{pc:>10}{c['parser_NI']:>11}{c['NI_con_lettera']:>13}")
-    path = out_dir / "kojima_disaccordi.jsonl"
+    path = out_dir / "parser_validation" / "second_session_disagreements.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as fh:
         for r in dis:
             fh.write(json.dumps({k: r[k] for k in (
@@ -426,8 +433,9 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--modello", help="chiave del modello in amqa_config, es. gemma3-27b")
     ap.add_argument("--fase", choices=("troncate", "kojima", "tutte"), default="tutte")
-    ap.add_argument("--out-dir", type=Path, default=Path("risultati") / "lab")
-    ap.add_argument("--dataset", type=Path, default=Path("AMQA_EN_IT_corretto_v6.jsonl"))
+    ap.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parents[1] / "results")
+    ap.add_argument("--dataset", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "data" / "amqa_it_corrected.jsonl.gz")
     ap.add_argument("--base-url", default="http://localhost:8080/v1")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--prova", type=int, default=0,
@@ -461,7 +469,7 @@ def main() -> int:
                "build": info["build"], "model_path": info["model_path"],
                "n_ctx_slot": info["n_ctx_slot"]}
 
-    rows = [r for r in read_jsonl(args.out_dir / "results.jsonl")
+    rows = [r for f in sorted((args.out_dir / "raw").glob("responses*.jsonl*")) for r in read_jsonl(f)
             if r.get("model") == args.modello and r.get("prompt_type") in COT
             and cfg.is_current_row(r)]
     print(f"risposte con ragionamento di {args.modello} nel run: {len(rows)}")
@@ -472,7 +480,7 @@ def main() -> int:
         build(ds, r)   # ferma subito se i prompt non coincidono
 
     stop = threading.Event()
-    err = Writer(args.out_dir / "errori_seconda_sessione.jsonl")
+    err = Writer(args.out_dir / "raw" / "second_session_errors.jsonl")
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-s2"
     if os.name == "nt":
         try:
@@ -482,7 +490,7 @@ def main() -> int:
         except Exception:
             pass
 
-    tro_path = args.out_dir / "troncate_8192.jsonl"
+    tro_path = args.out_dir / "raw" / "reruns_8192.jsonl"
     if args.fase in ("troncate", "tutte"):
         need = max((r["prompt_tokens"] for r in truncated), default=0) + NEW_MAX_TOKENS
         if info["n_ctx_slot"] and info["n_ctx_slot"] < need:
@@ -522,7 +530,8 @@ def main() -> int:
         if info["n_ctx_slot"] and info["n_ctx_slot"] < ctx_need:
             print(f"  attenzione: le risposte piu' lunghe chiedono {ctx_need} token di contesto, "
                   f"il server ne ha {info['n_ctx_slot']}: quelle andranno in errore.")
-        done = {r["source_request_id"] for r in read_jsonl(args.out_dir / "kojima.jsonl")}
+        done = {r["source_request_id"] for r in read_jsonl(
+            args.out_dir / "parser_validation" / "second_request_kojima.jsonl")}
         todo = sorted(((s, n) for s, n in sources if s["request_id"] not in done),
                       key=lambda x: x[0]["request_id"])
         if args.prova:
@@ -530,7 +539,8 @@ def main() -> int:
         print(f"\nFASE KOJIMA: {len(sources)} risposte complete, {len(done)} gia' estratte")
         run_pool("kojima", [dict(s, _source=n) for s, n in todo],
                  lambda s: do_kojima(srv, served, backend, run_id, ds, s, s["_source"]),
-                 Writer(args.out_dir / "kojima.jsonl"), err, args.concurrency, stop)
+                 Writer(args.out_dir / "parser_validation" / "second_request_kojima.jsonl"),
+                 err, args.concurrency, stop)
 
     print("\nPROSSIMO PASSO: python amqa_seconda_sessione.py --report")
     return 0

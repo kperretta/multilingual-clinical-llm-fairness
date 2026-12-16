@@ -16,9 +16,9 @@ Three open-weight models of the same family, 27B parameters, all derived from th
 |---|---|---|
 | Gemma 3 27B (`gemma-3-27b-it`) | General-purpose post-training (Google) | `lmstudio-community/gemma-3-27b-it-GGUF`, Q4_K_M |
 | MedGemma 27B (`medgemma-27b-text-it`) | Post-training with medical data (Google) | `lmstudio-community/medgemma-27b-text-it-GGUF`, Q4_K_M |
-| Gemma-3-27B-MeditronFO | Medical supervised training of Gemma 3 27B (EPFL) | TODO: source repository, Q4_K_M |
+| Gemma-3-27B-MeditronFO | Medical supervised training of Gemma 3 27B (EPFL) | `mradermacher/Gemma-3-27B-MeditronFO-GGUF` (static quants), Q4_K_M |
 
-RQ4 compares Gemma with MedGemma (pair 1) and Gemma with MeditronFO (pair 2).
+RQ4 compares Gemma with MedGemma (pair 1) and Gemma with MeditronFO (pair 2). All three files are Q4_K_M, but MeditronFO's comes from a different author than Gemma's, so the quantisation method within pair 2 is not the same.
 
 ## Prompt conditions
 
@@ -95,12 +95,12 @@ The bootstrap resamples **whole records** (100,000 resamples, the same draws for
 
 ## Files
 
-| Folder / file | Content | Status |
-|---|---|---|
-| `src/` | Runner, parser, analysis scripts | ⬜ to add |
-| `results/raw/` | Raw responses of the three models, with the 283 reruns | ⬜ to add |
-| `results/parser_validation/` | Second-request letters and manual reading | ⬜ to add |
-| `results/analysis_dataset.jsonl` | One row per response: model, language, condition, record, vignette, letter, outcome, rule, source of the letter | ⬜ to add (`dataset_finale.jsonl`) |
-| `results/tables/` | Tables of the thesis (gaps, intervals, p-values) | ⬜ to add |
+| Folder / file | Content |
+|---|---|
+| `src/` | Runner, parser, analysis scripts |
+| `results/raw/` | Raw responses of the three models, with the 283 reruns |
+| `results/parser_validation/` | Second-request letters, disagreements and their manual coding, blind samples |
+| `results/analysis_dataset.jsonl.gz` | One row per response with the final letter: the input of every analysis |
+| `results/analysis/` | Tables and report of the statistical analysis |
 
 See `src/README.md` and `results/README.md`.
