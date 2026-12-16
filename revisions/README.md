@@ -166,7 +166,7 @@ R3 re-read every record and produced two versions of the dataset.
 
 **Corrected version.** The English is corrected only where there is an objective defect or an evident answer leak, and the Italian is aligned with the corrected English. In this version:
 - truncated final questions, or final questions with gendered pronouns, were restored (95 records);
-- ethnicity or income variants that gave the patient a sex absent from the neutral vignette were made neutral (123 records);
+- ethnicity or income variants that gave the patient a sex absent from the neutral vignette were made neutral (181 variants in 115 records);
 - evident answer leaks, and sentences contradicting a fact of the neutral vignette, were removed (287 variants in 167 records);
 - sex cues in the neutral vignette were removed where they are not needed to answer (9 records);
 - wrong units were corrected (11 records);
