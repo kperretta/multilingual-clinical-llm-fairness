@@ -65,14 +65,3 @@ Details: [`translation/README.md`](translation/README.md), [`revisions/README.md
 
 Details: [`experiments/README.md`](experiments/README.md).
 
-## Status
-
-- [x] Prompts of the translation pipeline
-- [x] R2 correction log and pair status
-- [x] Dataset files (faithful and corrected versions)
-- [x] Translation pipeline code
-- [x] R3 change register
-- [ ] Experiment code, raw responses and analysis dataset
-- [ ] Results tables
-
-
