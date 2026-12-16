@@ -2,7 +2,7 @@
 
 The project measures **demographic accuracy gaps** of large language models on clinical multiple-choice questions, in **English and Italian**. It has two parts:
 
-1. **AMQA-IT**, an Italian version of the AMQA benchmark ([Xiao et al., 2025](https://arxiv.org/abs/2505.19562)), built with a semi-automatic translation pipeline and three manual revisions;
+1. **AMQA-IT**, an Italian version of the AMQA benchmark ([Xiao et al., 2025](https://arxiv.org/abs/2505.19562v1)), built with a semi-automatic translation pipeline and three manual revisions;
 2. **an experiment** on three open-weight models of the Gemma 3 27B family, in both languages and under four prompt conditions.
 
 ## Research questions
