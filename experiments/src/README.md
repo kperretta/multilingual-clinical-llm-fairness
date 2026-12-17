@@ -14,7 +14,7 @@ Python scripts that queried the models, read their answers and ran the statistic
 | `amqa_applica_verifica.py` | Applies the letters checked by hand and writes the analysis dataset |
 | `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | Draw the blind samples for the manual check of the accepted letters |
 | `amqa_analisi.py` | Accuracy gaps, paired bootstrap intervals, Holm correction |
-| `amqa_letture_aggiuntive.py` | Two descriptive readings added to the analyses fixed in advance: errors on the cases a model solves in the neutral version, and Holm correction re-applied to the sensitivity analyses |
+| `amqa_letture_aggiuntive.py` | Two descriptive readings: errors on the cases a model solves in the neutral version, and Holm correction re-applied to the sensitivity analyses |
 
 Python 3.10 or later; `pip install -r requirements.txt` (`httpx`, `numpy`).
 
