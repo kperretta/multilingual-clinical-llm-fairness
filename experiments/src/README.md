@@ -14,6 +14,7 @@ Python scripts that queried the models, read their answers and ran the statistic
 | `amqa_applica_verifica.py` | Applies the letters checked by hand and writes the analysis dataset |
 | `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | Draw the blind samples for the manual check of the accepted letters |
 | `amqa_analisi.py` | Accuracy gaps, paired bootstrap intervals, Holm correction |
+| `amqa_letture_aggiuntive.py` | Two descriptive readings added to the analyses fixed in advance: errors on the cases a model solves in the neutral version, and Holm correction re-applied to the sensitivity analyses |
 
 Python 3.10 or later; `pip install -r requirements.txt` (`httpx`, `numpy`).
 
@@ -41,6 +42,7 @@ python amqa_applica_verifica.py
 python amqa_estrai_controllo.py
 python amqa_estrai_ragionamento.py
 python amqa_analisi.py --uscita <new folder>
+python amqa_letture_aggiuntive.py --out <existing folder>
 ```
 
 | Script | Reads | Writes |
@@ -51,9 +53,11 @@ python amqa_analisi.py --uscita <new folder>
 | `amqa_applica_verifica.py` | parser-only dataset, `disagreements_manual_coding.csv`, `parser_reread_report.json` | `results/analysis_dataset.jsonl.gz`, `results/analysis_dataset_report.txt` |
 | `amqa_estrai_controllo.py`, `amqa_estrai_ragionamento.py` | parser-only dataset, manual coding, responses, reruns, second request | `results/parser_validation/blind_sample_1.jsonl`, `blind_sample_2_reasoning.jsonl` |
 | `amqa_analisi.py` | `results/analysis_dataset.jsonl.gz`, second request, dataset | the folder given with `--uscita` (default `results/analysis/`, which already exists: the script never overwrites it) |
+| `amqa_letture_aggiuntive.py` | `results/analysis_dataset.jsonl.gz`, `results/analysis/main_tests_rq1_rq4.csv`, `results/analysis/sensitivity_analyses.csv` | `solved_case_errors.csv` and `sensitivity_holm.csv`, in the folder given with `--out` (default `results/analysis/`, where it overwrites the two published files) |
 
 - `amqa_rilettura.py` merges the six `responses_*.jsonl.gz` files by `timestamp`, which restores the order of the original single file.
 - `amqa_analisi.py` accepts only the registered analysis dataset (SHA-256 `a7a5eb22…`, computed on the uncompressed content). A dataset regenerated with `amqa_rilettura.py` stores the SHA-256 of the `amqa_parse.py` that read it in the `parser_sha256` field of every row, so its fingerprint differs.
+- `amqa_letture_aggiuntive.py` uses only the standard library and runs no bootstrap: its output is identical at every run. It always reads the published tables in `results/analysis/`; to use other results, give `--risultati` a folder with the same structure as `results/` (`analysis_dataset.jsonl.gz` and `analysis/`).
 - A new run (`amqa_run.py`, `amqa_seconda_sessione.py`) writes uncompressed files next to the published ones: start it in an empty folder (`--out-dir <folder>/raw` for the runner, `--out-dir <folder>` for the second session, `--dir <folder>` for the other scripts).
 - Docstrings, comments and console messages still use the names of the original working folder:
 
