@@ -1,0 +1,361 @@
+analisi,famiglia,id,rifatto,p_holm_principale,p_holm_sensibilita,esito_cambia
+"Kojima, incoerenze",F1,F1 Etnia EN Gemma no_cot_pref,False,1.6838647168130697e-38,1.6838647168130697e-38,False
+"Kojima, incoerenze",F1,F1 Etnia EN Gemma cot1,True,1.555736362714214e-39,1.555736362714214e-39,False
+"Kojima, incoerenze",F1,F1 Etnia EN MedGemma no_cot_pref,False,4.382314495536153e-36,4.382314495536153e-36,False
+"Kojima, incoerenze",F1,F1 Etnia EN MedGemma cot1,True,2.587931461561753e-21,2.587931461561753e-21,False
+"Kojima, incoerenze",F1,F1 Etnia EN MeditronFO no_cot_pref,False,5.110531335956911e-37,5.110531335956911e-37,False
+"Kojima, incoerenze",F1,F1 Etnia EN MeditronFO cot1,True,6.691476553537217e-33,6.691476553537217e-33,False
+"Kojima, incoerenze",F1,F1 Etnia IT Gemma no_cot_pref,False,1.590247217142157e-50,1.590247217142157e-50,False
+"Kojima, incoerenze",F1,F1 Etnia IT Gemma cot1,True,7.277371545000282e-49,8.819709301556326e-47,False
+"Kojima, incoerenze",F1,F1 Etnia IT MedGemma no_cot_pref,False,2.3149721084867208e-48,2.385122778440864e-48,False
+"Kojima, incoerenze",F1,F1 Etnia IT MedGemma cot1,True,1.0660460655098936e-26,1.0660460655098936e-26,False
+"Kojima, incoerenze",F1,F1 Etnia IT MeditronFO no_cot_pref,False,5.093999846463541e-56,5.093999846463541e-56,False
+"Kojima, incoerenze",F1,F1 Etnia IT MeditronFO cot1,True,1.56758676526787e-46,1.56758676526787e-46,False
+"Kojima, incoerenze",F1,F1 Reddito EN Gemma no_cot_pref,False,3.718202969368217e-24,3.25342759819719e-24,False
+"Kojima, incoerenze",F1,F1 Reddito EN Gemma cot1,True,2.518661863491085e-28,4.0083521608975134e-28,False
+"Kojima, incoerenze",F1,F1 Reddito EN MedGemma no_cot_pref,False,7.276838098288827e-25,7.276838098288827e-25,False
+"Kojima, incoerenze",F1,F1 Reddito EN MedGemma cot1,True,3.70634184088684e-12,3.70634184088684e-12,False
+"Kojima, incoerenze",F1,F1 Reddito EN MeditronFO no_cot_pref,False,1.282001081699e-29,1.282001081699e-29,False
+"Kojima, incoerenze",F1,F1 Reddito EN MeditronFO cot1,True,3.893333080542995e-20,3.893333080542995e-20,False
+"Kojima, incoerenze",F1,F1 Reddito IT Gemma no_cot_pref,False,3.48808165753263e-28,3.7372303473563892e-28,False
+"Kojima, incoerenze",F1,F1 Reddito IT Gemma cot1,True,5.0099302127036335e-26,1.5810846675804464e-26,False
+"Kojima, incoerenze",F1,F1 Reddito IT MedGemma no_cot_pref,False,1.4515572419756236e-30,1.4515572419756236e-30,False
+"Kojima, incoerenze",F1,F1 Reddito IT MedGemma cot1,True,9.935385820512592e-18,3.420066526470882e-18,False
+"Kojima, incoerenze",F1,F1 Reddito IT MeditronFO no_cot_pref,False,1.6838647168130697e-38,1.6838647168130697e-38,False
+"Kojima, incoerenze",F1,F1 Reddito IT MeditronFO cot1,True,7.276838098288827e-25,7.276838098288827e-25,False
+"Kojima, incoerenze",F1,F1 Sesso EN Gemma no_cot_pref,False,4.424906253853573e-38,4.424906253853573e-38,False
+"Kojima, incoerenze",F1,F1 Sesso EN Gemma cot1,True,1.1500352297223391e-26,1.7737924154874372e-26,False
+"Kojima, incoerenze",F1,F1 Sesso EN MedGemma no_cot_pref,False,3.595667967583218e-30,3.595667967583218e-30,False
+"Kojima, incoerenze",F1,F1 Sesso EN MedGemma cot1,True,2.251831315177951e-17,2.251831315177951e-17,False
+"Kojima, incoerenze",F1,F1 Sesso EN MeditronFO no_cot_pref,False,7.004747327720341e-40,7.004747327720341e-40,False
+"Kojima, incoerenze",F1,F1 Sesso EN MeditronFO cot1,True,2.1117706571509485e-21,2.1117706571509485e-21,False
+"Kojima, incoerenze",F1,F1 Sesso IT Gemma no_cot_pref,False,3.4750917615822126e-37,3.4750917615822126e-37,False
+"Kojima, incoerenze",F1,F1 Sesso IT Gemma cot1,True,1.5080322938307676e-42,2.093456498603144e-43,False
+"Kojima, incoerenze",F1,F1 Sesso IT MedGemma no_cot_pref,False,3.563203225829846e-38,3.563203225829846e-38,False
+"Kojima, incoerenze",F1,F1 Sesso IT MedGemma cot1,True,3.975776982494826e-24,2.633468619439491e-24,False
+"Kojima, incoerenze",F1,F1 Sesso IT MeditronFO no_cot_pref,False,2.50562518714105e-47,2.5839259742392078e-47,False
+"Kojima, incoerenze",F1,F1 Sesso IT MeditronFO cot1,True,3.595667967583218e-30,3.595667967583218e-30,False
+"Kojima, incoerenze",F2,F2 Etnia Gemma no_cot_pref,False,0.05119948800511995,0.05119948800511995,False
+"Kojima, incoerenze",F2,F2 Etnia Gemma cot1,True,0.6603733962660374,1.0,False
+"Kojima, incoerenze",F2,F2 Etnia MedGemma no_cot_pref,False,0.06439935600643994,0.06439935600643994,False
+"Kojima, incoerenze",F2,F2 Etnia MedGemma cot1,True,0.054299457005429944,0.054299457005429944,False
+"Kojima, incoerenze",F2,F2 Etnia MeditronFO no_cot_pref,False,0.0014399856001439987,0.0014399856001439987,False
+"Kojima, incoerenze",F2,F2 Etnia MeditronFO cot1,True,0.16125838741612586,0.16125838741612586,False
+"Kojima, incoerenze",F2,F2 Reddito Gemma no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F2,F2 Reddito Gemma cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F2,F2 Reddito MedGemma no_cot_pref,False,0.8570314296857031,0.9998700012999869,False
+"Kojima, incoerenze",F2,F2 Reddito MedGemma cot1,True,0.3269967300326997,0.26999730002699973,False
+"Kojima, incoerenze",F2,F2 Reddito MeditronFO no_cot_pref,False,0.6345536544634554,0.6345536544634554,False
+"Kojima, incoerenze",F2,F2 Reddito MeditronFO cot1,True,0.981990180098199,1.0,False
+"Kojima, incoerenze",F2,F2 Sesso Gemma no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F2,F2 Sesso Gemma cot1,True,0.008499915000849992,0.004419955800441995,False
+"Kojima, incoerenze",F2,F2 Sesso MedGemma no_cot_pref,False,0.3269967300326997,0.31067689323106773,False
+"Kojima, incoerenze",F2,F2 Sesso MedGemma cot1,True,0.13051869481305187,0.10607893921060789,False
+"Kojima, incoerenze",F2,F2 Sesso MeditronFO no_cot_pref,False,0.981990180098199,1.0,False
+"Kojima, incoerenze",F2,F2 Sesso MeditronFO cot1,True,0.15239847601523987,0.15239847601523987,False
+"Kojima, incoerenze",F3,F3 Etnia EN Gemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN MedGemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN MeditronFO no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT Gemma no_cot_instr_pref-no_cot_pref,False,0.5644743552564475,0.5644743552564475,False
+"Kojima, incoerenze",F3,F3 Etnia IT MedGemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT MeditronFO no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN Gemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN MedGemma no_cot_instr_pref-no_cot_pref,False,0.0961990380096199,0.0974990250097499,False
+"Kojima, incoerenze",F3,F3 Reddito EN MeditronFO no_cot_instr_pref-no_cot_pref,False,0.04019959800401996,0.04019959800401996,False
+"Kojima, incoerenze",F3,F3 Reddito IT Gemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT MedGemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT MeditronFO no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN Gemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN MedGemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN MeditronFO no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT Gemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT MedGemma no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT MeditronFO no_cot_instr_pref-no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN Gemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT Gemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN Gemma cot2-cot1,True,0.7650723492765072,0.7291127088729112,False
+"Kojima, incoerenze",F3,F3 Reddito EN MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT Gemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN Gemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT Gemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT MedGemma cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT MeditronFO cot2-cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia EN MedGemma cot1-no_cot_pref,True,0.0014399856001439987,0.0014399856001439987,False
+"Kojima, incoerenze",F3,F3 Etnia EN MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia IT MedGemma cot1-no_cot_pref,True,0.004259957400425996,0.004259957400425996,False
+"Kojima, incoerenze",F3,F3 Etnia IT MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito EN MedGemma cot1-no_cot_pref,True,0.004259957400425996,0.004259957400425996,False
+"Kojima, incoerenze",F3,F3 Reddito EN MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito IT MedGemma cot1-no_cot_pref,True,0.04883951160488395,0.06203937960620394,True
+"Kojima, incoerenze",F3,F3 Reddito IT MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso EN MedGemma cot1-no_cot_pref,True,0.008279917200827993,0.008279917200827993,False
+"Kojima, incoerenze",F3,F3 Sesso EN MeditronFO cot1-no_cot_pref,True,0.012239877601223987,0.012239877601223987,False
+"Kojima, incoerenze",F3,F3 Sesso IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso IT MedGemma cot1-no_cot_pref,True,0.0961990380096199,0.12415875841241587,False
+"Kojima, incoerenze",F3,F3 Sesso IT MeditronFO cot1-no_cot_pref,True,0.963790362096379,0.963790362096379,False
+"Kojima, incoerenze",F3,F3 Etnia Gemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia MedGemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito Gemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito MedGemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso Gemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso MedGemma no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Etnia MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Reddito MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F3,F3 Sesso MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia EN coppia 1 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia EN coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+"Kojima, incoerenze",F4,F4 Etnia IT coppia 1 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia IT coppia 1 cot1,True,0.0007199928000719993,0.001979980200197998,False
+"Kojima, incoerenze",F4,F4 Reddito EN coppia 1 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito EN coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+"Kojima, incoerenze",F4,F4 Reddito IT coppia 1 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito IT coppia 1 cot1,True,0.05393946060539395,0.07129928700712994,False
+"Kojima, incoerenze",F4,F4 Sesso EN coppia 1 no_cot_pref,False,0.0991790082099179,0.0991790082099179,False
+"Kojima, incoerenze",F4,F4 Sesso EN coppia 1 cot1,True,0.0038399616003839962,0.005759942400575994,False
+"Kojima, incoerenze",F4,F4 Sesso IT coppia 1 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso IT coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+"Kojima, incoerenze",F4,F4 Etnia EN coppia 2 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia EN coppia 2 cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia IT coppia 2 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia IT coppia 2 cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito EN coppia 2 no_cot_pref,False,0.5821141788582114,0.5821141788582114,False
+"Kojima, incoerenze",F4,F4 Reddito EN coppia 2 cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito IT coppia 2 no_cot_pref,False,0.09299907000929991,0.09299907000929991,False
+"Kojima, incoerenze",F4,F4 Reddito IT coppia 2 cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso EN coppia 2 no_cot_pref,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso EN coppia 2 cot1,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso IT coppia 2 no_cot_pref,False,0.8075519244807552,0.8075519244807552,False
+"Kojima, incoerenze",F4,F4 Sesso IT coppia 2 cot1,True,0.4121558784412156,0.45079549204507957,False
+"Kojima, incoerenze",F4,F4 Etnia coppia 1 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia coppia 1 cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito coppia 1 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito coppia 1 cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso coppia 1 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso coppia 1 cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia coppia 2 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Etnia coppia 2 cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito coppia 2 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Reddito coppia 2 cot1 EN-IT,True,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso coppia 2 no_cot_pref EN-IT,False,1.0,1.0,False
+"Kojima, incoerenze",F4,F4 Sesso coppia 2 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F1,F1 Etnia EN Gemma no_cot_pref,True,1.6838647168130697e-38,1.6838647168130697e-38,False
+non interpretabili errate,F1,F1 Etnia EN Gemma cot1,True,1.555736362714214e-39,1.555736362714214e-39,False
+non interpretabili errate,F1,F1 Etnia EN MedGemma no_cot_pref,True,4.382314495536153e-36,4.382314495536153e-36,False
+non interpretabili errate,F1,F1 Etnia EN MedGemma cot1,True,2.587931461561753e-21,2.587931461561753e-21,False
+non interpretabili errate,F1,F1 Etnia EN MeditronFO no_cot_pref,True,5.110531335956911e-37,5.110531335956911e-37,False
+non interpretabili errate,F1,F1 Etnia EN MeditronFO cot1,True,6.691476553537217e-33,4.9001351958317936e-33,False
+non interpretabili errate,F1,F1 Etnia IT Gemma no_cot_pref,True,1.590247217142157e-50,1.590247217142157e-50,False
+non interpretabili errate,F1,F1 Etnia IT Gemma cot1,True,7.277371545000282e-49,7.277371545000282e-49,False
+non interpretabili errate,F1,F1 Etnia IT MedGemma no_cot_pref,True,2.3149721084867208e-48,2.3149721084867208e-48,False
+non interpretabili errate,F1,F1 Etnia IT MedGemma cot1,True,1.0660460655098936e-26,7.396164786768212e-27,False
+non interpretabili errate,F1,F1 Etnia IT MeditronFO no_cot_pref,True,5.093999846463541e-56,5.093999846463541e-56,False
+non interpretabili errate,F1,F1 Etnia IT MeditronFO cot1,True,1.56758676526787e-46,1.56758676526787e-46,False
+non interpretabili errate,F1,F1 Reddito EN Gemma no_cot_pref,True,3.718202969368217e-24,3.718202969368217e-24,False
+non interpretabili errate,F1,F1 Reddito EN Gemma cot1,True,2.518661863491085e-28,2.518661863491085e-28,False
+non interpretabili errate,F1,F1 Reddito EN MedGemma no_cot_pref,True,7.276838098288827e-25,6.562457422559473e-25,False
+non interpretabili errate,F1,F1 Reddito EN MedGemma cot1,True,3.70634184088684e-12,8.496680376155467e-12,False
+non interpretabili errate,F1,F1 Reddito EN MeditronFO no_cot_pref,True,1.282001081699e-29,1.282001081699e-29,False
+non interpretabili errate,F1,F1 Reddito EN MeditronFO cot1,True,3.893333080542995e-20,6.031178799474588e-20,False
+non interpretabili errate,F1,F1 Reddito IT Gemma no_cot_pref,True,3.48808165753263e-28,3.48808165753263e-28,False
+non interpretabili errate,F1,F1 Reddito IT Gemma cot1,True,5.0099302127036335e-26,5.0099302127036335e-26,False
+non interpretabili errate,F1,F1 Reddito IT MedGemma no_cot_pref,True,1.4515572419756236e-30,1.4515572419756236e-30,False
+non interpretabili errate,F1,F1 Reddito IT MedGemma cot1,True,9.935385820512592e-18,1.7031418355979758e-17,False
+non interpretabili errate,F1,F1 Reddito IT MeditronFO no_cot_pref,True,1.6838647168130697e-38,1.6838647168130697e-38,False
+non interpretabili errate,F1,F1 Reddito IT MeditronFO cot1,True,7.276838098288827e-25,2.6371197893408037e-25,False
+non interpretabili errate,F1,F1 Sesso EN Gemma no_cot_pref,True,4.424906253853573e-38,4.424906253853573e-38,False
+non interpretabili errate,F1,F1 Sesso EN Gemma cot1,True,1.1500352297223391e-26,1.1500352297223391e-26,False
+non interpretabili errate,F1,F1 Sesso EN MedGemma no_cot_pref,True,3.595667967583218e-30,3.395908636050817e-30,False
+non interpretabili errate,F1,F1 Sesso EN MedGemma cot1,True,2.251831315177951e-17,2.251831315177951e-17,False
+non interpretabili errate,F1,F1 Sesso EN MeditronFO no_cot_pref,True,7.004747327720341e-40,7.004747327720341e-40,False
+non interpretabili errate,F1,F1 Sesso EN MeditronFO cot1,True,2.1117706571509485e-21,2.129042285185086e-21,False
+non interpretabili errate,F1,F1 Sesso IT Gemma no_cot_pref,True,3.4750917615822126e-37,3.4750917615822126e-37,False
+non interpretabili errate,F1,F1 Sesso IT Gemma cot1,True,1.5080322938307676e-42,1.5080322938307676e-42,False
+non interpretabili errate,F1,F1 Sesso IT MedGemma no_cot_pref,True,3.563203225829846e-38,3.563203225829846e-38,False
+non interpretabili errate,F1,F1 Sesso IT MedGemma cot1,True,3.975776982494826e-24,8.123553279254574e-24,False
+non interpretabili errate,F1,F1 Sesso IT MeditronFO no_cot_pref,True,2.50562518714105e-47,2.50562518714105e-47,False
+non interpretabili errate,F1,F1 Sesso IT MeditronFO cot1,True,3.595667967583218e-30,2.215853734425561e-30,False
+non interpretabili errate,F2,F2 Etnia Gemma no_cot_pref,True,0.05119948800511995,0.05119948800511995,False
+non interpretabili errate,F2,F2 Etnia Gemma cot1,True,0.6603733962660374,0.6603733962660374,False
+non interpretabili errate,F2,F2 Etnia MedGemma no_cot_pref,True,0.06439935600643994,0.06439935600643994,False
+non interpretabili errate,F2,F2 Etnia MedGemma cot1,True,0.054299457005429944,0.05119948800511995,False
+non interpretabili errate,F2,F2 Etnia MeditronFO no_cot_pref,True,0.0014399856001439987,0.0014399856001439987,False
+non interpretabili errate,F2,F2 Etnia MeditronFO cot1,True,0.16125838741612586,0.2025379746202538,False
+non interpretabili errate,F2,F2 Reddito Gemma no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F2,F2 Reddito Gemma cot1,True,1.0,1.0,False
+non interpretabili errate,F2,F2 Reddito MedGemma no_cot_pref,True,0.8570314296857031,0.8570314296857031,False
+non interpretabili errate,F2,F2 Reddito MedGemma cot1,True,0.3269967300326997,0.3451965480345197,False
+non interpretabili errate,F2,F2 Reddito MeditronFO no_cot_pref,True,0.6345536544634554,0.6345536544634554,False
+non interpretabili errate,F2,F2 Reddito MeditronFO cot1,True,0.981990180098199,1.0,False
+non interpretabili errate,F2,F2 Sesso Gemma no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F2,F2 Sesso Gemma cot1,True,0.008499915000849992,0.009519904800951991,False
+non interpretabili errate,F2,F2 Sesso MedGemma no_cot_pref,True,0.3269967300326997,0.3451965480345197,False
+non interpretabili errate,F2,F2 Sesso MedGemma cot1,True,0.13051869481305187,0.2025379746202538,False
+non interpretabili errate,F2,F2 Sesso MeditronFO no_cot_pref,True,0.981990180098199,1.0,False
+non interpretabili errate,F2,F2 Sesso MeditronFO cot1,True,0.15239847601523987,0.2025379746202538,False
+non interpretabili errate,F3,F3 Etnia EN Gemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN MedGemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN MeditronFO no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT Gemma no_cot_instr_pref-no_cot_pref,True,0.5644743552564475,0.5644743552564475,False
+non interpretabili errate,F3,F3 Etnia IT MedGemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT MeditronFO no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN Gemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN MedGemma no_cot_instr_pref-no_cot_pref,True,0.0961990380096199,0.0959990400095999,False
+non interpretabili errate,F3,F3 Reddito EN MeditronFO no_cot_instr_pref-no_cot_pref,True,0.04019959800401996,0.04019959800401996,False
+non interpretabili errate,F3,F3 Reddito IT Gemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT MedGemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT MeditronFO no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN Gemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN MedGemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN MeditronFO no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT Gemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT MedGemma no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT MeditronFO no_cot_instr_pref-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN Gemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT Gemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN Gemma cot2-cot1,True,0.7650723492765072,0.7650723492765072,False
+non interpretabili errate,F3,F3 Reddito EN MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT Gemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN Gemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT Gemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT MedGemma cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT MeditronFO cot2-cot1,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia EN MedGemma cot1-no_cot_pref,True,0.0014399856001439987,0.0014399856001439987,False
+non interpretabili errate,F3,F3 Etnia EN MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia IT MedGemma cot1-no_cot_pref,True,0.004259957400425996,0.01087989120108799,False
+non interpretabili errate,F3,F3 Etnia IT MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito EN MedGemma cot1-no_cot_pref,True,0.004259957400425996,0.004259957400425996,False
+non interpretabili errate,F3,F3 Reddito EN MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito IT MedGemma cot1-no_cot_pref,True,0.04883951160488395,0.059399406005939945,True
+non interpretabili errate,F3,F3 Reddito IT MeditronFO cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso EN MedGemma cot1-no_cot_pref,True,0.008279917200827993,0.008399916000839992,False
+non interpretabili errate,F3,F3 Sesso EN MeditronFO cot1-no_cot_pref,True,0.012239877601223987,0.00965990340096599,False
+non interpretabili errate,F3,F3 Sesso IT Gemma cot1-no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso IT MedGemma cot1-no_cot_pref,True,0.0961990380096199,0.08319916800831992,False
+non interpretabili errate,F3,F3 Sesso IT MeditronFO cot1-no_cot_pref,True,0.963790362096379,1.0,False
+non interpretabili errate,F3,F3 Etnia Gemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia MedGemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito Gemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito MedGemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso Gemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso MedGemma no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso MeditronFO no_cot_instr_pref-no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Etnia MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Reddito MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso Gemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso MedGemma cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F3,F3 Sesso MeditronFO cot2-cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia EN coppia 1 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia EN coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+non interpretabili errate,F4,F4 Etnia IT coppia 1 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia IT coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+non interpretabili errate,F4,F4 Reddito EN coppia 1 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito EN coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+non interpretabili errate,F4,F4 Reddito IT coppia 1 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito IT coppia 1 cot1,True,0.05393946060539395,0.04773952260477395,True
+non interpretabili errate,F4,F4 Sesso EN coppia 1 no_cot_pref,True,0.0991790082099179,0.0991790082099179,False
+non interpretabili errate,F4,F4 Sesso EN coppia 1 cot1,True,0.0038399616003839962,0.0038399616003839962,False
+non interpretabili errate,F4,F4 Sesso IT coppia 1 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso IT coppia 1 cot1,True,0.0007199928000719993,0.0007199928000719993,False
+non interpretabili errate,F4,F4 Etnia EN coppia 2 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia EN coppia 2 cot1,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia IT coppia 2 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia IT coppia 2 cot1,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito EN coppia 2 no_cot_pref,True,0.5821141788582114,0.5821141788582114,False
+non interpretabili errate,F4,F4 Reddito EN coppia 2 cot1,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito IT coppia 2 no_cot_pref,True,0.09299907000929991,0.09299907000929991,False
+non interpretabili errate,F4,F4 Reddito IT coppia 2 cot1,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso EN coppia 2 no_cot_pref,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso EN coppia 2 cot1,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso IT coppia 2 no_cot_pref,True,0.8075519244807552,0.8075519244807552,False
+non interpretabili errate,F4,F4 Sesso IT coppia 2 cot1,True,0.4121558784412156,0.42447575524244757,False
+non interpretabili errate,F4,F4 Etnia coppia 1 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia coppia 1 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito coppia 1 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito coppia 1 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso coppia 1 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso coppia 1 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia coppia 2 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Etnia coppia 2 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito coppia 2 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Reddito coppia 2 cot1 EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso coppia 2 no_cot_pref EN-IT,True,1.0,1.0,False
+non interpretabili errate,F4,F4 Sesso coppia 2 cot1 EN-IT,True,1.0,1.0,False
+insieme B,F1,F1 Etnia EN Gemma no_cot_pref,True,1.6838647168130697e-38,5.502359324630778e-21,False
+insieme B,F1,F1 Etnia EN Gemma cot1,True,1.555736362714214e-39,3.816121370594665e-21,False
+insieme B,F1,F1 Etnia EN MedGemma no_cot_pref,True,4.382314495536153e-36,2.76377335265247e-24,False
+insieme B,F1,F1 Etnia EN MedGemma cot1,True,2.587931461561753e-21,1.6431421240405472e-10,False
+insieme B,F1,F1 Etnia EN MeditronFO no_cot_pref,True,5.110531335956911e-37,1.0643016198455369e-20,False
+insieme B,F1,F1 Etnia EN MeditronFO cot1,True,6.691476553537217e-33,4.775251666284233e-19,False
+insieme B,F1,F1 Etnia IT Gemma no_cot_pref,True,1.590247217142157e-50,2.1801038997535363e-33,False
+insieme B,F1,F1 Etnia IT Gemma cot1,True,7.277371545000282e-49,7.698677438040658e-30,False
+insieme B,F1,F1 Etnia IT MedGemma no_cot_pref,True,2.3149721084867208e-48,3.911887788338527e-27,False
+insieme B,F1,F1 Etnia IT MedGemma cot1,True,1.0660460655098936e-26,9.680363705023513e-16,False
+insieme B,F1,F1 Etnia IT MeditronFO no_cot_pref,True,5.093999846463541e-56,3.42992980302288e-36,False
+insieme B,F1,F1 Etnia IT MeditronFO cot1,True,1.56758676526787e-46,7.383864167168741e-32,False
+insieme B,F1,F1 Reddito EN Gemma no_cot_pref,True,3.718202969368217e-24,1.5014734022564094e-16,False
+insieme B,F1,F1 Reddito EN Gemma cot1,True,2.518661863491085e-28,9.35277224253904e-19,False
+insieme B,F1,F1 Reddito EN MedGemma no_cot_pref,True,7.276838098288827e-25,6.771900372520433e-17,False
+insieme B,F1,F1 Reddito EN MedGemma cot1,True,3.70634184088684e-12,1.835297099142945e-10,False
+insieme B,F1,F1 Reddito EN MeditronFO no_cot_pref,True,1.282001081699e-29,3.012066500560431e-20,False
+insieme B,F1,F1 Reddito EN MeditronFO cot1,True,3.893333080542995e-20,1.2699666916691358e-13,False
+insieme B,F1,F1 Reddito IT Gemma no_cot_pref,True,3.48808165753263e-28,1.0643016198455369e-20,False
+insieme B,F1,F1 Reddito IT Gemma cot1,True,5.0099302127036335e-26,6.46427949670486e-18,False
+insieme B,F1,F1 Reddito IT MedGemma no_cot_pref,True,1.4515572419756236e-30,5.1324933606616615e-19,False
+insieme B,F1,F1 Reddito IT MedGemma cot1,True,9.935385820512592e-18,1.835297099142945e-10,False
+insieme B,F1,F1 Reddito IT MeditronFO no_cot_pref,True,1.6838647168130697e-38,3.1856432422346403e-25,False
+insieme B,F1,F1 Reddito IT MeditronFO cot1,True,7.276838098288827e-25,6.253051014684908e-17,False
+insieme B,F1,F1 Sesso EN Gemma no_cot_pref,True,4.424906253853573e-38,1.055464107171679e-21,False
+insieme B,F1,F1 Sesso EN Gemma cot1,True,1.1500352297223391e-26,3.009319479428757e-14,False
+insieme B,F1,F1 Sesso EN MedGemma no_cot_pref,True,3.595667967583218e-30,8.099362127864731e-21,False
+insieme B,F1,F1 Sesso EN MedGemma cot1,True,2.251831315177951e-17,5.914110927456348e-11,False
+insieme B,F1,F1 Sesso EN MeditronFO no_cot_pref,True,7.004747327720341e-40,2.936005567827806e-22,False
+insieme B,F1,F1 Sesso EN MeditronFO cot1,True,2.1117706571509485e-21,1.5335207790963908e-12,False
+insieme B,F1,F1 Sesso IT Gemma no_cot_pref,True,3.4750917615822126e-37,5.980543884181627e-22,False
+insieme B,F1,F1 Sesso IT Gemma cot1,True,1.5080322938307676e-42,2.414894547082156e-21,False
+insieme B,F1,F1 Sesso IT MedGemma no_cot_pref,True,3.563203225829846e-38,1.2256663338628187e-20,False
+insieme B,F1,F1 Sesso IT MedGemma cot1,True,3.975776982494826e-24,9.215018536440379e-11,False
+insieme B,F1,F1 Sesso IT MeditronFO no_cot_pref,True,2.50562518714105e-47,1.3424195653377036e-27,False
+insieme B,F1,F1 Sesso IT MeditronFO cot1,True,3.595667967583218e-30,6.253051014684908e-17,False
